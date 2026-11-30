@@ -385,14 +385,22 @@
       "open": 138.92,
       "time": "2026-11-27",
       "volume": 674711
+    },
+    {
+      "close": 144.23,
+      "high": 147.2,
+      "low": 141.01,
+      "open": 147.0,
+      "time": "2026-11-30",
+      "volume": 351295
     }
   ],
   "company_name": "Veegaland Developers Limited",
   "history": {
     "first_session": "2026-09-18",
     "has_full_52w_history": false,
-    "last_session": "2026-11-27",
-    "sessions_available": 48
+    "last_session": "2026-11-30",
+    "sessions_available": 49
   },
   "industry": null,
   "isin": "INE1JTV01015",
@@ -401,30 +409,30 @@
     "is_coiled": false,
     "is_stage2": true,
     "momentum_score": 80,
-    "setup_type": "Pocket Pivot",
-    "volume_multiplier": "1.92x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.97x"
   },
   "price": {
-    "as_of": "2026-11-27",
-    "change": 5.47,
-    "change_pct": 3.94,
-    "close": 144.39,
-    "previous_close": 138.92,
+    "as_of": "2026-11-30",
+    "change": -0.16,
+    "change_pct": -0.11,
+    "close": 144.23,
+    "previous_close": 144.39,
     "type": "EOD_CLOSE",
-    "volume": 674711
+    "volume": 351295
   },
   "range": {
-    "distance_from_high_pct": -6.24,
-    "distance_from_low_pct": 16.44,
+    "distance_from_high_pct": -6.34,
+    "distance_from_low_pct": 16.31,
     "high_52w": 154.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 124.0,
-    "range_position_pct": 67.97
+    "range_position_pct": 67.43
   },
   "risk_model": {
-    "invalidation_floor": 139.34,
-    "risk_per_share": 7.94,
-    "technical_pivot": 147.28
+    "invalidation_floor": 139.18,
+    "risk_per_share": 7.93,
+    "technical_pivot": 147.11
   },
   "schema_version": "1.0",
   "sector": null,

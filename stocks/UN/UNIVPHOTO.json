@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 238.95,
-      "high": 240.55,
-      "low": 234.3,
-      "open": 239.55,
-      "time": "2025-11-19",
-      "volume": 1958
-    },
-    {
       "close": 235.1,
       "high": 242.05,
       "low": 234.5,
@@ -2017,13 +2009,21 @@
       "open": 468.0,
       "time": "2026-11-27",
       "volume": 1067
+    },
+    {
+      "close": 486.5,
+      "high": 486.5,
+      "low": 467.5,
+      "open": 467.6,
+      "time": "2026-11-30",
+      "volume": 316
     }
   ],
   "company_name": "UNIVERSUS PHOTO IMAGINGS LIMIT",
   "history": {
-    "first_session": "2025-11-19",
+    "first_session": "2025-11-20",
     "has_full_52w_history": true,
-    "last_session": "2026-11-27",
+    "last_session": "2026-11-30",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 54,
+    "momentum_score": 56,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.29x"
+    "volume_multiplier": "0.39x"
   },
   "price": {
-    "as_of": "2026-11-27",
-    "change": 8.9,
-    "change_pct": 1.9,
-    "close": 477.0,
-    "previous_close": 468.1,
+    "as_of": "2026-11-30",
+    "change": 9.5,
+    "change_pct": 1.99,
+    "close": 486.5,
+    "previous_close": 477.0,
     "type": "EOD_CLOSE",
-    "volume": 1067
+    "volume": 316
   },
   "range": {
-    "distance_from_high_pct": -23.65,
-    "distance_from_low_pct": 164.12,
+    "distance_from_high_pct": -22.13,
+    "distance_from_low_pct": 169.38,
     "high_52w": 624.75,
     "history_basis": "52_WEEK",
     "low_52w": 180.6,
-    "range_position_pct": 66.73
+    "range_position_pct": 68.87
   },
   "risk_model": {
-    "invalidation_floor": 460.31,
-    "risk_per_share": 26.23,
-    "technical_pivot": 486.54
+    "invalidation_floor": 469.47,
+    "risk_per_share": 26.76,
+    "technical_pivot": 496.23
   },
   "schema_version": "1.0",
   "sector": null,

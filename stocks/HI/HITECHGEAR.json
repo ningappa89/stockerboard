@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 748.0,
-      "high": 754.9,
-      "low": 736.6,
-      "open": 744.0,
-      "time": "2025-11-20",
-      "volume": 284
-    },
-    {
       "close": 741.2,
       "high": 765.0,
       "low": 720.0,
@@ -2017,13 +2009,21 @@
       "open": 475.0,
       "time": "2026-11-27",
       "volume": 3926
+    },
+    {
+      "close": 481.0,
+      "high": 484.0,
+      "low": 466.0,
+      "open": 484.0,
+      "time": "2026-11-30",
+      "volume": 721
     }
   ],
   "company_name": "THE HI-TECH GEARS LIMITED",
   "history": {
-    "first_session": "2025-11-20",
+    "first_session": "2025-11-21",
     "has_full_52w_history": true,
-    "last_session": "2026-11-27",
+    "last_session": "2026-11-30",
     "sessions_available": 252
   },
   "industry": null,
@@ -2033,30 +2033,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.02x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.38x"
   },
   "price": {
-    "as_of": "2026-11-27",
-    "change": 0.2,
-    "change_pct": 0.04,
-    "close": 470.6,
-    "previous_close": 470.4,
+    "as_of": "2026-11-30",
+    "change": 10.4,
+    "change_pct": 2.21,
+    "close": 481.0,
+    "previous_close": 470.6,
     "type": "EOD_CLOSE",
-    "volume": 3926
+    "volume": 721
   },
   "range": {
-    "distance_from_high_pct": -40.05,
-    "distance_from_low_pct": 1.6,
+    "distance_from_high_pct": -38.73,
+    "distance_from_low_pct": 3.84,
     "high_52w": 785.0,
     "history_basis": "52_WEEK",
     "low_52w": 463.2,
-    "range_position_pct": 2.3
+    "range_position_pct": 5.53
   },
   "risk_model": {
-    "invalidation_floor": 454.13,
-    "risk_per_share": 25.88,
-    "technical_pivot": 480.01
+    "invalidation_floor": 464.16,
+    "risk_per_share": 26.46,
+    "technical_pivot": 490.62
   },
   "schema_version": "1.0",
   "sector": null,
