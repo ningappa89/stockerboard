@@ -37,7 +37,7 @@
     }
 
     function installEmulatorNetworkFence(config) {
-        if (!config || config.mode !== 'EMULATOR' || typeof root.fetch !== 'function') return;
+        if (!config || !(config.mode === 'EMULATOR' || (config.mode === 'AUTH_ONLY' && config.emulators)) || typeof root.fetch !== 'function') return;
         if (root.__SB_EMULATOR_FETCH_FENCED__) return;
         const origFetch = root.fetch.bind(root);
         root.fetch = function fencedFetch(resource, init) {
@@ -76,20 +76,28 @@
         }
 
         try {
-            if (_mode === 'EMULATOR') {
+            if (_mode === 'EMULATOR' || (_mode === 'AUTH_ONLY' && config.emulators)) {
                 installEmulatorNetworkFence(config);
             }
             if (!sdk.apps || !sdk.apps.length) {
                 sdk.initializeApp(config.firebaseConfig);
-            } else if (_mode === 'EMULATOR' && sdk.app().options && sdk.app().options.projectId !== Contract.DEMO_PROJECT_ID) {
+            } else if (!sdk.app().options || sdk.app().options.projectId !== config.firebaseConfig.projectId) {
                 _initialized = true;
-                _initError = 'PREBOUND_REAL_PROJECT_CONFLICT';
+                _initError = 'PREBOUND_PROJECT_CONFLICT';
                 return { ok: false, mode: _mode, error: _initError, auth: null, db: null, functions: null, emulatorsConnected: false };
             }
 
             _auth = typeof sdk.auth === 'function' ? sdk.auth() : null;
-            _db = typeof sdk.firestore === 'function' ? sdk.firestore() : null;
-            _functions = typeof sdk.functions === 'function' ? sdk.functions() : null;
+            _db = _mode !== 'AUTH_ONLY' && typeof sdk.firestore === 'function' ? sdk.firestore() : null;
+            _functions = _mode !== 'AUTH_ONLY' && typeof sdk.functions === 'function' ? sdk.functions() : null;
+
+            if (!_auth || (_mode !== 'AUTH_ONLY' && (!_db || !_functions || typeof _functions.httpsCallable !== 'function'))) {
+                throw new Error('ACCOUNT_SERVICES_INCOMPLETE');
+            }
+            if(_mode==='AUTH_ONLY' && config.emulators) {
+                _auth.useEmulator(config.emulators.authUrl,{disableWarnings:true});
+                _emulatorsConnected=true;
+            }
 
             if (_mode === 'EMULATOR') {
                 const em = config.emulators;

@@ -14,6 +14,7 @@
 
     const MODES = Object.freeze({
         DISABLED: 'DISABLED',
+        AUTH_ONLY: 'AUTH_ONLY',
         EMULATOR: 'EMULATOR',
         PRODUCTION: 'PRODUCTION',
     });
@@ -94,6 +95,7 @@
             return { ok: false, mode: MODES.DISABLED, reason: 'MISSING_CONFIG' };
         }
         const mode = config.mode || MODES.DISABLED;
+        if (mode === MODES.AUTH_ONLY && (config.enabled !== true || config.identity_enabled !== true)) return {ok:true,mode:MODES.DISABLED,reason:'IDENTITY_LOGIN_DISABLED'};
         if (mode === MODES.PRODUCTION && config.personal_research_enabled !== true) return { ok: true, mode: MODES.DISABLED, reason: 'ROLLOUT_DISABLED' };
         if (!Object.values(MODES).includes(mode)) {
             return { ok: false, mode: MODES.DISABLED, reason: 'INVALID_MODE' };
@@ -104,6 +106,11 @@
         const fb = config.firebaseConfig;
         if (!fb || typeof fb !== 'object' || !fb.projectId || !fb.apiKey) {
             return { ok: false, mode, reason: 'INCOMPLETE_FIREBASE_CONFIG' };
+        }
+        if (mode === MODES.AUTH_ONLY && (config.emulators || fb.projectId === DEMO_PROJECT_ID)) {
+            if (fb.projectId !== DEMO_PROJECT_ID || config.emulators?.authUrl !== 'http://127.0.0.1:19099' || config.one_tap_enabled) {
+                return {ok:false,mode,reason:'AUTH_ONLY_EMULATOR_CONFIG_INVALID'};
+            }
         }
         if (mode === MODES.EMULATOR) {
             if (fb.projectId !== DEMO_PROJECT_ID) {

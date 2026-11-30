@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>
+<head><script id="sb-personal-config">window.StockerboardPersonalConfig={"enabled":true,"firebaseConfig":{"apiKey":"AIzaSyA0EmbEUia3Yiao_ZyrFEUlytQxzIcMvys","appId":"1:24119577434:web:0230fccde5c534b6a2c163","authDomain":"gen-lang-client-0351310802.firebaseapp.com","measurementId":"G-3G23DE7RPS","messagingSenderId":"24119577434","projectId":"gen-lang-client-0351310802","storageBucket":"gen-lang-client-0351310802.firebasestorage.app"},"identity_enabled":true,"mode":"AUTH_ONLY","one_tap_enabled":false,"personal_research_enabled":false};</script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-functions-compat.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy | Stockerboard</title>
-    <meta name="description" content="Transparent privacy practices: local-first browser storage, optional Google Sign-in with Firestore sync, data governance standards, and user data deletion.">
+    <meta name="description" content="Transparent privacy practices: local-first browser storage, Google Sign-in and browser-stored watchlists, data governance standards, and user data deletion.">
     <link rel="canonical" href="https://stockerboard.com/privacy/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Stockerboard">
     <meta property="og:title" content="Privacy Policy | Stockerboard">
-    <meta property="og:description" content="Transparent privacy practices: local-first browser storage, optional Google Sign-in with Firestore sync, data governance standards, and user data deletion.">
+    <meta property="og:description" content="Transparent privacy practices: local-first browser storage, Google Sign-in and browser-stored watchlists, data governance standards, and user data deletion.">
     <meta property="og:url" content="https://stockerboard.com/privacy/">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Privacy Policy | Stockerboard">
-    <meta name="twitter:description" content="Transparent privacy practices: local-first browser storage, optional Google Sign-in with Firestore sync, data governance standards, and user data deletion.">
+    <meta name="twitter:description" content="Transparent privacy practices: local-first browser storage, Google Sign-in and browser-stored watchlists, data governance standards, and user data deletion.">
     
     <!-- Structured Data Schema -->
     <script type="application/ld+json">
@@ -23,7 +23,7 @@
       "@type": "WebPage",
       "name": "Privacy Policy",
       "url": "https://stockerboard.com/privacy/",
-      "description": "Transparent privacy practices: local-first browser storage, optional Google Sign-in with Firestore sync, data governance standards, and user data deletion.",
+      "description": "Transparent privacy practices: local-first browser storage, Google Sign-in and browser-stored watchlists, data governance standards, and user data deletion.",
       "publisher": {
         "@type": "Organization",
         "name": "Stockerboard",
@@ -458,7 +458,7 @@
     </style>
 <link rel="stylesheet" href="/scripts/site-shell.css">
 <script defer src="/scripts/site-shell.js"></script>
-<link rel="stylesheet" href="/scripts/personal-research.css?v=61dcf9233f12"><script defer src="/scripts/personal-research-contract.js?v=35cb787189b1"></script><script defer src="/scripts/personal-research-storage.js?v=d7af3a27de57"></script><script defer src="/scripts/personal-research-firebase.js?v=3375cb8621b0"></script><script defer src="/scripts/personal-research.js?v=b78aa771a13d"></script><script defer src="/scripts/personal-research-ui.js?v=1e968f496d3e"></script><script defer src="/scripts/personal-research-bootstrap.js?v=a210fb176799"></script><script defer src="/scripts/analytics.js?v=71177ad86897" data-config-sha256="78dccc89f20ecae6ef1387a33a0f851184dfb6af41125d9f941d5fd8d1363b35"></script></head>
+<link rel="stylesheet" href="/scripts/personal-research.css?v=cee6921f6a79"><script defer src="/scripts/personal-research-contract.js?v=00c71e1590eb"></script><script defer src="/scripts/personal-research-storage.js?v=900e3abe2bfc"></script><script defer src="/scripts/personal-research-firebase.js?v=963f0edd658a"></script><script defer src="/scripts/personal-research.js?v=dbfbc7708c74"></script><script defer src="/scripts/personal-research-ui.js?v=6157d1f8a506"></script><script defer src="/scripts/personal-research-bootstrap.js?v=690bc7a49393"></script><script defer src="/scripts/analytics.js?v=71177ad86897" data-config-sha256="78dccc89f20ecae6ef1387a33a0f851184dfb6af41125d9f941d5fd8d1363b35"></script></head>
 <body>
     <div class="page-wrapper">
         <!-- Header -->
@@ -524,23 +524,25 @@
     <li>Clearing browser site data removes local records. Clearing only cached files does not necessarily clear localStorage. Local deletion does not delete an existing cloud copy.</li>
 </ul>
 
-<h3>2. Authenticated Mode (Optional Cloud Sync)</h3>
+<h3>2. Google Sign-In with Browser Watchlists</h3>
 <p>
-    Users who wish to synchronize their watchlists across multiple devices may optionally sign in using <strong>Google Sign-In</strong>:
+    You may optionally sign in using <strong>Google Sign-In</strong>. The current release keeps watchlists on this browser; it does not synchronize them across devices:
 </p>
 <ul>
     <li>Authentication is handled securely via <strong>Firebase Authentication</strong> (Google identity provider).</li>
-    <li>When signed in, your public Google profile information (name, email address, avatar URL) and your synced stock watchlist array are stored in a secured <strong>Google Cloud Firestore</strong> database (under collection <code>users/{uid}</code>).</li>
-    <li>This data is used solely to keep your personal watchlist synchronized between your sessions.</li>
+    <li>Each signed-in account has a separate browser-stored watchlist of up to 500 companies. Google sign-in uses Firebase Authentication; this release does not save watchlists to Firestore or enable private cloud notes.</li>
+    <li>Guest and legacy browser lists are preserved separately. Copying them into your signed-in list requires an explicit action. Browser storage is not protection against another person with access to the same browser profile.</li>
+    <li>Your local <strong>Decision Journal</strong> (<code>stockerboard_decision_journal</code>) remains stored locally on this device only unless separately cleared in your browser.</li>
 </ul>
 
-<h2>Deleting your Stockerboard data</h2>
+<h2>Exporting and Deleting your Stockerboard data</h2>
 <p>
-    Signed-in users can remove their Stockerboard cloud data from within the application at any time:
+    Signed-in users can export or clear the active account's watchlist on this browser from Research account settings:
 </p>
 <ul>
-    <li><strong>In-App Deletion:</strong> Clicking <strong>'Delete Stockerboard Data'</strong> in the account menu requests removal of your user document stored in Firestore (including your synced watchlist, name, and email), clears Stockerboard watchlist data stored in this browser, and signs you out of the application.</li>
-    <li><strong>Authentication Identity:</strong> This action does not delete the user's Google account or Firebase Authentication identity. If you wish to revoke Google account sign-in permissions permanently, you can manage linked application permissions directly in your Google Account Security Dashboard.</li>
+    <li><strong>Export browser watchlist:</strong> Downloads the active account's local watchlist as JSON, without tokens or another account's list.</li>
+    <li><strong>Clear this browser watchlist:</strong> Clears that local list. It does not delete your Firebase Authentication identity, guest list or Decision Journal.</li>
+    <li>Clearing browser site data removes all local watchlists in that browser profile. Google/Firebase retains authentication records separately; contact community@stockerboard.com for authentication-account removal requests.</li>
 </ul>
 
 <h2>Telemetry &amp; Google Analytics 4 (GA4)</h2>

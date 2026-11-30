@@ -216,6 +216,11 @@
     }
 
     function refreshSyncLabelFromRevision() {
+        if (_state.mode === Contract.MODES.AUTH_ONLY && _state.user) {
+            _state.syncStatus = _state.lastError ? Contract.SYNC_STATUS.UNSAVED : Contract.SYNC_STATUS.LOCAL;
+            _state.syncMessage = _state.lastError ? 'Browser watchlist could not be saved' : 'Saved on this browser only; cloud saving is off';
+            return;
+        }
         if (_state.lifecycleState === Contract.STATES.UNAVAILABLE) {
             _state.syncStatus = Contract.SYNC_STATUS.UNAVAILABLE;
             _state.syncMessage = 'Private saving unavailable';
@@ -298,6 +303,14 @@
             displayName: user.displayName || '',
             photoURL: user.photoURL || '',
         };
+        if (_state.mode === Contract.MODES.AUTH_ONLY) {
+            const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
+            _state.watchlist = local.symbols.map(symbol=>({itemId:'SYM_'+symbol,symbol,...resolveSymbolIdentity(symbol)}));
+            _state.lastError = local.ok ? null : local.code;
+            _state.lifecycleState = local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
+            inspectLegacyImportOpportunity(user.uid);
+            refreshSyncLabelFromRevision(); notify(); return;
+        }
         _state.lifecycleState = Contract.STATES.ACCOUNT_LOADING;
         _state.syncStatus = Contract.SYNC_STATUS.LOADING;
         _state.syncMessage = 'Loading your private account...';
@@ -479,6 +492,13 @@
         return _authDeps.auth.signInWithEmailAndPassword(email, password);
     }
 
+    async function signInWithGoogle() {
+        if (!_authDeps?.auth || !root.firebase?.auth?.GoogleAuthProvider) throw new Error('Authentication unavailable');
+        const provider=new root.firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({prompt:'select_account'});
+        return _authDeps.auth.signInWithPopup(provider);
+    }
+
     async function signOut() {
         const uid = _state.user && _state.user.uid;
         _sessionGeneration += 1;
@@ -495,6 +515,12 @@
         const sym = Contract.normalizeSymbol(symbol);
         if (!Contract.isValidSymbol(sym)) {
             return { ok: false, code: 'INVALID_SYMBOL' };
+        }
+        if (_state.mode === Contract.MODES.AUTH_ONLY && _state.user) {
+            if (_state.lifecycleState === Contract.STATES.UNAVAILABLE) return {ok:false,code:'BROWSER_WATCHLIST_UNREADABLE'};
+            const exists = _state.watchlist.some(w=>w.symbol===sym);
+            const symbols = exists ? _state.watchlist.map(w=>w.symbol).filter(s=>s!==sym) : [..._state.watchlist.map(w=>w.symbol),sym];
+            return {...saveBrowserWatchlist(symbols),watched:!exists};
         }
 
         // Guest path: strict 3-company limit via versioned guest key
@@ -577,6 +603,7 @@
     }
 
     async function saveNote(draft) {
+        if (_state.mode === Contract.MODES.AUTH_ONLY) return {ok:false,code:'CLOUD_NOTES_DISABLED'};
         if (!_state.user) return { ok: false, code: 'SIGN_IN_REQUIRED' };
         if (![Contract.STATES.READY, Contract.STATES.UNSAVED, Contract.STATES.CONFLICT].includes(_state.lifecycleState)) {
             return { ok: false, code: 'ACCOUNT_NOT_WRITABLE' };
@@ -626,6 +653,7 @@
     }
 
     async function deleteNote(noteId) {
+        if (_state.mode === Contract.MODES.AUTH_ONLY) return {ok:false,code:'CLOUD_NOTES_DISABLED'};
         if (!_state.user || !Contract.isSafeId(noteId)) return { ok: false, code: 'INVALID_REQUEST' };
         const gen = _sessionGeneration;
         const uid = _state.user.uid;
@@ -665,6 +693,12 @@
 
     async function importLegacySelected(selectedSymbols) {
         if (!_state.user || !_state.legacyPreview) return { ok: false, code: 'NO_LEGACY_SOURCE' };
+        if (_state.mode === Contract.MODES.AUTH_ONLY) {
+            if(_state.lifecycleState===Contract.STATES.UNAVAILABLE)return {ok:false,code:'BROWSER_WATCHLIST_UNREADABLE'};
+            const result=saveBrowserWatchlist([..._state.watchlist.map(w=>w.symbol),...(selectedSymbols || _state.legacyPreview.items)]);
+            if(result.ok){Storage.setLocalMigrationDecision(_state.user.uid,_state.legacyPreview.digest,'IMPORTED',_localStorageRef);_state.legacyPreview=null;notify();}
+            return result;
+        }
         const gen = _sessionGeneration;
         const uid = _state.user.uid;
         const sourceDigest = _state.legacyPreview.digest;
@@ -702,6 +736,10 @@
 
     async function exportAccountData() {
         if (!_state.user || !_authDeps) throw new Error('Sign in required');
+        if (_state.mode === Contract.MODES.AUTH_ONLY) {
+            if(_state.lastError) throw new Error('Browser watchlist is unreadable or unsaved; export was not completed');
+            return {version:1,storage:'THIS_BROWSER_ONLY',watchlist:_state.watchlist.map(w=>w.symbol),exportedAt:new Date().toISOString()};
+        }
         const uid = _state.user.uid, gen = _sessionGeneration;
         const result = await _authDeps.callManaged('exportAccountData', {protocolVersion: Contract.PROTOCOL_VERSION, accountEpoch: _state.accountEpoch});
         if (gen !== _sessionGeneration || _state.user?.uid !== uid) throw new Error('STALE_SESSION_DISCARDED');
@@ -709,6 +747,7 @@
     }
 
     async function deleteAccount({ mode = 'CLEAR_CLOUD_DATA' } = {}) {
+        if (_state.mode === Contract.MODES.AUTH_ONLY) throw new Error('Cloud accounts are disabled; use the browser watchlist clear control');
         if (!_state.user || !_authDeps) throw new Error('Sign in required');
         const uid = _state.user.uid;
         if (!_deleteRequest || _deleteRequest.uid !== uid || _deleteRequest.confirmScope !== mode) {
@@ -732,7 +771,25 @@
         }
     }
 
+    function saveBrowserWatchlist(symbols) {
+        const result=Storage.writeOwnerBrowserWatchlist(_state.user.uid,symbols,_localStorageRef);
+        if(result.ok){_state.watchlist=result.symbols.map(symbol=>({itemId:'SYM_'+symbol,symbol,...resolveSymbolIdentity(symbol)}));_state.lastError=null;_state.lifecycleState=Contract.STATES.READY;}
+        else {_state.lastError=result.code;_state.lifecycleState=Contract.STATES.UNSAVED;}
+        refreshSyncLabelFromRevision();notify();return result;
+    }
+
+    async function importGuestWatchlist() {
+        if(_state.mode!==Contract.MODES.AUTH_ONLY || !_state.user) return {ok:false,code:'SIGN_IN_REQUIRED'};
+        if(_state.lifecycleState===Contract.STATES.UNAVAILABLE) return {ok:false,code:'BROWSER_WATCHLIST_UNREADABLE'};
+        return saveBrowserWatchlist([..._state.watchlist.map(w=>w.symbol),...Storage.readGuestWatchlist(_localStorageRef).symbols]);
+    }
+
     async function replaceWatchlist(symbols) {
+        if(!Array.isArray(symbols) || symbols.some(s=>typeof s!=='string')) return {ok:false,code:'INVALID_SYMBOL'};
+        if (_state.mode === Contract.MODES.AUTH_ONLY && _state.user) {
+            if (_state.lifecycleState===Contract.STATES.UNAVAILABLE && symbols.length) return {ok:false,code:'BROWSER_WATCHLIST_UNREADABLE'};
+            return saveBrowserWatchlist(symbols);
+        }
         const uid = _state.user?.uid || null, gen = _sessionGeneration;
         const normalized = [...new Set(symbols.map(Contract.normalizeSymbol))];
         if (!uid) {
@@ -755,6 +812,7 @@
     }
 
     async function startFresh() {
+        if(_state.mode===Contract.MODES.AUTH_ONLY) throw new Error('Cloud accounts are disabled');
         if (!_state.user) throw new Error('Sign in required');
         await _authDeps.callManaged('bootstrapAccount', {protocolVersion:Contract.PROTOCOL_VERSION,startFresh:true});
         return handleAuthChanged(_state.user);
@@ -789,9 +847,11 @@
         loadIdentityCatalogFromUrl,
         resolveSymbolIdentity,
         signInWithEmailPassword,
+        signInWithGoogle,
         signOut,
         toggleWatchlistSymbol,
         replaceWatchlist,
+        importGuestWatchlist,
         startFresh,
         saveNote,
         deleteNote,

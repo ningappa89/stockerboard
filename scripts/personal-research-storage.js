@@ -12,6 +12,34 @@
     const LEGACY_ARRAY_KEY = 'stockerboard_watchlist';
     const GUEST_STORAGE_KEY = 'stockerboard_guest_watchlist_v2';
     const RECEIPT_PREFIX = 'stockerboard_migration_receipt_';
+    const OWNER_BROWSER_PREFIX = 'stockerboard_owner_browser_watchlist_v1:';
+
+    function readOwnerBrowserWatchlist(uid, storage) {
+        const store = safeStorage(storage);
+        if (!uid || !store) return {ok:false,code:'BROWSER_STORAGE_UNAVAILABLE',symbols:[]};
+        try {
+            const raw = store.getItem(OWNER_BROWSER_PREFIX + encodeURIComponent(uid));
+            if (!raw) return {ok:true,symbols:[]};
+            const data = JSON.parse(raw);
+            if (data.version !== 1 || data.ownerUid !== uid || !Array.isArray(data.symbols)
+                || data.symbols.length > Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX
+                || data.symbols.some(s=>!Contract.isValidSymbol(s)) || new Set(data.symbols).size !== data.symbols.length) throw Error();
+            return {ok:true,symbols:data.symbols};
+        } catch (_) {return {ok:false,code:'BROWSER_WATCHLIST_UNREADABLE',symbols:[]};}
+    }
+
+    function writeOwnerBrowserWatchlist(uid, symbols, storage) {
+        const store = safeStorage(storage);
+        if (!uid || !store) return {ok:false,code:'BROWSER_STORAGE_UNAVAILABLE'};
+        if (!Array.isArray(symbols) || symbols.some(s=>typeof s !== 'string')) return {ok:false,code:'INVALID_SYMBOL'};
+        const clean = [...new Set(symbols.map(Contract.normalizeSymbol))];
+        if (clean.some(s=>!Contract.isValidSymbol(s))) return {ok:false,code:'INVALID_SYMBOL'};
+        if (clean.length > Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX) return {ok:false,code:'WATCHLIST_LIMIT_REACHED',limit:Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX};
+        try {
+            store.setItem(OWNER_BROWSER_PREFIX + encodeURIComponent(uid), JSON.stringify({version:1,ownerUid:uid,symbols:clean,updatedAt:new Date().toISOString()}));
+            return {ok:true,symbols:clean};
+        } catch (_) {return {ok:false,code:'BROWSER_STORAGE_UNAVAILABLE'};}
+    }
 
     function safeStorage(storage) {
         if (storage) return storage;
@@ -216,6 +244,8 @@
     return {
         LEGACY_ARRAY_KEY,
         GUEST_STORAGE_KEY,
+        readOwnerBrowserWatchlist,
+        writeOwnerBrowserWatchlist,
         fnv1aDigest,
         inspectLegacyBrowserWatchlist,
         readGuestWatchlist,

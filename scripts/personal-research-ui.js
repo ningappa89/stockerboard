@@ -133,11 +133,17 @@
 
     function renderWatchlistPanel(body, snap) {
         const notice = el('p', { className: 'sb-pr-muted' },
-            snap.user
+            snap.mode === 'AUTH_ONLY' && snap.user
+                ? 'Up to 500 companies are saved for this Google account on this browser only. They do not sync to other devices. Clearing site data removes them.'
+                : snap.user
                 ? 'Watchlist entries are stored in your private account (up to 500 issuers). Market and valuation numbers come from shared certified Stockerboard releases.'
                 : 'Guest watchlist stores up to 3 companies on this browser only.'
         );
         body.append(notice);
+        if(snap.mode==='AUTH_ONLY' && snap.user && Storage.readGuestWatchlist().symbols.length) {
+            body.append(el('p',{className:'sb-pr-muted'},'Your guest watchlist is preserved separately. Copy it here only if it belongs to you.'));
+            body.append(el('button',{type:'button',onClick:async()=>{const result=await Account.importGuestWatchlist();if(!result.ok)body.append(el('p',{role:'alert'},result.code));}},'Copy guest watchlist into this list'));
+        }
 
         if (!snap.watchlist.length) {
             body.append(el('div', { className: 'sb-pr-empty' }, 'No companies in your watchlist yet. Add a company from search or any company research page.'));
@@ -167,6 +173,10 @@
     }
 
     function renderNotesPanel(body, snap) {
+        if(snap.mode==='AUTH_ONLY') {
+            body.append(el('p',{className:'sb-pr-muted'},'Private cloud notes are not enabled. Your existing local Decision Journal remains available.'));
+            return;
+        }
         if (!snap.user) {
             body.append(el('div', { className: 'sb-pr-empty' }, 'Sign in to save private plain-text notes linked to companies.'));
             return;
@@ -306,6 +316,30 @@
     }
 
     function renderSettingsPanel(body, snap) {
+        if(snap.mode==='AUTH_ONLY') {
+            body.append(el('p',{className:'sb-pr-muted'},'Google sign-in identifies your browser watchlist. Watchlists stay on this device; cloud saving and private notes are off. Other people using this browser profile may access its stored data.'));
+            const message=el('p',{role:'status'},snap.lastError ? snap.syncMessage+' ('+snap.lastError+')' : '');
+            const actions=el('div',{className:'sb-pr-actions'});
+            if(!snap.user) actions.append(el('button',{type:'button',className:'sb-pr-btn-primary',onClick:async()=>{try{await Account.signInWithGoogle();}catch(err){message.textContent=err.code||'Google sign-in could not be completed';}}},'Sign in with Google'));
+            else {
+                actions.append(el('button',{type:'button',onClick:async()=>{
+                    try {
+                        const data=await Account.exportAccountData();
+                        const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+                        const anchor=el('a',{href:url,download:'stockerboard-browser-watchlist.json'});document.body.append(anchor);anchor.click();anchor.remove();URL.revokeObjectURL(url);
+                    } catch(err){message.textContent=err.message;}
+                }},'Export browser watchlist'));
+                if(Storage.readGuestWatchlist().symbols.length) actions.append(el('button',{type:'button',onClick:async()=>{
+                    const result=await Account.importGuestWatchlist();if(!result.ok)message.textContent=result.code;
+                }},'Copy guest watchlist into this list'));
+                actions.append(el('button',{type:'button',onClick:async()=>{
+                    if(!root.confirm('Clear this Google account\'s watchlist on this browser? Your guest list and Decision Journal remain.'))return;
+                    const result=await Account.replaceWatchlist([]);if(!result.ok)message.textContent=result.code;
+                }},'Clear this browser watchlist'));
+                actions.append(el('button',{type:'button',onClick:()=>Account.signOut()},'Sign out'));
+            }
+            body.append(actions,message);return;
+        }
         if (!snap.user) {
             body.append(el('p', { className: 'sb-pr-muted' }, snap.mode === 'DISABLED'
                 ? 'Account saving is temporarily unavailable. Public research and guest watchlists remain available.'
@@ -379,6 +413,8 @@
     }
 
     function syncCompanyButtons(snap) {
+        const notes=document.getElementById('btnPrivateNotes');
+        if(notes)notes.hidden=snap.mode==='AUTH_ONLY';
         const sym = getCurrentCompanySymbol();
         const btnWl = document.getElementById('btnWatchlist');
         if (btnWl && sym) {
@@ -397,6 +433,20 @@
         const dropdownEmail = document.getElementById('dropdownEmail');
         const dropdownWatchCount = document.getElementById('dropdownWatchCount');
         const badge = document.getElementById('syncBadge');
+        const notesMenu=document.getElementById('sbMenuNotesBtn');
+        if(notesMenu)notesMenu.hidden=snap.mode==='AUTH_ONLY';
+        const settingsMenu=document.getElementById('sbMenuSettingsBtn');
+        if(settingsMenu)settingsMenu.textContent=snap.mode==='AUTH_ONLY'?'Browser watchlist settings':'Settings / Export / Delete';
+        const cloudDelete=document.querySelector('#userDropdown [onclick*="deleteUserCloudData"]');
+        if(cloudDelete)cloudDelete.hidden=snap.mode==='AUTH_ONLY';
+
+        if (signinBtn) {
+            const unavailable = snap.mode === 'DISABLED' || snap.lifecycleState === 'UNAVAILABLE';
+            const label = signinBtn.querySelector('span');
+            if (label) label.textContent = unavailable ? 'Account unavailable' : 'Sign in';
+            signinBtn.setAttribute('aria-label', unavailable ? 'Account sign-in temporarily unavailable' : 'Sign in');
+            signinBtn.title = unavailable ? 'Account saving is temporarily unavailable. Guest watchlists still work.' : 'Sign in to your research account';
+        }
 
         if (snap.user) {
             if (signinBtn) signinBtn.style.display = 'none';
@@ -412,7 +462,7 @@
         }
         if (badge) {
             badge.className = `sync-badge sb-pr-status-${snap.syncStatus.toLowerCase()}`;
-            badge.textContent = escapeHtmlSafeStatus(snap.syncStatus);
+            badge.textContent = snap.mode==='AUTH_ONLY' && snap.user ? 'This browser' : escapeHtmlSafeStatus(snap.syncStatus);
             badge.setAttribute('aria-label', snap.syncMessage || escapeHtmlSafeStatus(snap.syncStatus));
         }
 
@@ -475,6 +525,7 @@
                 className: 'sb-pr-btn-secondary',
                 onClick: () => openDrawer('notes'),
             }, 'Private Note'));
+            document.getElementById('btnPrivateNotes').hidden=Account.getSnapshot().mode==='AUTH_ONLY';
         }
 
         // Wire dropdown menu shortcuts if header exists
