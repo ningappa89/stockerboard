@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 1.21,
-      "high": 1.26,
-      "low": 1.2,
-      "open": 1.25,
-      "time": "2025-11-21",
-      "volume": 4443636
-    },
-    {
       "close": 1.2,
       "high": 1.25,
       "low": 1.15,
@@ -2017,13 +2009,21 @@
       "open": 0.8,
       "time": "2026-11-30",
       "volume": 2406905
+    },
+    {
+      "close": 0.79,
+      "high": 0.8,
+      "low": 0.78,
+      "open": 0.79,
+      "time": "2026-12-01",
+      "volume": 1805998
     }
   ],
   "company_name": "RELIANCE COMMUNICATIONS LTD.",
   "history": {
-    "first_session": "2025-11-21",
+    "first_session": "2025-11-24",
     "has_full_52w_history": true,
-    "last_session": "2026-11-30",
+    "last_session": "2026-12-01",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.96x"
+    "volume_multiplier": "0.74x"
   },
   "price": {
-    "as_of": "2026-11-30",
-    "change": 0.0,
-    "change_pct": 0.0,
-    "close": 0.78,
+    "as_of": "2026-12-01",
+    "change": 0.01,
+    "change_pct": 1.28,
+    "close": 0.79,
     "previous_close": 0.78,
     "type": "EOD_CLOSE",
-    "volume": 2406905
+    "volume": 1805998
   },
   "range": {
-    "distance_from_high_pct": -39.53,
-    "distance_from_low_pct": 4.0,
+    "distance_from_high_pct": -38.76,
+    "distance_from_low_pct": 5.33,
     "high_52w": 1.29,
     "history_basis": "52_WEEK",
     "low_52w": 0.75,
-    "range_position_pct": 5.56
+    "range_position_pct": 7.41
   },
   "risk_model": {
-    "invalidation_floor": 0.75,
+    "invalidation_floor": 0.76,
     "risk_per_share": 0.5,
-    "technical_pivot": 0.8
+    "technical_pivot": 0.81
   },
   "schema_version": "1.0",
   "sector": null,

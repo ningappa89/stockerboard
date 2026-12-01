@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 2.95,
-      "high": 2.99,
-      "low": 2.85,
-      "open": 2.99,
-      "time": "2025-11-21",
-      "volume": 34912
-    },
-    {
       "close": 3.12,
       "high": 3.24,
       "low": 2.82,
@@ -2017,13 +2009,21 @@
       "open": 13.29,
       "time": "2026-11-30",
       "volume": 237816
+    },
+    {
+      "close": 11.74,
+      "high": 12.1,
+      "low": 11.74,
+      "open": 11.86,
+      "time": "2026-12-01",
+      "volume": 151447
     }
   ],
   "company_name": "VIJI FINANCE LTD",
   "history": {
-    "first_session": "2025-11-21",
+    "first_session": "2025-11-24",
     "has_full_52w_history": true,
-    "last_session": "2026-11-30",
+    "last_session": "2026-12-01",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 47,
+    "momentum_score": 42,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.26x"
+    "volume_multiplier": "0.78x"
   },
   "price": {
-    "as_of": "2026-11-30",
-    "change": -0.64,
-    "change_pct": -4.93,
-    "close": 12.35,
-    "previous_close": 12.99,
+    "as_of": "2026-12-01",
+    "change": -0.61,
+    "change_pct": -4.94,
+    "close": 11.74,
+    "previous_close": 12.35,
     "type": "EOD_CLOSE",
-    "volume": 237816
+    "volume": 151447
   },
   "range": {
-    "distance_from_high_pct": -28.36,
-    "distance_from_low_pct": 514.43,
+    "distance_from_high_pct": -31.9,
+    "distance_from_low_pct": 484.08,
     "high_52w": 17.24,
     "history_basis": "52_WEEK",
     "low_52w": 2.01,
-    "range_position_pct": 67.89
+    "range_position_pct": 63.89
   },
   "risk_model": {
-    "invalidation_floor": 11.92,
-    "risk_per_share": 0.68,
-    "technical_pivot": 12.6
+    "invalidation_floor": 11.33,
+    "risk_per_share": 0.64,
+    "technical_pivot": 11.97
   },
   "schema_version": "1.0",
   "sector": null,

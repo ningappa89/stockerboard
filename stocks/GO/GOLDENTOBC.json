@@ -1793,14 +1793,22 @@
       "open": 22.88,
       "time": "2026-11-30",
       "volume": 497
+    },
+    {
+      "close": 22.28,
+      "high": 22.99,
+      "low": 21.01,
+      "open": 21.01,
+      "time": "2026-12-01",
+      "volume": 1400
     }
   ],
   "company_name": "GOLDEN TOBACCO LTD.",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-11-30",
-    "sessions_available": 224
+    "last_session": "2026-12-01",
+    "sessions_available": 225
   },
   "industry": null,
   "isin": "INE973A01010",
@@ -1810,29 +1818,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.64x"
+    "volume_multiplier": "1.66x"
   },
   "price": {
-    "as_of": "2026-11-30",
-    "change": -0.83,
-    "change_pct": -3.63,
-    "close": 22.05,
-    "previous_close": 22.88,
+    "as_of": "2026-12-01",
+    "change": 0.23,
+    "change_pct": 1.04,
+    "close": 22.28,
+    "previous_close": 22.05,
     "type": "EOD_CLOSE",
-    "volume": 497
+    "volume": 1400
   },
   "range": {
-    "distance_from_high_pct": -33.78,
-    "distance_from_low_pct": 11.08,
+    "distance_from_high_pct": -33.09,
+    "distance_from_low_pct": 12.24,
     "high_52w": 33.3,
     "history_basis": "52_WEEK",
     "low_52w": 19.85,
-    "range_position_pct": 16.36
+    "range_position_pct": 18.07
   },
   "risk_model": {
-    "invalidation_floor": 21.28,
-    "risk_per_share": 1.21,
-    "technical_pivot": 22.49
+    "invalidation_floor": 21.5,
+    "risk_per_share": 1.23,
+    "technical_pivot": 22.73
   },
   "schema_version": "1.0",
   "sector": null,

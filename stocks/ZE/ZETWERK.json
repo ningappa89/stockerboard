@@ -209,14 +209,22 @@
       "open": 198.81,
       "time": "2026-11-30",
       "volume": 18253251
+    },
+    {
+      "close": 188.0,
+      "high": 199.22,
+      "low": 185.9,
+      "open": 195.5,
+      "time": "2026-12-01",
+      "volume": 3120688
     }
   ],
   "company_name": "Zetwerk Manufacturing Businesses Limited",
   "history": {
     "first_session": "2026-10-23",
     "has_full_52w_history": false,
-    "last_session": "2026-11-30",
-    "sessions_available": 26
+    "last_session": "2026-12-01",
+    "sessions_available": 27
   },
   "industry": null,
   "isin": "INE09PO01019",
@@ -224,31 +232,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 80,
-    "setup_type": "Pocket Pivot",
-    "volume_multiplier": "2.98x"
+    "momentum_score": 76,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.52x"
   },
   "price": {
-    "as_of": "2026-11-30",
-    "change": 7.01,
-    "change_pct": 3.74,
-    "close": 194.27,
-    "previous_close": 187.26,
+    "as_of": "2026-12-01",
+    "change": -6.27,
+    "change_pct": -3.23,
+    "close": 188.0,
+    "previous_close": 194.27,
     "type": "EOD_CLOSE",
-    "volume": 18253251
+    "volume": 3120688
   },
   "range": {
-    "distance_from_high_pct": -6.04,
-    "distance_from_low_pct": 52.49,
+    "distance_from_high_pct": -9.07,
+    "distance_from_low_pct": 47.57,
     "high_52w": 206.75,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 127.4,
-    "range_position_pct": 84.27
+    "range_position_pct": 76.37
   },
   "risk_model": {
-    "invalidation_floor": 187.47,
-    "risk_per_share": 10.69,
-    "technical_pivot": 198.16
+    "invalidation_floor": 181.42,
+    "risk_per_share": 10.34,
+    "technical_pivot": 191.76
   },
   "schema_version": "1.0",
   "sector": null,

@@ -369,14 +369,22 @@
       "open": 660.0,
       "time": "2026-11-30",
       "volume": 254823
+    },
+    {
+      "close": 656.65,
+      "high": 666.8,
+      "low": 655.0,
+      "open": 658.0,
+      "time": "2026-12-01",
+      "volume": 153079
     }
   ],
   "company_name": "SS Retail Limited",
   "history": {
     "first_session": "2026-09-23",
     "has_full_52w_history": false,
-    "last_session": "2026-11-30",
-    "sessions_available": 46
+    "last_session": "2026-12-01",
+    "sessions_available": 47
   },
   "industry": null,
   "isin": "INE1EQW01028",
@@ -384,31 +392,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 51,
+    "momentum_score": 50,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.26x"
+    "volume_multiplier": "0.16x"
   },
   "price": {
-    "as_of": "2026-11-30",
-    "change": 7.6,
-    "change_pct": 1.17,
-    "close": 659.9,
-    "previous_close": 652.3,
+    "as_of": "2026-12-01",
+    "change": -3.25,
+    "change_pct": -0.49,
+    "close": 656.65,
+    "previous_close": 659.9,
     "type": "EOD_CLOSE",
-    "volume": 254823
+    "volume": 153079
   },
   "range": {
-    "distance_from_high_pct": -25.69,
-    "distance_from_low_pct": 9.43,
+    "distance_from_high_pct": -26.05,
+    "distance_from_low_pct": 8.89,
     "high_52w": 888.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 603.05,
-    "range_position_pct": 19.95
+    "range_position_pct": 18.81
   },
   "risk_model": {
-    "invalidation_floor": 636.8,
-    "risk_per_share": 36.3,
-    "technical_pivot": 673.1
+    "invalidation_floor": 633.67,
+    "risk_per_share": 36.11,
+    "technical_pivot": 669.78
   },
   "schema_version": "1.0",
   "sector": null,

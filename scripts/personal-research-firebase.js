@@ -11,11 +11,15 @@
 
     let _initialized = false;
     let _mode = 'DISABLED';
+    let _capabilities = Contract.getCapabilities('DISABLED');
     let _auth = null;
     let _db = null;
     let _functions = null;
+    let _sdk = null;
     let _initError = null;
+    let _dbError = null;
     let _emulatorsConnected = false;
+    let _config = null;
     let _ready = Promise.resolve();
 
     const PRODUCTION_BLOCKED_HOSTS = [
@@ -29,15 +33,24 @@
     function resetForTests() {
         _initialized = false;
         _mode = 'DISABLED';
+        _capabilities = Contract.getCapabilities('DISABLED');
         _auth = null;
         _db = null;
         _functions = null;
+        _sdk = null;
         _initError = null;
+        _dbError = null;
         _emulatorsConnected = false;
+        _config = null;
+        _ready = Promise.resolve();
     }
 
     function installEmulatorNetworkFence(config) {
-        if (!config || !(config.mode === 'EMULATOR' || (config.mode === 'AUTH_ONLY' && config.emulators)) || typeof root.fetch !== 'function') return;
+        const usesEmulators =
+            config &&
+            (config.mode === 'EMULATOR' ||
+                ((config.mode === 'AUTH_ONLY' || config.mode === 'WATCHLIST_CLOUD_V1') && config.emulators));
+        if (!usesEmulators || typeof root.fetch !== 'function') return;
         if (root.__SB_EMULATOR_FETCH_FENCED__) return;
         const origFetch = root.fetch.bind(root);
         root.fetch = function fencedFetch(resource, init) {
@@ -53,30 +66,48 @@
         root.__SB_EMULATOR_FETCH_FENCED__ = true;
     }
 
+    function buildStateSnapshot() {
+        return {
+            ok: !_initError,
+            initialized: _initialized,
+            mode: _mode,
+            capabilities: _capabilities,
+            error: _initError,
+            dbError: _dbError,
+            auth: _auth,
+            db: _db,
+            functions: _functions,
+            sdk: _sdk,
+            emulatorsConnected: _emulatorsConnected,
+        };
+    }
+
     function initOnce(config, firebaseSdk) {
         if (_initialized) {
-            return { ok: !_initError, mode: _mode, error: _initError, auth: _auth, db: _db, functions: _functions, emulatorsConnected: _emulatorsConnected };
+            return buildStateSnapshot();
         }
         const check = Contract.validateModeConfig(config);
+        _config = config;
         _mode = check.mode;
+        _capabilities = Contract.getCapabilities(_mode);
         if (!check.ok) {
             _initialized = true;
             _initError = check.reason;
-            return { ok: false, mode: _mode, error: _initError, auth: null, db: null, functions: null, emulatorsConnected: false };
+            return buildStateSnapshot();
         }
         if (_mode === 'DISABLED') {
             _initialized = true;
-            return { ok: true, mode: _mode, error: null, auth: null, db: null, functions: null, emulatorsConnected: false };
+            return buildStateSnapshot();
         }
         const sdk = firebaseSdk || root.firebase;
         if (!sdk || typeof sdk.initializeApp !== 'function') {
             _initialized = true;
             _initError = 'FIREBASE_SDK_UNAVAILABLE';
-            return { ok: false, mode: _mode, error: _initError, auth: null, db: null, functions: null, emulatorsConnected: false };
+            return buildStateSnapshot();
         }
 
         try {
-            if (_mode === 'EMULATOR' || (_mode === 'AUTH_ONLY' && config.emulators)) {
+            if (config.emulators || _mode === 'EMULATOR') {
                 installEmulatorNetworkFence(config);
             }
             if (!sdk.apps || !sdk.apps.length) {
@@ -84,60 +115,90 @@
             } else if (!sdk.app().options || sdk.app().options.projectId !== config.firebaseConfig.projectId) {
                 _initialized = true;
                 _initError = 'PREBOUND_PROJECT_CONFLICT';
-                return { ok: false, mode: _mode, error: _initError, auth: null, db: null, functions: null, emulatorsConnected: false };
+                return buildStateSnapshot();
             }
+            _sdk = sdk;
 
             _auth = typeof sdk.auth === 'function' ? sdk.auth() : null;
-            _db = _mode !== 'AUTH_ONLY' && typeof sdk.firestore === 'function' ? sdk.firestore() : null;
-            _functions = _mode !== 'AUTH_ONLY' && typeof sdk.functions === 'function' ? sdk.functions() : null;
-
-            if (!_auth || (_mode !== 'AUTH_ONLY' && (!_db || !_functions || typeof _functions.httpsCallable !== 'function'))) {
+            if (!_auth) {
                 throw new Error('ACCOUNT_SERVICES_INCOMPLETE');
             }
-            if(_mode==='AUTH_ONLY' && config.emulators) {
-                _auth.useEmulator(config.emulators.authUrl,{disableWarnings:true});
-                _emulatorsConnected=true;
+
+            // WATCHLIST_CLOUD_V1 instantiates Firestore directly and NEVER touches Cloud Functions.
+            // If Firestore is temporarily unavailable in WATCHLIST_CLOUD_V1, Auth remains usable.
+            if (_mode === 'WATCHLIST_CLOUD_V1') {
+                _functions = null;
+                try {
+                    _db = typeof sdk.firestore === 'function' ? sdk.firestore() : null;
+                    if (!_db) {
+                        _dbError = 'FIRESTORE_UNAVAILABLE';
+                    }
+                } catch (fsErr) {
+                    _db = null;
+                    _dbError = (fsErr && fsErr.message) || 'FIRESTORE_INIT_ERROR';
+                }
+            } else if (_capabilities.callableFunctions) {
+                _db = typeof sdk.firestore === 'function' ? sdk.firestore() : null;
+                _functions = typeof sdk.functions === 'function' ? sdk.functions() : null;
+                if (!_db || !_functions || typeof _functions.httpsCallable !== 'function') {
+                    throw new Error('ACCOUNT_SERVICES_INCOMPLETE');
+                }
+            } else {
+                // AUTH_ONLY: neither Firestore nor Functions.
+                _db = null;
+                _functions = null;
             }
 
-            if (_mode === 'EMULATOR') {
+            if (config.emulators) {
                 const em = config.emulators;
-                if (!_auth || !_db || !_functions) {
-                    _initialized = true;
-                    _initError = 'EMULATOR_SERVICES_INCOMPLETE';
-                    return { ok: false, mode: _mode, error: _initError, auth: null, db: null, functions: null, emulatorsConnected: false };
+                if (typeof _auth.useEmulator === 'function' && em.authUrl) {
+                    _auth.useEmulator(em.authUrl, { disableWarnings: true });
+                } else if (_mode === 'EMULATOR' || _mode === 'AUTH_ONLY' || _mode === 'WATCHLIST_CLOUD_V1') {
+                    throw new Error('EMULATOR_CONNECTOR_MISSING');
                 }
-                if (!_emulatorsConnected) {
-                    if (typeof _auth.useEmulator !== 'function' || typeof _db.useEmulator !== 'function' || typeof _functions.useEmulator !== 'function') throw new Error('EMULATOR_CONNECTOR_MISSING');
-                    if (typeof _auth.useEmulator === 'function') {
-                        _auth.useEmulator(em.authUrl, { disableWarnings: true });
-                    }
-                    if (typeof _db.useEmulator === 'function') {
+
+                if (_mode === 'WATCHLIST_CLOUD_V1' && _db) {
+                    if (typeof _db.useEmulator !== 'function') {
+                        _db = null;
+                        _dbError = 'FIRESTORE_EMULATOR_CONNECTOR_MISSING';
+                    } else {
                         _db.useEmulator(em.firestoreHost, Number(em.firestorePort));
                     }
-                    if (typeof _functions.useEmulator === 'function') {
-                        const fnUrl = new URL(em.functionsUrl);
-                        _functions.useEmulator(fnUrl.hostname, Number(fnUrl.port));
+                } else if (_mode === 'EMULATOR') {
+                    if (typeof _db.useEmulator !== 'function' || typeof _functions.useEmulator !== 'function') {
+                        throw new Error('EMULATOR_CONNECTOR_MISSING');
                     }
-                    _emulatorsConnected = true;
+                    _db.useEmulator(em.firestoreHost, Number(em.firestorePort));
+                    const fnUrl = new URL(em.functionsUrl);
+                    _functions.useEmulator(fnUrl.hostname, Number(fnUrl.port));
                 }
+                _emulatorsConnected = true;
             }
 
-            // Use session-scoped Auth persistence for the MVP (explicit sign-in survives same-tab navigation/refresh cleanly).
+            // Session-scoped Auth persistence preserves login across same-tab reloads.
             if (_auth && typeof _auth.setPersistence === 'function' && sdk.auth && sdk.auth.Auth && sdk.auth.Auth.Persistence) {
                 _ready = _auth.setPersistence(sdk.auth.Auth.Persistence.SESSION);
             }
 
-            // Do not enable persistent Firestore offline queueing for V1.
+            // Persistent Firestore disk caching stays OFF across all modes in V1.
             _initialized = true;
-            return { ok: true, mode: _mode, error: null, auth: _auth, db: _db, functions: _functions, emulatorsConnected: _emulatorsConnected };
+            return buildStateSnapshot();
         } catch (err) {
             _initialized = true;
+            _auth = null;
+            _db = null;
+            _functions = null;
             _initError = err && err.message ? err.message : 'FIREBASE_INIT_ERROR';
-            return { ok: false, mode: _mode, error: _initError, auth: null, db: null, functions: null, emulatorsConnected: false };
+            return buildStateSnapshot();
         }
     }
 
     async function callManaged(name, payload) {
+        if (_mode === 'WATCHLIST_CLOUD_V1' || _mode === 'AUTH_ONLY' || !_capabilities.callableFunctions) {
+            const err = new Error('Callable backend is disabled in this mode.');
+            err.code = 'FUNCTIONS_DISABLED_IN_MODE';
+            throw err;
+        }
         if (!_functions || typeof _functions.httpsCallable !== 'function') {
             const err = new Error('Private account service is unavailable.');
             err.code = 'UNAVAILABLE';
@@ -148,11 +209,77 @@
         return res && res.data !== undefined ? res.data : res;
     }
 
+    function fieldValues() {
+        const fs = _sdk && _sdk.firestore;
+        const fv = fs && fs.FieldValue;
+        return {
+            serverTimestamp: () => (fv && typeof fv.serverTimestamp === 'function' ? fv.serverTimestamp() : new Date()),
+            increment: (n) => (fv && typeof fv.increment === 'function' ? fv.increment(n) : n),
+        };
+    }
+
+    // A blind SDK update can queue while offline, even without disk persistence.
+    // Closure must fail online instead of being replayed after an account switch.
+    async function closeWatchlistOnline(uid, operationId, isCurrentSession) {
+        if (_mode !== 'WATCHLIST_CLOUD_V1' || !_db || !_auth || !_config || typeof root.fetch !== 'function') {
+            throw Object.assign(new Error('Cloud erasure is unavailable; identity was not deleted.'), { code: 'CLOUD_UNAVAILABLE' });
+        }
+        const user = _auth.currentUser;
+        if (!user || user.uid !== uid || typeof user.getIdToken !== 'function' || !isCurrentSession()) {
+            throw Object.assign(new Error('Account changed before cloud erasure.'), { code: 'STALE_SESSION_DISCARDED' });
+        }
+        const token = await user.getIdToken(true);
+        if (!isCurrentSession() || !_auth.currentUser || _auth.currentUser.uid !== uid) {
+            throw Object.assign(new Error('Account changed before cloud erasure.'), { code: 'STALE_SESSION_DISCARDED' });
+        }
+        const database = `projects/${_config.firebaseConfig.projectId}/databases/(default)`;
+        const em = _config.emulators;
+        const origin = em ? `http://${em.firestoreHost}:${Number(em.firestorePort)}` : 'https://firestore.googleapis.com';
+        const write = {
+            update: { name: `${database}/documents/${Contract.SPARK_COLLECTION}/${uid}`, fields: {
+                status: { stringValue: 'CLOSED' }, items: { mapValue: { fields: {} } },
+                lastMutation: { mapValue: { fields: {
+                    id: { stringValue: operationId }, kind: { stringValue: 'CLOSE' }, itemKey: { stringValue: '' },
+                } } },
+            } },
+            updateMask: { fieldPaths: ['status', 'items', 'lastMutation'] },
+            updateTransforms: [
+                { fieldPath: 'generation', increment: { integerValue: '1' } },
+                { fieldPath: 'revision', increment: { integerValue: '1' } },
+                { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+                { fieldPath: 'closedAt', setToServerValue: 'REQUEST_TIME' },
+            ],
+            currentDocument: { exists: true },
+        };
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+            const response = await root.fetch(`${origin}/v1/${database}/documents:commit`, {
+                method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ writes: [write] }), signal: controller.signal,
+            });
+            if (!response.ok) {
+                const code = response.status === 403 ? 'permission-denied' : response.status === 404 ? 'not-found' : 'unavailable';
+                throw Object.assign(new Error('Cloud erasure was not confirmed; sign-in removal has not started.'), { code });
+            }
+            return { ok: true };
+        } finally { clearTimeout(timer); }
+    }
+
     return {
         initOnce,
         callManaged,
+        fieldValues,
+        closeWatchlistOnline,
         resetForTests,
         ready: () => _ready,
-        getState: () => ({ initialized: _initialized, mode: _mode, error: _initError, emulatorsConnected: _emulatorsConnected }),
+        getState: () => ({
+            initialized: _initialized,
+            mode: _mode,
+            capabilities: _capabilities,
+            error: _initError,
+            dbError: _dbError,
+            emulatorsConnected: _emulatorsConnected,
+        }),
     };
 });

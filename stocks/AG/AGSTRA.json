@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 5.49,
-      "high": 5.59,
-      "low": 5.45,
-      "open": 5.59,
-      "time": "2025-06-03",
-      "volume": 573532
-    },
-    {
       "close": 5.38,
       "high": 5.49,
       "low": 5.38,
@@ -2017,13 +2009,21 @@
       "open": 1.99,
       "time": "2026-11-30",
       "volume": 41896
+    },
+    {
+      "close": 2.01,
+      "high": 2.12,
+      "low": 1.98,
+      "open": 2.1,
+      "time": "2026-12-01",
+      "volume": 38034
     }
   ],
   "company_name": "AGS TRANSACT TECH LTD",
   "history": {
-    "first_session": "2025-06-03",
+    "first_session": "2025-06-04",
     "has_full_52w_history": true,
-    "last_session": "2026-11-30",
+    "last_session": "2026-12-01",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.4x"
+    "volume_multiplier": "0.37x"
   },
   "price": {
-    "as_of": "2026-11-30",
-    "change": 0.0,
-    "change_pct": 0.0,
-    "close": 2.06,
+    "as_of": "2026-12-01",
+    "change": -0.05,
+    "change_pct": -2.43,
+    "close": 2.01,
     "previous_close": 2.06,
     "type": "EOD_CLOSE",
-    "volume": 41896
+    "volume": 38034
   },
   "range": {
-    "distance_from_high_pct": -67.76,
-    "distance_from_low_pct": 11.35,
+    "distance_from_high_pct": -68.54,
+    "distance_from_low_pct": 8.65,
     "high_52w": 6.39,
     "history_basis": "52_WEEK",
     "low_52w": 1.85,
-    "range_position_pct": 4.63
+    "range_position_pct": 3.52
   },
   "risk_model": {
-    "invalidation_floor": 1.99,
+    "invalidation_floor": 1.94,
     "risk_per_share": 0.5,
-    "technical_pivot": 2.1
+    "technical_pivot": 2.05
   },
   "schema_version": "1.0",
   "sector": null,

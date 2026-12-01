@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head><script id="sb-personal-config">window.StockerboardPersonalConfig={"enabled":true,"firebaseConfig":{"apiKey":"AIzaSyA0EmbEUia3Yiao_ZyrFEUlytQxzIcMvys","appId":"1:24119577434:web:0230fccde5c534b6a2c163","authDomain":"gen-lang-client-0351310802.firebaseapp.com","measurementId":"G-3G23DE7RPS","messagingSenderId":"24119577434","projectId":"gen-lang-client-0351310802","storageBucket":"gen-lang-client-0351310802.firebasestorage.app"},"identity_enabled":true,"mode":"AUTH_ONLY","one_tap_enabled":false,"personal_research_enabled":false};</script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-functions-compat.js"></script>
+<head><script id="sb-personal-config">window.StockerboardPersonalConfig={"enabled":true,"firebaseConfig":{"apiKey":"AIzaSyA0EmbEUia3Yiao_ZyrFEUlytQxzIcMvys","appId":"1:24119577434:web:0230fccde5c534b6a2c163","authDomain":"gen-lang-client-0351310802.firebaseapp.com","measurementId":"G-3G23DE7RPS","messagingSenderId":"24119577434","projectId":"gen-lang-client-0351310802","storageBucket":"gen-lang-client-0351310802.firebasestorage.app"},"identity_enabled":true,"mode":"AUTH_ONLY","one_tap_enabled":false,"personal_research_enabled":false,"watchlist_cloud_enabled":false};</script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.9.0/firebase-functions-compat.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy | Stockerboard</title>
@@ -458,7 +458,7 @@
     </style>
 <link rel="stylesheet" href="/scripts/site-shell.css">
 <script defer src="/scripts/site-shell.js"></script>
-<link rel="stylesheet" href="/scripts/personal-research.css?v=cee6921f6a79"><script defer src="/scripts/personal-research-contract.js?v=00c71e1590eb"></script><script defer src="/scripts/personal-research-storage.js?v=900e3abe2bfc"></script><script defer src="/scripts/personal-research-firebase.js?v=963f0edd658a"></script><script defer src="/scripts/personal-research.js?v=dbfbc7708c74"></script><script defer src="/scripts/personal-research-ui.js?v=6157d1f8a506"></script><script defer src="/scripts/personal-research-bootstrap.js?v=690bc7a49393"></script><script defer src="/scripts/analytics.js?v=71177ad86897" data-config-sha256="78dccc89f20ecae6ef1387a33a0f851184dfb6af41125d9f941d5fd8d1363b35"></script></head>
+<link rel="stylesheet" href="/scripts/personal-research.css?v=55c6a53cbd5c"><script defer src="/scripts/personal-research-contract.js?v=92d0974ac089"></script><script defer src="/scripts/personal-research-storage.js?v=b3f0b73b8b3c"></script><script defer src="/scripts/personal-research-firebase.js?v=20d5eaa80431"></script><script defer src="/scripts/personal-research.js?v=1ed7c4362f27"></script><script defer src="/scripts/personal-research-ui.js?v=8f1deb30b4e1"></script><script defer src="/scripts/personal-research-bootstrap.js?v=fa9bd0228f3a"></script><script defer src="/scripts/analytics.js?v=71177ad86897" data-config-sha256="78dccc89f20ecae6ef1387a33a0f851184dfb6af41125d9f941d5fd8d1363b35"></script></head>
 <body>
     <div class="page-wrapper">
         <!-- Header -->
@@ -519,30 +519,31 @@
     When you visit Stockerboard without signing in:
 </p>
 <ul>
-    <li>Your watchlists, starred companies, and active visual theme preferences (<code>stockerboard_theme</code>) are stored <strong>exclusively in your browser's local storage (<code>localStorage</code>)</strong>.</li>
-    <li>Guest watchlists are not intentionally synced to Firestore. Hosting, authentication and analytics services may receive network request information, including IP addresses.</li>
+    <li>Your watchlists, starred companies, and active visual theme preferences (<code>stockerboard_theme</code>) are stored <strong>exclusively in your browser's local storage (<code>localStorage</code>)</strong> (guest limit: 3 companies).</li>
+    <li>Guest watchlists are not synced to Firestore. Hosting, authentication and analytics services may receive network request information, including IP addresses.</li>
     <li>Clearing browser site data removes local records. Clearing only cached files does not necessarily clear localStorage. Local deletion does not delete an existing cloud copy.</li>
 </ul>
 
-<h3>2. Google Sign-In with Browser Watchlists</h3>
+<h3>2. Google Sign-In with Browser Watchlists or Optional Cloud Watchlist Sync</h3>
 <p>
-    You may optionally sign in using <strong>Google Sign-In</strong>. The current release keeps watchlists on this browser; it does not synchronize them across devices:
+    You may optionally sign in using <strong>Google Sign-In</strong> via <strong>Firebase Authentication</strong>. Depending on the active rollout mode and your explicit storage choice:
 </p>
 <ul>
-    <li>Authentication is handled securely via <strong>Firebase Authentication</strong> (Google identity provider).</li>
-    <li>Each signed-in account has a separate browser-stored watchlist of up to 500 companies. Google sign-in uses Firebase Authentication; this release does not save watchlists to Firestore or enable private cloud notes.</li>
-    <li>Guest and legacy browser lists are preserved separately. Copying them into your signed-in list requires an explicit action. Browser storage is not protection against another person with access to the same browser profile.</li>
-    <li>Your local <strong>Decision Journal</strong> (<code>stockerboard_decision_journal</code>) remains stored locally on this device only unless separately cleared in your browser.</li>
+    <li><strong>Browser-only mode or before cloud opt-in:</strong> Up to 500 companies stay in a separate UID-scoped record in your browser (<code>This browser</code>). They do not synchronize across devices, and browser storage does not protect against other users of the same browser profile.</li>
+    <li><strong>Optional cloud watchlist sync (when enabled by rollout and explicit notice acknowledgment <code>WL_SPARK_NOTICE_V1</code>):</strong> Only your bounded watchlist reference keys (up to 500 companies) and synchronization metadata are saved in <strong>Google Cloud Firestore</strong> (project region Mumbai <code>asia-south1</code>, when provisioned) so you can reopen your list across signed-in devices. Private cloud notes, brokerage credentials, portfolio holdings, and bank records are never stored in cloud watchlists.</li>
+    <li>Guest and legacy browser lists are kept separate and are never automatically uploaded or merged without explicit action.</li>
+    <li>Your local <strong>Decision Journal</strong> (<code>stockerboard_decision_journal</code>) remains stored only in this browser and is never synced or deleted by cloud watchlist controls.</li>
 </ul>
 
 <h2>Exporting and Deleting your Stockerboard data</h2>
 <p>
-    Signed-in users can export or clear the active account's watchlist on this browser from Research account settings:
+    Signed-in users can export, clear, or close their watchlist storage from <strong>Research account settings</strong>:
 </p>
 <ul>
-    <li><strong>Export browser watchlist:</strong> Downloads the active account's local watchlist as JSON, without tokens or another account's list.</li>
-    <li><strong>Clear this browser watchlist:</strong> Clears that local list. It does not delete your Firebase Authentication identity, guest list or Decision Journal.</li>
-    <li>Clearing browser site data removes all local watchlists in that browser profile. Google/Firebase retains authentication records separately; contact community@stockerboard.com for authentication-account removal requests.</li>
+    <li><strong>Export watchlist JSON:</strong> Downloads the active account's watchlist (with reference keys and export timestamp, without tokens or passwords).</li>
+    <li><strong>Clear watchlist:</strong> Empties your watchlist entries (on this browser or in cloud storage) while preserving your Google/Firebase Authentication identity and your separate local Decision Journal.</li>
+    <li><strong>Close cloud account (when cloud sync is enabled):</strong> After recent Google confirmation, empties your cloud watchlist entries, establishes a terminal closure marker (retained temporarily, proposed 30 days, to block stale device recreation and verify cleanup), and requests deletion of your Firebase Authentication identity. Retained browser copies on other devices are not remotely deleted by Firebase and must be cleared in those browsers.</li>
+    <li>There is no restore-from-backup service for cleared or closed watchlists. Contact <a href="mailto:community@stockerboard.com" style="color: var(--brand-green);">community@stockerboard.com</a> with a redacted diagnostic file for support or verified account-removal requests.</li>
 </ul>
 
 <h2>Telemetry &amp; Google Analytics 4 (GA4)</h2>

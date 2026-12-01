@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 235.1,
-      "high": 242.05,
-      "low": 234.5,
-      "open": 236.3,
-      "time": "2025-11-20",
-      "volume": 803
-    },
-    {
       "close": 245.1,
       "high": 248.25,
       "low": 235.35,
@@ -2017,13 +2009,21 @@
       "open": 467.6,
       "time": "2026-11-30",
       "volume": 316
+    },
+    {
+      "close": 496.0,
+      "high": 496.0,
+      "low": 477.0,
+      "open": 495.0,
+      "time": "2026-12-01",
+      "volume": 1295
     }
   ],
   "company_name": "UNIVERSUS PHOTO IMAGINGS LIMIT",
   "history": {
-    "first_session": "2025-11-20",
+    "first_session": "2025-11-21",
     "has_full_52w_history": true,
-    "last_session": "2026-11-30",
+    "last_session": "2026-12-01",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 56,
+    "momentum_score": 59,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.39x"
+    "volume_multiplier": "1.58x"
   },
   "price": {
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-01",
     "change": 9.5,
-    "change_pct": 1.99,
-    "close": 486.5,
-    "previous_close": 477.0,
+    "change_pct": 1.95,
+    "close": 496.0,
+    "previous_close": 486.5,
     "type": "EOD_CLOSE",
-    "volume": 316
+    "volume": 1295
   },
   "range": {
-    "distance_from_high_pct": -22.13,
-    "distance_from_low_pct": 169.38,
+    "distance_from_high_pct": -20.61,
+    "distance_from_low_pct": 174.64,
     "high_52w": 624.75,
     "history_basis": "52_WEEK",
     "low_52w": 180.6,
-    "range_position_pct": 68.87
+    "range_position_pct": 71.01
   },
   "risk_model": {
-    "invalidation_floor": 469.47,
-    "risk_per_share": 26.76,
-    "technical_pivot": 496.23
+    "invalidation_floor": 478.64,
+    "risk_per_share": 27.28,
+    "technical_pivot": 505.92
   },
   "schema_version": "1.0",
   "sector": null,

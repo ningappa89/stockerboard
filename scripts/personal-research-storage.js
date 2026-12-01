@@ -13,33 +13,7 @@
     const GUEST_STORAGE_KEY = 'stockerboard_guest_watchlist_v2';
     const RECEIPT_PREFIX = 'stockerboard_migration_receipt_';
     const OWNER_BROWSER_PREFIX = 'stockerboard_owner_browser_watchlist_v1:';
-
-    function readOwnerBrowserWatchlist(uid, storage) {
-        const store = safeStorage(storage);
-        if (!uid || !store) return {ok:false,code:'BROWSER_STORAGE_UNAVAILABLE',symbols:[]};
-        try {
-            const raw = store.getItem(OWNER_BROWSER_PREFIX + encodeURIComponent(uid));
-            if (!raw) return {ok:true,symbols:[]};
-            const data = JSON.parse(raw);
-            if (data.version !== 1 || data.ownerUid !== uid || !Array.isArray(data.symbols)
-                || data.symbols.length > Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX
-                || data.symbols.some(s=>!Contract.isValidSymbol(s)) || new Set(data.symbols).size !== data.symbols.length) throw Error();
-            return {ok:true,symbols:data.symbols};
-        } catch (_) {return {ok:false,code:'BROWSER_WATCHLIST_UNREADABLE',symbols:[]};}
-    }
-
-    function writeOwnerBrowserWatchlist(uid, symbols, storage) {
-        const store = safeStorage(storage);
-        if (!uid || !store) return {ok:false,code:'BROWSER_STORAGE_UNAVAILABLE'};
-        if (!Array.isArray(symbols) || symbols.some(s=>typeof s !== 'string')) return {ok:false,code:'INVALID_SYMBOL'};
-        const clean = [...new Set(symbols.map(Contract.normalizeSymbol))];
-        if (clean.some(s=>!Contract.isValidSymbol(s))) return {ok:false,code:'INVALID_SYMBOL'};
-        if (clean.length > Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX) return {ok:false,code:'WATCHLIST_LIMIT_REACHED',limit:Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX};
-        try {
-            store.setItem(OWNER_BROWSER_PREFIX + encodeURIComponent(uid), JSON.stringify({version:1,ownerUid:uid,symbols:clean,updatedAt:new Date().toISOString()}));
-            return {ok:true,symbols:clean};
-        } catch (_) {return {ok:false,code:'BROWSER_STORAGE_UNAVAILABLE'};}
-    }
+    const OWNER_STORAGE_PREF_PREFIX = 'stockerboard_storage_pref_v1:';
 
     function safeStorage(storage) {
         if (storage) return storage;
@@ -61,6 +35,134 @@
             h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
         }
         return ('00000000' + h1.toString(16)).slice(-8) + ('00000000' + h2.toString(16)).slice(-8);
+    }
+
+    function inspectOwnerBrowserWatchlist(uid, storage) {
+        const store = safeStorage(storage);
+        if (!uid || !store) {
+            return { status: 'UNAVAILABLE', ok: false, code: 'BROWSER_STORAGE_UNAVAILABLE', symbols: [], digest: null, rawForExport: null, error: 'BROWSER_STORAGE_UNAVAILABLE' };
+        }
+        const storageKey = OWNER_BROWSER_PREFIX + encodeURIComponent(uid);
+        let raw = null;
+        try {
+            raw = store.getItem(storageKey);
+        } catch (err) {
+            return { status: 'UNAVAILABLE', ok: false, code: 'BROWSER_STORAGE_UNAVAILABLE', symbols: [], digest: null, rawForExport: null, error: String(err) };
+        }
+        if (!raw) {
+            return { status: 'EMPTY', ok: true, code: null, symbols: [], digest: null, rawForExport: null, error: null };
+        }
+        const byteLen = Contract ? Contract.utf8ByteLength(raw) : raw.length;
+        try {
+            const data = JSON.parse(raw);
+            if (
+                !data ||
+                data.version !== 1 ||
+                data.ownerUid !== uid ||
+                !Array.isArray(data.symbols) ||
+                data.symbols.length > (Contract ? Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX : 500) ||
+                data.symbols.some((s) => !Contract || !Contract.isValidSymbol(s)) ||
+                new Set(data.symbols).size !== data.symbols.length
+            ) {
+                return {
+                    status: 'CORRUPT',
+                    ok: false,
+                    code: 'BROWSER_WATCHLIST_UNREADABLE',
+                    symbols: [],
+                    digest: fnv1aDigest(raw),
+                    rawForExport: raw,
+                    rawLength: byteLen,
+                    error: 'BROWSER_WATCHLIST_UNREADABLE',
+                };
+            }
+            return {
+                status: data.symbols.length ? 'AVAILABLE' : 'EMPTY',
+                ok: true,
+                code: null,
+                symbols: data.symbols.slice(),
+                updatedAt: data.updatedAt || null,
+                digest: data.symbols.length ? fnv1aDigest(JSON.stringify(data.symbols)) : null,
+                rawForExport: raw,
+                rawLength: byteLen,
+                error: null,
+            };
+        } catch (_) {
+            return {
+                status: 'CORRUPT',
+                ok: false,
+                code: 'BROWSER_WATCHLIST_UNREADABLE',
+                symbols: [],
+                digest: fnv1aDigest(raw),
+                rawForExport: raw,
+                rawLength: byteLen,
+                error: 'BROWSER_WATCHLIST_UNREADABLE',
+            };
+        }
+    }
+
+    function readOwnerBrowserWatchlist(uid, storage) {
+        const res = inspectOwnerBrowserWatchlist(uid, storage);
+        if (!res.ok) return { ok: false, code: res.code, symbols: [] };
+        return { ok: true, symbols: res.symbols };
+    }
+
+    function writeOwnerBrowserWatchlist(uid, symbols, storage) {
+        const store = safeStorage(storage);
+        if (!uid || !store) return { ok: false, code: 'BROWSER_STORAGE_UNAVAILABLE' };
+        if (!Array.isArray(symbols) || symbols.some((s) => typeof s !== 'string')) {
+            return { ok: false, code: 'INVALID_SYMBOL' };
+        }
+        const clean = [...new Set(symbols.map(Contract.normalizeSymbol))];
+        if (clean.some((s) => !Contract.isValidSymbol(s))) {
+            return { ok: false, code: 'INVALID_SYMBOL' };
+        }
+        if (clean.length > Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX) {
+            return { ok: false, code: 'WATCHLIST_LIMIT_REACHED', limit: Contract.BUDGETS.ACCOUNT_WATCHLIST_MAX };
+        }
+        try {
+            store.setItem(
+                OWNER_BROWSER_PREFIX + encodeURIComponent(uid),
+                JSON.stringify({ version: 1, ownerUid: uid, symbols: clean, updatedAt: new Date().toISOString() })
+            );
+            return { ok: true, symbols: clean };
+        } catch (_) {
+            return { ok: false, code: 'BROWSER_STORAGE_UNAVAILABLE' };
+        }
+    }
+
+    function clearOwnerBrowserWatchlist(uid, storage) {
+        const store = safeStorage(storage);
+        if (!uid || !store) return false;
+        try {
+            store.removeItem(OWNER_BROWSER_PREFIX + encodeURIComponent(uid));
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    function getStoragePreference(uid, storage) {
+        const store = safeStorage(storage);
+        if (!uid || !store) return null;
+        try {
+            const val = store.getItem(OWNER_STORAGE_PREF_PREFIX + encodeURIComponent(uid));
+            return val === 'CLOUD' || val === 'BROWSER' ? val : null;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function setStoragePreference(uid, pref, storage) {
+        const store = safeStorage(storage);
+        if (!uid || !store) return;
+        try {
+            const key = OWNER_STORAGE_PREF_PREFIX + encodeURIComponent(uid);
+            if (pref === 'CLOUD' || pref === 'BROWSER') {
+                store.setItem(key, pref);
+            } else {
+                store.removeItem(key);
+            }
+        } catch (_) {}
     }
 
     function inspectLegacyBrowserWatchlist(storage) {
@@ -125,7 +227,10 @@
                 continue;
             }
             const sym = Contract ? Contract.normalizeSymbol(entry) : entry.trim().toUpperCase();
-            if (!sym) continue;
+            if (!sym || (Contract && !Contract.isValidSymbol(sym))) {
+                invalidEntries.push(entry);
+                continue;
+            }
             if (!seen.has(sym)) {
                 seen.add(sym);
                 cleaned.push(sym);
@@ -244,8 +349,13 @@
     return {
         LEGACY_ARRAY_KEY,
         GUEST_STORAGE_KEY,
+        OWNER_BROWSER_PREFIX,
+        inspectOwnerBrowserWatchlist,
         readOwnerBrowserWatchlist,
         writeOwnerBrowserWatchlist,
+        clearOwnerBrowserWatchlist,
+        getStoragePreference,
+        setStoragePreference,
         fnv1aDigest,
         inspectLegacyBrowserWatchlist,
         readGuestWatchlist,
