@@ -441,7 +441,18 @@
     let dialogOpenState = false;
     let dossierReturnContext = null;
     const dialogBackgroundState = new Map();
+    let dialogBackgroundObserver = null;
     let dialogBodyOverflow = '';
+
+    function inertDialogBackground(drawer, overlay) {
+        for (let branch = drawer; branch && branch !== document.body; branch = branch.parentElement) {
+            for (const sibling of branch.parentElement?.children || []) {
+                if (sibling === branch || sibling === overlay || /^(SCRIPT|STYLE|LINK)$/.test(sibling.tagName)) continue;
+                if (!dialogBackgroundState.has(sibling)) dialogBackgroundState.set(sibling, sibling.inert);
+                sibling.inert = true;
+            }
+        }
+    }
 
     function getFocusableIn(container) {
         if (!container) return [];
@@ -489,11 +500,15 @@
                 dialogBodyOverflow = document.body.style.overflow;
                 // Disable all background branches, including the account launcher
                 // outside .container, while retaining their previous inert states.
-                for (let branch = drawer; branch && branch !== document.body; branch = branch.parentElement) {
-                    for (const sibling of branch.parentElement?.children || []) {
-                        if (sibling === branch || sibling === overlay || /^(SCRIPT|STYLE|LINK)$/.test(sibling.tagName)) continue;
-                        dialogBackgroundState.set(sibling, sibling.inert);
-                        sibling.inert = true;
+                inertDialogBackground(drawer, overlay);
+                // Account controls can arrive after the dialog opens. Observe
+                // only ancestor child lists, not the entire page subtree.
+                if (typeof MutationObserver !== 'undefined') {
+                    dialogBackgroundObserver = new MutationObserver(() => {
+                        if (dialogOpenState) inertDialogBackground(drawer, overlay);
+                    });
+                    for (let branch = drawer; branch && branch !== document.body; branch = branch.parentElement) {
+                        if (branch.parentElement) dialogBackgroundObserver.observe(branch.parentElement, { childList: true });
                     }
                 }
             }
@@ -517,6 +532,8 @@
             const wasOpen = dialogOpenState;
             dialogOpenState = false;
             document.removeEventListener('keydown', handleDrawerTrap, true);
+            dialogBackgroundObserver?.disconnect();
+            dialogBackgroundObserver = null;
             for (const [node, inert] of dialogBackgroundState) node.inert = inert;
             dialogBackgroundState.clear();
             if (wasOpen) document.body.style.overflow = dialogBodyOverflow;

@@ -335,7 +335,10 @@
     function normalizeMomentum(raw, context) {
         const ctx = context || {};
         const score = parseFinite(raw.momentum_score);
-        if (score === null || score < 0 || score > 100) {
+        // This screen's score is derived from distance to the high. A held
+        // range must not leave its dependent score looking trustworthy.
+        if (raw.signals_unavailable === true || raw.range_status === 'UNAVAILABLE'
+                || score === null || score < 0 || score > 100) {
             return {
                 score: null,
                 formatted: 'Unavailable',
