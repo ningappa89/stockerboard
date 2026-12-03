@@ -1601,14 +1601,22 @@
       "open": 1.57,
       "time": "2026-12-02",
       "volume": 64163
+    },
+    {
+      "close": 1.62,
+      "high": 1.62,
+      "low": 1.53,
+      "open": 1.59,
+      "time": "2026-12-03",
+      "volume": 506232
     }
   ],
   "company_name": "HOUSING DEV & INFRA LTD",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-02",
-    "sessions_available": 200
+    "last_session": "2026-12-03",
+    "sessions_available": 201
   },
   "industry": null,
   "isin": "INE191I01012",
@@ -1617,30 +1625,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.44x"
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "3.08x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": -0.02,
-    "change_pct": -1.27,
-    "close": 1.55,
-    "previous_close": 1.57,
+    "as_of": "2026-12-03",
+    "change": 0.07,
+    "change_pct": 4.52,
+    "close": 1.62,
+    "previous_close": 1.55,
     "type": "EOD_CLOSE",
-    "volume": 64163
+    "volume": 506232
   },
   "range": {
-    "distance_from_high_pct": -43.43,
-    "distance_from_low_pct": 28.1,
+    "distance_from_high_pct": -40.88,
+    "distance_from_low_pct": 33.88,
     "high_52w": 2.74,
     "history_basis": "52_WEEK",
     "low_52w": 1.21,
-    "range_position_pct": 22.22
+    "range_position_pct": 26.8
   },
   "risk_model": {
-    "invalidation_floor": 1.5,
+    "invalidation_floor": 1.56,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.58
+    "technical_pivot": 1.65
   },
   "schema_version": "1.0",
   "sector": null,

@@ -2,208 +2,208 @@
   "schema_version": 1,
   "status": "CERTIFIED",
   "screen_policy": "LIQUID_NSE_EQ_52W_V1",
-  "market_session": "2026-12-02",
-  "gold_run_id": "gold_run_00ab4f3b6cb7",
+  "market_session": "2026-12-03",
+  "gold_run_id": "gold_run_032a63aac69a",
   "ratio_release_id": "DOSSIER_V2_ROE_e26a97588f62d271_de8e1f270ab69421",
-  "screened_count": 344,
+  "screened_count": 343,
   "stockme_policy": "STOCKME_52W_SCORE_V1",
   "stockme_candidate_count": 100,
-  "stockme_qualified_count": 7,
-  "stockme_session": "2026-12-02",
-  "home_market_session": "2026-12-02",
+  "stockme_qualified_count": 6,
+  "stockme_session": "2026-12-03",
+  "home_market_session": "2026-12-03",
   "home_universe_count": 2629,
-  "main_roe_count": 172,
-  "breadth_pct": 11.3,
+  "main_roe_count": 175,
+  "breadth_pct": 11.4,
   "cup_with_handle": {
     "status": "PREVIEW",
     "enabled": true,
     "preview": true,
     "requested_mode": "preview",
-    "session": "2026-12-02",
-    "runtime_seconds": 18.61,
+    "session": "2026-12-03",
+    "runtime_seconds": 35.92,
     "coverage": {
       "cohort": 2629,
-      "excluded": 1215,
+      "excluded": 1219,
       "exclusion_reasons": {
-        "BELOW_LIQUIDITY_FLOOR": 844,
-        "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 321,
-        "NO_CURRENT_SESSION_BAR": 39,
+        "BELOW_LIQUIDITY_FLOOR": 849,
+        "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 319,
+        "NO_CURRENT_SESSION_BAR": 40,
         "UNRESOLVED_SECURITY_IDENTITY": 11
       },
-      "matched": 4,
-      "no_match": 1410,
-      "scanned": 1414
+      "matched": 3,
+      "no_match": 1407,
+      "scanned": 1410
     },
     "release_gates": {
       "ready": false,
       "backfill_passed": true,
       "holdout_passed": false,
       "shadow_passed": false,
-      "shadow_sessions": 7,
+      "shadow_sessions": 8,
       "required_shadow_sessions": 20,
       "p95_seconds": 62.0
     },
-    "index_sha256": "5db7ef833d8221956a946d833c9431682db91dac9bc91bf606332e477b80b9de"
+    "index_sha256": "5b1dd58e3b88ad160f0b44b46a6a20d5994b45c07e70bafdb2d7a759d858252f"
   },
   "patterns": {
     "revision": "PATTERNS_PRO_V2",
     "status": "AVAILABLE",
-    "session": "2026-12-02",
-    "gold_run_id": "gold_run_00ab4f3b6cb7",
-    "index_sha256": "8919a9b9e7e026da4a87d8ad173297bae6290b3bc92d6a10f03e89c97549672f",
+    "session": "2026-12-03",
+    "gold_run_id": "gold_run_032a63aac69a",
+    "index_sha256": "078a1d8e9b02163329b40e9d158d80fb0975c0035de0af40d6dc5f572f7f9d56",
     "families": {
       "cup-with-handle": {
         "title": "Cup with Handle",
         "status": "AVAILABLE",
-        "execution_key": "700b6fed0e3239e138712671dfb30dd4",
-        "path": "pro-research/patterns/releases/e17b004d13ecc67d06da79af/cup-with-handle.json",
-        "sha256": "87126d5571e578b14972cd6d769cb633fa0f0552a1f75189767b83631545f2e4",
+        "execution_key": "ec7a3f0b1b0a50c97c52aed216ead1b6",
+        "path": "pro-research/patterns/releases/786b3d0dccc3a5b934131bf5/cup-with-handle.json",
+        "sha256": "884bf75d74b9b47ea7b8a98e4b156fcbc0881ddeb6c22d2afa48414c334b4cca",
         "coverage": {
           "closed": 0,
           "cohort": 2629,
           "confirmed_today": 0,
           "current": 2,
-          "excluded": 1215,
+          "excluded": 1219,
           "exclusion_reasons": {
-            "BELOW_LIQUIDITY_FLOOR": 844,
-            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 321,
-            "NO_CURRENT_SESSION_BAR": 39,
+            "BELOW_LIQUIDITY_FLOOR": 849,
+            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 319,
+            "NO_CURRENT_SESSION_BAR": 40,
             "UNRESOLVED_SECURITY_IDENTITY": 11
           },
-          "historical": 2,
-          "matched": 4,
-          "no_match": 1410,
-          "scanned": 1414
+          "historical": 1,
+          "matched": 3,
+          "no_match": 1407,
+          "scanned": 1410
         },
         "algorithm_version": "CUP_WITH_HANDLE_ENGINE_V2.2",
         "policy_sha256": "7b11a9aa8c189d5916191c085d23f0612ff4f1ccac048da16e6636d1d0db1970",
-        "runtime_seconds": 4.453,
-        "scan_run_id": "07f6190457684093ab684982161c4114",
-        "scan_completed_at": "2026-12-03T04:34:57.714222+00:00"
+        "runtime_seconds": 5.11,
+        "scan_run_id": "fa4fefe041c74333a2e54d64686bac5a",
+        "scan_completed_at": "2026-12-03T12:41:07.027796+00:00"
       },
       "flat-base": {
         "title": "Flat Base",
         "status": "AVAILABLE",
-        "execution_key": "daa20013a64ccd52edadf717a382f57c",
-        "path": "pro-research/patterns/releases/98d80f2fa97e9fab573aef74/flat-base.json",
-        "sha256": "1b25ada3d8908d98091764da331899a8690c450a461b91f59589037958b37e5a",
+        "execution_key": "57de077c4944c018a6be314869edd79b",
+        "path": "pro-research/patterns/releases/573aa5c0910d5ea98063c6f8/flat-base.json",
+        "sha256": "3cb28605369b8ce0909e1960f7c8fe33ee46d2115687d61a8fdb361805414bfb",
         "coverage": {
-          "closed": 470,
+          "closed": 462,
           "cohort": 2629,
           "confirmed_today": 0,
-          "current": 43,
-          "excluded": 1215,
+          "current": 63,
+          "excluded": 1219,
           "exclusion_reasons": {
-            "BELOW_LIQUIDITY_FLOOR": 844,
-            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 321,
-            "NO_CURRENT_SESSION_BAR": 39,
+            "BELOW_LIQUIDITY_FLOOR": 849,
+            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 319,
+            "NO_CURRENT_SESSION_BAR": 40,
             "UNRESOLVED_SECURITY_IDENTITY": 11
           },
           "historical": 28,
-          "matched": 541,
-          "no_match": 873,
-          "scanned": 1414
+          "matched": 553,
+          "no_match": 857,
+          "scanned": 1410
         },
         "algorithm_version": "FLAT_BASE_ENGINE_V1.2",
         "policy_sha256": "f0f4f07320928f3e83db48770b56bfb13da9073e66900edd349f10e7480a317e",
-        "runtime_seconds": 5.688,
-        "scan_run_id": "2f94a9a6349941c6bc081353c32935a4",
-        "scan_completed_at": "2026-12-03T04:34:58.964769+00:00"
+        "runtime_seconds": 7.547,
+        "scan_run_id": "4e44d81cac7a4a5fad9d81449dac596b",
+        "scan_completed_at": "2026-12-03T12:41:09.486575+00:00"
       },
       "double-bottom": {
         "title": "Double Bottom (W)",
         "status": "AVAILABLE",
-        "execution_key": "0b2b647ef03cc2b93119a5186fbad334",
-        "path": "pro-research/patterns/releases/c2f01ff1ef1d52322f6a3cee/double-bottom.json",
-        "sha256": "362e7cbdb4eb97119a3a1960a75f95b41be0ac1cb676edf877f3c4db86373c13",
+        "execution_key": "3dbb9f27511d0c0e2f39bf593b366cec",
+        "path": "pro-research/patterns/releases/091f77499f73f0ef54782ab7/double-bottom.json",
+        "sha256": "47d08cffc65bb783abce1172e15ec8d42de3586c4bd9aacdb1422076dfb0e3df",
         "coverage": {
-          "closed": 825,
+          "closed": 819,
           "cohort": 2629,
           "confirmed_today": 0,
-          "current": 136,
-          "excluded": 1215,
+          "current": 135,
+          "excluded": 1219,
           "exclusion_reasons": {
-            "BELOW_LIQUIDITY_FLOOR": 844,
-            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 321,
-            "NO_CURRENT_SESSION_BAR": 39,
+            "BELOW_LIQUIDITY_FLOOR": 849,
+            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 319,
+            "NO_CURRENT_SESSION_BAR": 40,
             "UNRESOLVED_SECURITY_IDENTITY": 11
           },
-          "historical": 367,
-          "matched": 1328,
+          "historical": 370,
+          "matched": 1324,
           "no_match": 86,
-          "scanned": 1414
+          "scanned": 1410
         },
         "algorithm_version": "DOUBLE_BOTTOM_ENGINE_V1.2",
         "policy_sha256": "8faf412e37e66042504664e3f2ef397dc3a9d642b32279828827c7a7cab951c4",
-        "runtime_seconds": 12.36,
-        "scan_run_id": "8872f7ffaecd4fb9a887d3bf876b6101",
-        "scan_completed_at": "2026-12-03T04:35:05.640130+00:00"
+        "runtime_seconds": 19.562,
+        "scan_run_id": "e931857e56834dc09c531ee5736163b9",
+        "scan_completed_at": "2026-12-03T12:41:21.511606+00:00"
       },
       "ascending-triangle": {
         "title": "Ascending Triangle",
         "status": "AVAILABLE",
-        "execution_key": "2f72792e991040deb24f4df250b15f32",
-        "path": "pro-research/patterns/releases/0bfd287d1550db8101b1bbde/ascending-triangle.json",
-        "sha256": "b0c90af71ef62c7cccfbb3a931f62dec5132d7b532ddf5e0b7d4d255928ea2ef",
+        "execution_key": "c7c44ffacbf5fe033d555bae8a508ea6",
+        "path": "pro-research/patterns/releases/94d9eb942a810939f2656dea/ascending-triangle.json",
+        "sha256": "72ddfbbe5fc70a0ba6b4b0cf758a332095826de25fee582950aceac0b10653c1",
         "coverage": {
           "closed": 0,
           "cohort": 2629,
-          "confirmed_today": 2,
+          "confirmed_today": 0,
           "current": 44,
-          "excluded": 1215,
+          "excluded": 1219,
           "exclusion_reasons": {
-            "BELOW_LIQUIDITY_FLOOR": 844,
-            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 321,
-            "NO_CURRENT_SESSION_BAR": 39,
+            "BELOW_LIQUIDITY_FLOOR": 849,
+            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 319,
+            "NO_CURRENT_SESSION_BAR": 40,
             "UNRESOLVED_SECURITY_IDENTITY": 11
           },
-          "historical": 202,
-          "matched": 246,
-          "no_match": 1168,
-          "scanned": 1414
+          "historical": 205,
+          "matched": 249,
+          "no_match": 1161,
+          "scanned": 1410
         },
         "algorithm_version": "ASCENDING_TRIANGLE_ENGINE_V0.2",
         "policy_sha256": "e18e4da6f61825d4a5033bb2863257383969bffdc23bf722186f40eb46f6457e",
-        "runtime_seconds": 49.141,
-        "scan_run_id": "e74022719db8435cbde0b307f3260fd5",
-        "scan_completed_at": "2026-12-03T04:35:46.937670+00:00"
+        "runtime_seconds": 77.578,
+        "scan_run_id": "a853098b74ff4741afe3ed2a0b44c03f",
+        "scan_completed_at": "2026-12-03T12:42:24.721440+00:00"
       },
       "vcp": {
         "title": "Volatility Contraction (VCP)",
         "status": "AVAILABLE",
-        "execution_key": "2341044028d60a3f97431027c8e8d4a3",
-        "path": "pro-research/patterns/releases/3d6f9f7ce4800dae4d212a12/vcp.json",
-        "sha256": "bb1e12b5e389ac9ba3f56b433ec01a0a8744a7b77c21fe5c7914d80d7f0e862b",
+        "execution_key": "c7233e06f2061b0e6fe0474eb4db6b38",
+        "path": "pro-research/patterns/releases/44252cef2cdb5e5def518185/vcp.json",
+        "sha256": "822b19822c12d744a0bfbd34b5a16664ee77a4b3d1b15d9b4fad683a6efb6b7a",
         "coverage": {
           "closed": 0,
           "cohort": 2629,
-          "confirmed_today": 4,
-          "current": 86,
-          "excluded": 1215,
+          "confirmed_today": 2,
+          "current": 82,
+          "excluded": 1219,
           "exclusion_reasons": {
-            "BELOW_LIQUIDITY_FLOOR": 844,
-            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 321,
-            "NO_CURRENT_SESSION_BAR": 39,
+            "BELOW_LIQUIDITY_FLOOR": 849,
+            "INSUFFICIENT_CONTIGUOUS_COMPARABLE_HISTORY": 319,
+            "NO_CURRENT_SESSION_BAR": 40,
             "UNRESOLVED_SECURITY_IDENTITY": 11
           },
-          "historical": 364,
-          "matched": 450,
-          "no_match": 964,
-          "scanned": 1414
+          "historical": 365,
+          "matched": 447,
+          "no_match": 963,
+          "scanned": 1410
         },
         "algorithm_version": "VCP_ENGINE_V0.2",
         "policy_sha256": "0a40ca5e1f2f19ecc56b8c3c590600e264d28eb95d7ecca9ecedcdf20daa83a7",
-        "runtime_seconds": 98.313,
-        "scan_run_id": "cdc75580f14e4828a0378764e4434ce1",
-        "scan_completed_at": "2026-12-03T04:36:38.256043+00:00"
+        "runtime_seconds": 164.829,
+        "scan_run_id": "0379d6ce298a448e91a14ac561551ff7",
+        "scan_completed_at": "2026-12-03T12:43:56.076424+00:00"
       }
     },
     "assets": {
       "scripts/patterns.js": "2d4ae6273541eb29138188a00e09d690a18fac33b97a95fc794da2f8aff9c6a1",
       "scripts/patterns.css": "e31d6392b709433fd45770877445b3da8ac8ac6ea3810587aafa0bb49410a5d5"
     },
-    "runtime_seconds": 42.641
+    "runtime_seconds": 233.984
   },
-  "html_sha256": "346daa601121b6b4fff84c1c598479816fc35b5a8e12d551e3538c8f890fe245",
-  "certified_at_utc": "2026-12-03T04:57:42.009382+00:00"
+  "html_sha256": "cffe1cb46d590143da58b9c79212e7fa1bdbd9f038ebbe1466de67ec7876bd48",
+  "certified_at_utc": "2026-12-03T12:44:35.192904+00:00"
 }

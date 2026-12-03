@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 251.75,
-      "high": 254.0,
-      "low": 233.85,
-      "open": 245.1,
-      "time": "2025-11-24",
-      "volume": 7529
-    },
-    {
       "close": 262.95,
       "high": 266.8,
       "low": 240.0,
@@ -2017,13 +2009,21 @@
       "open": 501.0,
       "time": "2026-12-02",
       "volume": 1040
+    },
+    {
+      "close": 516.0,
+      "high": 516.0,
+      "low": 505.9,
+      "open": 505.9,
+      "time": "2026-12-03",
+      "volume": 1787
     }
   ],
   "company_name": "UNIVERSUS PHOTO IMAGINGS LIMIT",
   "history": {
-    "first_session": "2025-11-24",
+    "first_session": "2025-11-25",
     "has_full_52w_history": true,
-    "last_session": "2026-12-02",
+    "last_session": "2026-12-03",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 61,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "1.25x"
+    "momentum_score": 63,
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "2.01x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": 9.9,
+    "as_of": "2026-12-03",
+    "change": 10.1,
     "change_pct": 2.0,
-    "close": 505.9,
-    "previous_close": 496.0,
+    "close": 516.0,
+    "previous_close": 505.9,
     "type": "EOD_CLOSE",
-    "volume": 1040
+    "volume": 1787
   },
   "range": {
-    "distance_from_high_pct": -19.02,
-    "distance_from_low_pct": 180.12,
+    "distance_from_high_pct": -17.41,
+    "distance_from_low_pct": 185.71,
     "high_52w": 624.75,
     "history_basis": "52_WEEK",
     "low_52w": 180.6,
-    "range_position_pct": 73.24
+    "range_position_pct": 75.52
   },
   "risk_model": {
-    "invalidation_floor": 488.19,
-    "risk_per_share": 27.83,
-    "technical_pivot": 516.02
+    "invalidation_floor": 497.94,
+    "risk_per_share": 28.38,
+    "technical_pivot": 526.32
   },
   "schema_version": "1.0",
   "sector": null,

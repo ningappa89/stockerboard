@@ -369,14 +369,22 @@
       "open": 668.05,
       "time": "2026-12-02",
       "volume": 3371
+    },
+    {
+      "close": 638.05,
+      "high": 661.65,
+      "low": 599.95,
+      "open": 632.0,
+      "time": "2026-12-03",
+      "volume": 8699
     }
   ],
   "company_name": "PARIN ENTERPRISES LIMITED",
   "history": {
     "first_session": "2026-09-25",
     "has_full_52w_history": false,
-    "last_session": "2026-12-02",
-    "sessions_available": 46
+    "last_session": "2026-12-03",
+    "sessions_available": 47
   },
   "industry": null,
   "isin": "INE00U801010",
@@ -384,31 +392,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 65,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.82x"
+    "momentum_score": 61,
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "2.04x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": -1.4,
-    "change_pct": -0.21,
-    "close": 657.6,
-    "previous_close": 659.0,
+    "as_of": "2026-12-03",
+    "change": -19.55,
+    "change_pct": -2.97,
+    "close": 638.05,
+    "previous_close": 657.6,
     "type": "EOD_CLOSE",
-    "volume": 3371
+    "volume": 8699
   },
   "range": {
-    "distance_from_high_pct": -16.65,
-    "distance_from_low_pct": 8.69,
+    "distance_from_high_pct": -19.13,
+    "distance_from_low_pct": 6.35,
     "high_52w": 789.0,
     "history_basis": "AVAILABLE_HISTORY",
-    "low_52w": 605.0,
-    "range_position_pct": 28.59
+    "low_52w": 599.95,
+    "range_position_pct": 20.15
   },
   "risk_model": {
-    "invalidation_floor": 634.58,
-    "risk_per_share": 36.17,
-    "technical_pivot": 670.75
+    "invalidation_floor": 615.72,
+    "risk_per_share": 35.09,
+    "technical_pivot": 650.81
   },
   "schema_version": "1.0",
   "sector": null,

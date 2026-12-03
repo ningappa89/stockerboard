@@ -1105,14 +1105,22 @@
       "open": 10.5,
       "time": "2026-12-02",
       "volume": 6210
+    },
+    {
+      "close": 11.02,
+      "high": 11.02,
+      "low": 11.02,
+      "open": 11.02,
+      "time": "2026-12-03",
+      "volume": 5919
     }
   ],
   "company_name": "Neueon Corporation Limited",
   "history": {
     "first_session": "2025-12-23",
     "has_full_52w_history": false,
-    "last_session": "2026-12-02",
-    "sessions_available": 138
+    "last_session": "2026-12-03",
+    "sessions_available": 139
   },
   "industry": null,
   "isin": "INE333I01044",
@@ -1122,29 +1130,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.3x"
+    "volume_multiplier": "0.33x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": 0.5,
-    "change_pct": 5.0,
-    "close": 10.5,
-    "previous_close": 10.0,
+    "as_of": "2026-12-03",
+    "change": 0.52,
+    "change_pct": 4.95,
+    "close": 11.02,
+    "previous_close": 10.5,
     "type": "EOD_CLOSE",
-    "volume": 6210
+    "volume": 5919
   },
   "range": {
-    "distance_from_high_pct": -61.68,
-    "distance_from_low_pct": 82.29,
+    "distance_from_high_pct": -59.78,
+    "distance_from_low_pct": 91.32,
     "high_52w": 27.4,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 5.76,
-    "range_position_pct": 21.9
+    "range_position_pct": 24.31
   },
   "risk_model": {
-    "invalidation_floor": 10.13,
-    "risk_per_share": 0.58,
-    "technical_pivot": 10.71
+    "invalidation_floor": 10.63,
+    "risk_per_share": 0.61,
+    "technical_pivot": 11.24
   },
   "schema_version": "1.0",
   "sector": null,

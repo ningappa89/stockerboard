@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 1.83,
-      "high": 1.83,
-      "low": 1.8,
-      "open": 1.8,
-      "time": "2025-05-12",
-      "volume": 158110
-    },
-    {
       "close": 1.86,
       "high": 1.86,
       "low": 1.86,
@@ -2017,13 +2009,21 @@
       "open": 7.35,
       "time": "2026-12-02",
       "volume": 164487
+    },
+    {
+      "close": 7.49,
+      "high": 7.49,
+      "low": 7.49,
+      "open": 7.49,
+      "time": "2026-12-03",
+      "volume": 292585
     }
   ],
   "company_name": "SUPREME ENGINEERING LTD",
   "history": {
-    "first_session": "2025-05-12",
+    "first_session": "2025-05-13",
     "has_full_52w_history": true,
-    "last_session": "2026-12-02",
+    "last_session": "2026-12-03",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": true,
     "momentum_score": 90,
     "setup_type": "52W High Breakout",
-    "volume_multiplier": "0.13x"
+    "volume_multiplier": "0.3x"
   },
   "price": {
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "change": 0.14,
-    "change_pct": 1.94,
-    "close": 7.35,
-    "previous_close": 7.21,
+    "change_pct": 1.9,
+    "close": 7.49,
+    "previous_close": 7.35,
     "type": "EOD_CLOSE",
-    "volume": 164487
+    "volume": 292585
   },
   "range": {
     "distance_from_high_pct": 0.0,
-    "distance_from_low_pct": 906.85,
-    "high_52w": 7.35,
+    "distance_from_low_pct": 926.03,
+    "high_52w": 7.49,
     "history_basis": "52_WEEK",
     "low_52w": 0.73,
     "range_position_pct": 100.0
   },
   "risk_model": {
-    "invalidation_floor": 7.09,
+    "invalidation_floor": 7.23,
     "risk_per_share": 0.5,
-    "technical_pivot": 7.41
+    "technical_pivot": 7.55
   },
   "schema_version": "1.0",
   "sector": null,

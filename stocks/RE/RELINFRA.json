@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 327.45,
-      "high": 343.6,
-      "low": 325.0,
-      "open": 342.0,
-      "time": "2025-07-30",
-      "volume": 1313245
-    },
-    {
       "close": 328.1,
       "high": 334.8,
       "low": 321.3,
@@ -2017,13 +2009,21 @@
       "open": 56.46,
       "time": "2026-12-02",
       "volume": 94944
+    },
+    {
+      "close": 59.28,
+      "high": 59.28,
+      "low": 58.0,
+      "open": 59.28,
+      "time": "2026-12-03",
+      "volume": 852525
     }
   ],
   "company_name": "RELIANCE INFRASTRUCTU LTD",
   "history": {
-    "first_session": "2025-07-30",
+    "first_session": "2025-07-31",
     "has_full_52w_history": true,
-    "last_session": "2026-12-02",
+    "last_session": "2026-12-03",
     "sessions_available": 252
   },
   "industry": null,
@@ -2033,30 +2033,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.4x"
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "4.43x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": 2.68,
-    "change_pct": 4.98,
-    "close": 56.46,
-    "previous_close": 53.78,
+    "as_of": "2026-12-03",
+    "change": 2.82,
+    "change_pct": 4.99,
+    "close": 59.28,
+    "previous_close": 56.46,
     "type": "EOD_CLOSE",
-    "volume": 94944
+    "volume": 852525
   },
   "range": {
-    "distance_from_high_pct": -83.57,
-    "distance_from_low_pct": 32.66,
-    "high_52w": 343.6,
+    "distance_from_high_pct": -82.29,
+    "distance_from_low_pct": 39.29,
+    "high_52w": 334.8,
     "history_basis": "52_WEEK",
     "low_52w": 42.56,
-    "range_position_pct": 4.62
+    "range_position_pct": 5.72
   },
   "risk_model": {
-    "invalidation_floor": 54.48,
-    "risk_per_share": 3.11,
-    "technical_pivot": 57.59
+    "invalidation_floor": 57.21,
+    "risk_per_share": 3.26,
+    "technical_pivot": 60.47
   },
   "schema_version": "1.0",
   "sector": null,

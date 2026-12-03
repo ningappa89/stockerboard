@@ -337,46 +337,54 @@
       "open": 469.5,
       "time": "2026-12-02",
       "volume": 9522658
+    },
+    {
+      "close": 531.55,
+      "high": 553.0,
+      "low": 514.55,
+      "open": 528.0,
+      "time": "2026-12-03",
+      "volume": 6547020
     }
   ],
   "company_name": "A-One Steels India Limited",
   "history": {
     "first_session": "2026-10-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-02",
-    "sessions_available": 42
+    "last_session": "2026-12-03",
+    "sessions_available": 43
   },
   "industry": null,
   "isin": "INE0OTC01025",
   "metrics": {
     "is_breakout": false,
-    "is_coiled": true,
+    "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 87,
+    "momentum_score": 84,
     "setup_type": "Pocket Pivot",
-    "volume_multiplier": "5.81x"
+    "volume_multiplier": "3.36x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": 51.5,
-    "change_pct": 11.02,
-    "close": 518.65,
-    "previous_close": 467.15,
+    "as_of": "2026-12-03",
+    "change": 12.9,
+    "change_pct": 2.49,
+    "close": 531.55,
+    "previous_close": 518.65,
     "type": "EOD_CLOSE",
-    "volume": 9522658
+    "volume": 6547020
   },
   "range": {
-    "distance_from_high_pct": -1.96,
-    "distance_from_low_pct": 48.25,
-    "high_52w": 529.0,
+    "distance_from_high_pct": -3.88,
+    "distance_from_low_pct": 51.94,
+    "high_52w": 553.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 349.85,
-    "range_position_pct": 94.22
+    "range_position_pct": 89.44
   },
   "risk_model": {
-    "invalidation_floor": 500.5,
-    "risk_per_share": 28.52,
-    "technical_pivot": 529.02
+    "invalidation_floor": 512.95,
+    "risk_per_share": 29.23,
+    "technical_pivot": 542.18
   },
   "schema_version": "1.0",
   "sector": null,

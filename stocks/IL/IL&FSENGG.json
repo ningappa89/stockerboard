@@ -1809,14 +1809,22 @@
       "open": 35.9,
       "time": "2026-12-02",
       "volume": 613
+    },
+    {
+      "close": 35.1,
+      "high": 37.0,
+      "low": 35.02,
+      "open": 36.5,
+      "time": "2026-12-03",
+      "volume": 201456
     }
   ],
   "company_name": "IL&FS ENG AND CONS CO LTD",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-02",
-    "sessions_available": 226
+    "last_session": "2026-12-03",
+    "sessions_available": 227
   },
   "industry": null,
   "isin": "INE369I01014",
@@ -1824,31 +1832,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 64,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.01x"
+    "momentum_score": 60,
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "3.9x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": 0.41,
-    "change_pct": 1.14,
-    "close": 36.5,
-    "previous_close": 36.09,
+    "as_of": "2026-12-03",
+    "change": -1.4,
+    "change_pct": -3.84,
+    "close": 35.1,
+    "previous_close": 36.5,
     "type": "EOD_CLOSE",
-    "volume": 613
+    "volume": 201456
   },
   "range": {
-    "distance_from_high_pct": -16.67,
-    "distance_from_low_pct": 73.81,
+    "distance_from_high_pct": -19.86,
+    "distance_from_low_pct": 67.14,
     "high_52w": 43.8,
     "history_basis": "52_WEEK",
     "low_52w": 21.0,
-    "range_position_pct": 67.98
+    "range_position_pct": 61.84
   },
   "risk_model": {
-    "invalidation_floor": 35.22,
-    "risk_per_share": 2.01,
-    "technical_pivot": 37.23
+    "invalidation_floor": 33.87,
+    "risk_per_share": 1.93,
+    "technical_pivot": 35.8
   },
   "schema_version": "1.0",
   "sector": null,

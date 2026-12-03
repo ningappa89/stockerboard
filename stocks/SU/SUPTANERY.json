@@ -593,14 +593,22 @@
       "open": 7.8,
       "time": "2026-12-02",
       "volume": 38453
+    },
+    {
+      "close": 7.41,
+      "high": 7.57,
+      "low": 7.27,
+      "open": 7.57,
+      "time": "2026-12-03",
+      "volume": 23432
     }
   ],
   "company_name": "SUPER TANNERY LTD.",
   "history": {
     "first_session": "2026-08-17",
     "has_full_52w_history": false,
-    "last_session": "2026-12-02",
-    "sessions_available": 74
+    "last_session": "2026-12-03",
+    "sessions_available": 75
   },
   "industry": null,
   "isin": "INE460D01038",
@@ -610,29 +618,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.61x"
+    "volume_multiplier": "0.38x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": 0.02,
-    "change_pct": 0.27,
-    "close": 7.45,
-    "previous_close": 7.43,
+    "as_of": "2026-12-03",
+    "change": -0.04,
+    "change_pct": -0.54,
+    "close": 7.41,
+    "previous_close": 7.45,
     "type": "EOD_CLOSE",
-    "volume": 38453
+    "volume": 23432
   },
   "range": {
-    "distance_from_high_pct": -54.04,
-    "distance_from_low_pct": 9.4,
+    "distance_from_high_pct": -54.29,
+    "distance_from_low_pct": 8.81,
     "high_52w": 16.21,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 6.81,
-    "range_position_pct": 6.81
+    "range_position_pct": 6.38
   },
   "risk_model": {
-    "invalidation_floor": 7.19,
+    "invalidation_floor": 7.15,
     "risk_per_share": 0.5,
-    "technical_pivot": 7.6
+    "technical_pivot": 7.56
   },
   "schema_version": "1.0",
   "sector": null,

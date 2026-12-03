@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 23.57,
-      "high": 23.88,
-      "low": 23.57,
-      "open": 23.75,
-      "time": "2025-11-25",
-      "volume": 17745
-    },
-    {
       "close": 23.12,
       "high": 23.94,
       "low": 23.09,
@@ -2017,13 +2009,21 @@
       "open": 20.96,
       "time": "2026-12-02",
       "volume": 21952
+    },
+    {
+      "close": 20.96,
+      "high": 20.96,
+      "low": 20.14,
+      "open": 20.54,
+      "time": "2026-12-03",
+      "volume": 52773
     }
   ],
   "company_name": "RAJ RAYON INDUSTRIES LIMITED",
   "history": {
-    "first_session": "2025-11-25",
+    "first_session": "2025-11-26",
     "has_full_52w_history": true,
-    "last_session": "2026-12-02",
+    "last_session": "2026-12-03",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 62,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "1.02x"
+    "momentum_score": 65,
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "2.21x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": -0.41,
-    "change_pct": -1.96,
-    "close": 20.55,
-    "previous_close": 20.96,
+    "as_of": "2026-12-03",
+    "change": 0.41,
+    "change_pct": 2.0,
+    "close": 20.96,
+    "previous_close": 20.55,
     "type": "EOD_CLOSE",
-    "volume": 21952
+    "volume": 52773
   },
   "range": {
-    "distance_from_high_pct": -18.03,
-    "distance_from_low_pct": 7.42,
+    "distance_from_high_pct": -16.39,
+    "distance_from_low_pct": 9.57,
     "high_52w": 25.07,
     "history_basis": "52_WEEK",
     "low_52w": 19.13,
-    "range_position_pct": 23.91
+    "range_position_pct": 30.81
   },
   "risk_model": {
-    "invalidation_floor": 19.83,
-    "risk_per_share": 1.13,
-    "technical_pivot": 20.96
+    "invalidation_floor": 20.23,
+    "risk_per_share": 1.15,
+    "technical_pivot": 21.38
   },
   "schema_version": "1.0",
   "sector": null,

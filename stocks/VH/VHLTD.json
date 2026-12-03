@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 130.4,
-      "high": 132.5,
-      "low": 129.5,
-      "open": 132.5,
-      "time": "2025-11-25",
-      "volume": 12463
-    },
-    {
       "close": 128.98,
       "high": 134.0,
       "low": 128.4,
@@ -2017,13 +2009,21 @@
       "open": 141.8,
       "time": "2026-12-02",
       "volume": 15807
+    },
+    {
+      "close": 136.57,
+      "high": 138.0,
+      "low": 134.0,
+      "open": 137.73,
+      "time": "2026-12-03",
+      "volume": 10923
     }
   ],
   "company_name": "VICEROY HOTELS LIMITED",
   "history": {
-    "first_session": "2025-11-25",
+    "first_session": "2025-11-26",
     "has_full_52w_history": true,
-    "last_session": "2026-12-02",
+    "last_session": "2026-12-03",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 65,
+    "momentum_score": 66,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.33x"
+    "volume_multiplier": "0.96x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": -3.21,
-    "change_pct": -2.31,
-    "close": 135.76,
-    "previous_close": 138.97,
+    "as_of": "2026-12-03",
+    "change": 0.81,
+    "change_pct": 0.6,
+    "close": 136.57,
+    "previous_close": 135.76,
     "type": "EOD_CLOSE",
-    "volume": 15807
+    "volume": 10923
   },
   "range": {
-    "distance_from_high_pct": -16.04,
-    "distance_from_low_pct": 18.52,
+    "distance_from_high_pct": -15.54,
+    "distance_from_low_pct": 19.22,
     "high_52w": 161.7,
     "history_basis": "52_WEEK",
     "low_52w": 114.55,
-    "range_position_pct": 44.98
+    "range_position_pct": 46.7
   },
   "risk_model": {
-    "invalidation_floor": 131.01,
-    "risk_per_share": 7.47,
-    "technical_pivot": 138.48
+    "invalidation_floor": 131.79,
+    "risk_per_share": 7.51,
+    "technical_pivot": 139.3
   },
   "schema_version": "1.0",
   "sector": null,

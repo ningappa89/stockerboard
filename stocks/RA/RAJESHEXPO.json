@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 188.85,
-      "high": 191.5,
-      "low": 185.98,
-      "open": 191.5,
-      "time": "2025-11-19",
-      "volume": 217959
-    },
-    {
       "close": 191.15,
       "high": 195.95,
       "low": 188.85,
@@ -2017,13 +2009,21 @@
       "open": 43.0,
       "time": "2026-12-02",
       "volume": 329067
+    },
+    {
+      "close": 41.22,
+      "high": 42.2,
+      "low": 40.7,
+      "open": 42.05,
+      "time": "2026-12-03",
+      "volume": 262255
     }
   ],
   "company_name": "RAJESH EXPORTS LTD.",
   "history": {
-    "first_session": "2025-11-19",
+    "first_session": "2025-11-20",
     "has_full_52w_history": true,
-    "last_session": "2026-12-02",
+    "last_session": "2026-12-03",
     "sessions_available": 252
   },
   "industry": null,
@@ -2033,30 +2033,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.01x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.55x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": -1.83,
-    "change_pct": -4.16,
-    "close": 42.15,
-    "previous_close": 43.98,
+    "as_of": "2026-12-03",
+    "change": -0.93,
+    "change_pct": -2.21,
+    "close": 41.22,
+    "previous_close": 42.15,
     "type": "EOD_CLOSE",
-    "volume": 329067
+    "volume": 262255
   },
   "range": {
-    "distance_from_high_pct": -82.28,
-    "distance_from_low_pct": 0.24,
+    "distance_from_high_pct": -82.67,
+    "distance_from_low_pct": 1.28,
     "high_52w": 237.88,
     "history_basis": "52_WEEK",
-    "low_52w": 42.05,
-    "range_position_pct": 0.05
+    "low_52w": 40.7,
+    "range_position_pct": 0.26
   },
   "risk_model": {
-    "invalidation_floor": 40.67,
-    "risk_per_share": 2.32,
-    "technical_pivot": 42.99
+    "invalidation_floor": 39.78,
+    "risk_per_share": 2.26,
+    "technical_pivot": 42.04
   },
   "schema_version": "1.0",
   "sector": null,

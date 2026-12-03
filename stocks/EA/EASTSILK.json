@@ -1825,46 +1825,54 @@
       "open": 91.0,
       "time": "2026-12-02",
       "volume": 1439
+    },
+    {
+      "close": 100.27,
+      "high": 100.27,
+      "low": 100.27,
+      "open": 100.27,
+      "time": "2026-12-03",
+      "volume": 7117
     }
   ],
   "company_name": "EASTERN SILK INDUSTRIES LTD.",
   "history": {
     "first_session": "2025-08-18",
     "has_full_52w_history": false,
-    "last_session": "2026-12-02",
-    "sessions_available": 228
+    "last_session": "2026-12-03",
+    "sessions_available": 229
   },
   "industry": null,
   "isin": "INE962C01035",
   "metrics": {
-    "is_breakout": false,
+    "is_breakout": true,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 84,
-    "setup_type": "Minervini VCP",
-    "volume_multiplier": "1.24x"
+    "momentum_score": 90,
+    "setup_type": "52W High Breakout",
+    "volume_multiplier": "4.72x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": 4.5,
-    "change_pct": 4.95,
-    "close": 95.5,
-    "previous_close": 91.0,
+    "as_of": "2026-12-03",
+    "change": 4.77,
+    "change_pct": 4.99,
+    "close": 100.27,
+    "previous_close": 95.5,
     "type": "EOD_CLOSE",
-    "volume": 1439
+    "volume": 7117
   },
   "range": {
-    "distance_from_high_pct": -3.78,
-    "distance_from_low_pct": 297.92,
-    "high_52w": 99.25,
+    "distance_from_high_pct": 0.0,
+    "distance_from_low_pct": 317.79,
+    "high_52w": 100.27,
     "history_basis": "52_WEEK",
     "low_52w": 24.0,
-    "range_position_pct": 95.02
+    "range_position_pct": 100.0
   },
   "risk_model": {
-    "invalidation_floor": 92.16,
-    "risk_per_share": 5.25,
-    "technical_pivot": 97.41
+    "invalidation_floor": 96.76,
+    "risk_per_share": 4.31,
+    "technical_pivot": 101.07
   },
   "schema_version": "1.0",
   "sector": null,

@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 2.03,
-      "high": 2.04,
-      "low": 1.92,
-      "open": 2.02,
-      "time": "2025-11-25",
-      "volume": 14249
-    },
-    {
       "close": 2.01,
       "high": 2.05,
       "low": 1.95,
@@ -2017,13 +2009,21 @@
       "open": 1.52,
       "time": "2026-12-02",
       "volume": 9319
+    },
+    {
+      "close": 1.45,
+      "high": 1.47,
+      "low": 1.45,
+      "open": 1.47,
+      "time": "2026-12-03",
+      "volume": 9403
     }
   ],
   "company_name": "MT EDUCARE LTD.",
   "history": {
-    "first_session": "2025-11-25",
+    "first_session": "2025-11-26",
     "has_full_52w_history": true,
-    "last_session": "2026-12-02",
+    "last_session": "2026-12-03",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.95x"
+    "volume_multiplier": "0.92x"
   },
   "price": {
-    "as_of": "2026-12-02",
-    "change": -0.05,
-    "change_pct": -3.29,
-    "close": 1.47,
-    "previous_close": 1.52,
+    "as_of": "2026-12-03",
+    "change": -0.02,
+    "change_pct": -1.36,
+    "close": 1.45,
+    "previous_close": 1.47,
     "type": "EOD_CLOSE",
-    "volume": 9319
+    "volume": 9403
   },
   "range": {
-    "distance_from_high_pct": -41.9,
-    "distance_from_low_pct": 25.64,
+    "distance_from_high_pct": -42.69,
+    "distance_from_low_pct": 23.93,
     "high_52w": 2.53,
     "history_basis": "52_WEEK",
     "low_52w": 1.17,
-    "range_position_pct": 22.06
+    "range_position_pct": 20.59
   },
   "risk_model": {
-    "invalidation_floor": 1.42,
+    "invalidation_floor": 1.4,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.5
+    "technical_pivot": 1.48
   },
   "schema_version": "1.0",
   "sector": null,
