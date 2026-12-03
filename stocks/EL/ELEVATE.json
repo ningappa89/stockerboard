@@ -337,14 +337,22 @@
       "open": 308.45,
       "time": "2026-12-01",
       "volume": 787824
+    },
+    {
+      "close": 320.35,
+      "high": 339.0,
+      "low": 317.2,
+      "open": 324.85,
+      "time": "2026-12-02",
+      "volume": 1046640
     }
   ],
   "company_name": "Elevate Campuses Limited",
   "history": {
     "first_session": "2026-09-30",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 42
+    "last_session": "2026-12-02",
+    "sessions_available": 43
   },
   "industry": null,
   "isin": "INE147X01013",
@@ -352,31 +360,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 69,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "1.64x"
+    "momentum_score": 68,
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "2.03x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 14.85,
-    "change_pct": 4.84,
-    "close": 321.7,
-    "previous_close": 306.85,
+    "as_of": "2026-12-02",
+    "change": -1.35,
+    "change_pct": -0.42,
+    "close": 320.35,
+    "previous_close": 321.7,
     "type": "EOD_CLOSE",
-    "volume": 787824
+    "volume": 1046640
   },
   "range": {
-    "distance_from_high_pct": -13.7,
-    "distance_from_low_pct": 20.62,
+    "distance_from_high_pct": -14.06,
+    "distance_from_low_pct": 20.12,
     "high_52w": 372.75,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 266.7,
-    "range_position_pct": 51.86
+    "range_position_pct": 50.59
   },
   "risk_model": {
-    "invalidation_floor": 310.44,
-    "risk_per_share": 17.69,
-    "technical_pivot": 328.13
+    "invalidation_floor": 309.14,
+    "risk_per_share": 17.62,
+    "technical_pivot": 326.76
   },
   "schema_version": "1.0",
   "sector": null,

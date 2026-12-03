@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 245.1,
-      "high": 248.25,
-      "low": 235.35,
-      "open": 236.35,
-      "time": "2025-11-21",
-      "volume": 2431
-    },
-    {
       "close": 251.75,
       "high": 254.0,
       "low": 233.85,
@@ -2017,13 +2009,21 @@
       "open": 495.0,
       "time": "2026-12-01",
       "volume": 1295
+    },
+    {
+      "close": 505.9,
+      "high": 505.9,
+      "low": 501.0,
+      "open": 501.0,
+      "time": "2026-12-02",
+      "volume": 1040
     }
   ],
   "company_name": "UNIVERSUS PHOTO IMAGINGS LIMIT",
   "history": {
-    "first_session": "2025-11-21",
+    "first_session": "2025-11-24",
     "has_full_52w_history": true,
-    "last_session": "2026-12-01",
+    "last_session": "2026-12-02",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 59,
+    "momentum_score": 61,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.58x"
+    "volume_multiplier": "1.25x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 9.5,
-    "change_pct": 1.95,
-    "close": 496.0,
-    "previous_close": 486.5,
+    "as_of": "2026-12-02",
+    "change": 9.9,
+    "change_pct": 2.0,
+    "close": 505.9,
+    "previous_close": 496.0,
     "type": "EOD_CLOSE",
-    "volume": 1295
+    "volume": 1040
   },
   "range": {
-    "distance_from_high_pct": -20.61,
-    "distance_from_low_pct": 174.64,
+    "distance_from_high_pct": -19.02,
+    "distance_from_low_pct": 180.12,
     "high_52w": 624.75,
     "history_basis": "52_WEEK",
     "low_52w": 180.6,
-    "range_position_pct": 71.01
+    "range_position_pct": 73.24
   },
   "risk_model": {
-    "invalidation_floor": 478.64,
-    "risk_per_share": 27.28,
-    "technical_pivot": 505.92
+    "invalidation_floor": 488.19,
+    "risk_per_share": 27.83,
+    "technical_pivot": 516.02
   },
   "schema_version": "1.0",
   "sector": null,

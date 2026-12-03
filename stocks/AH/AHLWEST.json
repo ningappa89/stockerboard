@@ -1313,14 +1313,22 @@
       "open": 530.0,
       "time": "2026-12-01",
       "volume": 63
+    },
+    {
+      "close": 505.0,
+      "high": 505.0,
+      "low": 505.0,
+      "open": 505.0,
+      "time": "2026-12-02",
+      "volume": 3
     }
   ],
   "company_name": "ASIAN HOTELS (WEST) LTD.",
   "history": {
     "first_session": "2026-04-06",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 164
+    "last_session": "2026-12-02",
+    "sessions_available": 165
   },
   "industry": null,
   "isin": "INE915K01010",
@@ -1328,31 +1336,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 45,
+    "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.12x"
+    "volume_multiplier": "0.01x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 3.95,
-    "change_pct": 0.75,
-    "close": 530.0,
-    "previous_close": 526.05,
+    "as_of": "2026-12-02",
+    "change": -25.0,
+    "change_pct": -4.72,
+    "close": 505.0,
+    "previous_close": 530.0,
     "type": "EOD_CLOSE",
-    "volume": 63
+    "volume": 3
   },
   "range": {
-    "distance_from_high_pct": -29.46,
-    "distance_from_low_pct": 286.86,
+    "distance_from_high_pct": -32.79,
+    "distance_from_low_pct": 268.61,
     "high_52w": 751.4,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 137.0,
-    "range_position_pct": 63.96
+    "range_position_pct": 59.9
   },
   "risk_model": {
-    "invalidation_floor": 511.45,
-    "risk_per_share": 29.15,
-    "technical_pivot": 540.6
+    "invalidation_floor": 487.32,
+    "risk_per_share": 27.78,
+    "technical_pivot": 515.1
   },
   "schema_version": "1.0",
   "sector": null,

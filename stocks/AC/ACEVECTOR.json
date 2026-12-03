@@ -321,14 +321,22 @@
       "open": 19.0,
       "time": "2026-12-01",
       "volume": 697654
+    },
+    {
+      "close": 18.83,
+      "high": 20.5,
+      "low": 18.55,
+      "open": 18.93,
+      "time": "2026-12-02",
+      "volume": 4688791
     }
   ],
   "company_name": "AceVector Limited",
   "history": {
     "first_session": "2026-10-05",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 40
+    "last_session": "2026-12-02",
+    "sessions_available": 41
   },
   "industry": null,
   "isin": "INE580P01029",
@@ -338,29 +346,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.25x"
+    "volume_multiplier": "1.66x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 0.18,
-    "change_pct": 0.96,
-    "close": 18.96,
-    "previous_close": 18.78,
+    "as_of": "2026-12-02",
+    "change": -0.13,
+    "change_pct": -0.69,
+    "close": 18.83,
+    "previous_close": 18.96,
     "type": "EOD_CLOSE",
-    "volume": 697654
+    "volume": 4688791
   },
   "range": {
-    "distance_from_high_pct": -43.01,
-    "distance_from_low_pct": 8.28,
+    "distance_from_high_pct": -43.4,
+    "distance_from_low_pct": 7.54,
     "high_52w": 33.27,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 17.51,
-    "range_position_pct": 9.2
+    "range_position_pct": 8.38
   },
   "risk_model": {
-    "invalidation_floor": 18.3,
+    "invalidation_floor": 18.17,
     "risk_per_share": 1.04,
-    "technical_pivot": 19.34
+    "technical_pivot": 19.21
   },
   "schema_version": "1.0",
   "sector": null,

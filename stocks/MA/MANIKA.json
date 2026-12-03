@@ -393,14 +393,22 @@
       "open": 44.9,
       "time": "2026-12-01",
       "volume": 245882
+    },
+    {
+      "close": 45.76,
+      "high": 46.95,
+      "low": 45.5,
+      "open": 46.95,
+      "time": "2026-12-02",
+      "volume": 102730
     }
   ],
   "company_name": "Manika Plastech Limited",
   "history": {
     "first_session": "2026-09-21",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 49
+    "last_session": "2026-12-02",
+    "sessions_available": 50
   },
   "industry": null,
   "isin": "INE0KWF01020",
@@ -408,31 +416,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 54,
+    "momentum_score": 52,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.79x"
+    "volume_multiplier": "0.37x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 1.8,
-    "change_pct": 3.99,
-    "close": 46.95,
-    "previous_close": 45.15,
+    "as_of": "2026-12-02",
+    "change": -1.19,
+    "change_pct": -2.53,
+    "close": 45.76,
+    "previous_close": 46.95,
     "type": "EOD_CLOSE",
-    "volume": 245882
+    "volume": 102730
   },
   "range": {
-    "distance_from_high_pct": -23.35,
-    "distance_from_low_pct": 18.23,
+    "distance_from_high_pct": -25.29,
+    "distance_from_low_pct": 15.24,
     "high_52w": 61.25,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 39.71,
-    "range_position_pct": 33.61
+    "range_position_pct": 28.09
   },
   "risk_model": {
-    "invalidation_floor": 45.31,
-    "risk_per_share": 2.58,
-    "technical_pivot": 47.89
+    "invalidation_floor": 44.16,
+    "risk_per_share": 2.52,
+    "technical_pivot": 46.68
   },
   "schema_version": "1.0",
   "sector": null,

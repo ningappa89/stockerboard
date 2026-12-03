@@ -313,14 +313,22 @@
       "open": 137.0,
       "time": "2026-12-01",
       "volume": 12287
+    },
+    {
+      "close": 137.49,
+      "high": 138.67,
+      "low": 132.34,
+      "open": 135.0,
+      "time": "2026-12-02",
+      "volume": 14871
     }
   ],
   "company_name": "Shah Investor's Home Limited",
   "history": {
     "first_session": "2026-10-06",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 39
+    "last_session": "2026-12-02",
+    "sessions_available": 40
   },
   "industry": null,
   "isin": "INE029N01014",
@@ -328,31 +336,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 56,
+    "momentum_score": 54,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.5x"
+    "volume_multiplier": "0.63x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 2.0,
-    "change_pct": 1.46,
-    "close": 139.04,
-    "previous_close": 137.04,
+    "as_of": "2026-12-02",
+    "change": -1.55,
+    "change_pct": -1.11,
+    "close": 137.49,
+    "previous_close": 139.04,
     "type": "EOD_CLOSE",
-    "volume": 12287
+    "volume": 14871
   },
   "range": {
-    "distance_from_high_pct": -22.56,
-    "distance_from_low_pct": 7.25,
+    "distance_from_high_pct": -23.43,
+    "distance_from_low_pct": 6.06,
     "high_52w": 179.55,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 129.64,
-    "range_position_pct": 18.83
+    "range_position_pct": 15.73
   },
   "risk_model": {
-    "invalidation_floor": 134.17,
-    "risk_per_share": 7.65,
-    "technical_pivot": 141.82
+    "invalidation_floor": 132.68,
+    "risk_per_share": 7.56,
+    "technical_pivot": 140.24
   },
   "schema_version": "1.0",
   "sector": null,

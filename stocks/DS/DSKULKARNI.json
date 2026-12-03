@@ -593,14 +593,22 @@
       "open": 55.05,
       "time": "2026-12-01",
       "volume": 380
+    },
+    {
+      "close": 56.15,
+      "high": 56.15,
+      "low": 56.15,
+      "open": 56.15,
+      "time": "2026-12-02",
+      "volume": 2675
     }
   ],
   "company_name": "DS KULKARNI DEVELOPERS L",
   "history": {
     "first_session": "2026-08-03",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 74
+    "last_session": "2026-12-02",
+    "sessions_available": 75
   },
   "industry": null,
   "isin": "INE891A01022",
@@ -610,29 +618,29 @@
     "is_stage2": true,
     "momentum_score": 90,
     "setup_type": "52W High Breakout",
-    "volume_multiplier": "0.24x"
+    "volume_multiplier": "1.55x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 1.07,
-    "change_pct": 1.98,
-    "close": 55.05,
-    "previous_close": 53.98,
+    "as_of": "2026-12-02",
+    "change": 1.1,
+    "change_pct": 2.0,
+    "close": 56.15,
+    "previous_close": 55.05,
     "type": "EOD_CLOSE",
-    "volume": 380
+    "volume": 2675
   },
   "range": {
     "distance_from_high_pct": 0.0,
-    "distance_from_low_pct": 540.12,
-    "high_52w": 55.05,
+    "distance_from_low_pct": 552.91,
+    "high_52w": 56.15,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 8.6,
     "range_position_pct": 100.0
   },
   "risk_model": {
-    "invalidation_floor": 53.12,
-    "risk_per_share": 2.37,
-    "technical_pivot": 55.49
+    "invalidation_floor": 54.18,
+    "risk_per_share": 2.42,
+    "technical_pivot": 56.6
   },
   "schema_version": "1.0",
   "sector": null,

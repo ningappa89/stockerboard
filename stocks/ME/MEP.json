@@ -1801,14 +1801,22 @@
       "open": 0.64,
       "time": "2026-12-01",
       "volume": 14170
+    },
+    {
+      "close": 0.64,
+      "high": 0.65,
+      "low": 0.64,
+      "open": 0.64,
+      "time": "2026-12-02",
+      "volume": 44446
     }
   ],
   "company_name": "MEP INFRA. DEVELOPERS LTD",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 225
+    "last_session": "2026-12-02",
+    "sessions_available": 226
   },
   "industry": null,
   "isin": "INE776I01010",
@@ -1818,29 +1826,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.35x"
+    "volume_multiplier": "1.24x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 0.01,
-    "change_pct": 1.56,
-    "close": 0.65,
-    "previous_close": 0.64,
+    "as_of": "2026-12-02",
+    "change": -0.01,
+    "change_pct": -1.54,
+    "close": 0.64,
+    "previous_close": 0.65,
     "type": "EOD_CLOSE",
-    "volume": 14170
+    "volume": 44446
   },
   "range": {
-    "distance_from_high_pct": -65.79,
-    "distance_from_low_pct": 30.0,
+    "distance_from_high_pct": -66.32,
+    "distance_from_low_pct": 28.0,
     "high_52w": 1.9,
     "history_basis": "52_WEEK",
     "low_52w": 0.5,
-    "range_position_pct": 10.71
+    "range_position_pct": 10.0
   },
   "risk_model": {
-    "invalidation_floor": 0.63,
+    "invalidation_floor": 0.62,
     "risk_per_share": 0.5,
-    "technical_pivot": 0.66
+    "technical_pivot": 0.65
   },
   "schema_version": "1.0",
   "sector": null,

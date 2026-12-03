@@ -345,14 +345,22 @@
       "open": 126.82,
       "time": "2026-12-01",
       "volume": 627477
+    },
+    {
+      "close": 129.31,
+      "high": 132.88,
+      "low": 128.37,
+      "open": 128.8,
+      "time": "2026-12-02",
+      "volume": 392947
     }
   ],
   "company_name": "Varmora Granito Limited",
   "history": {
     "first_session": "2026-09-29",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 43
+    "last_session": "2026-12-02",
+    "sessions_available": 44
   },
   "industry": null,
   "isin": "INE0M5301040",
@@ -360,31 +368,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 59,
+    "momentum_score": 58,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.03x"
+    "volume_multiplier": "0.64x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 3.27,
-    "change_pct": 2.58,
-    "close": 130.09,
-    "previous_close": 126.82,
+    "as_of": "2026-12-02",
+    "change": -0.78,
+    "change_pct": -0.6,
+    "close": 129.31,
+    "previous_close": 130.09,
     "type": "EOD_CLOSE",
-    "volume": 627477
+    "volume": 392947
   },
   "range": {
-    "distance_from_high_pct": -20.57,
-    "distance_from_low_pct": 10.79,
+    "distance_from_high_pct": -21.04,
+    "distance_from_low_pct": 10.13,
     "high_52w": 163.77,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 117.42,
-    "range_position_pct": 27.34
+    "range_position_pct": 25.65
   },
   "risk_model": {
-    "invalidation_floor": 125.54,
-    "risk_per_share": 7.15,
-    "technical_pivot": 132.69
+    "invalidation_floor": 124.78,
+    "risk_per_share": 7.12,
+    "technical_pivot": 131.9
   },
   "schema_version": "1.0",
   "sector": null,

@@ -462,43 +462,17 @@ details:focus-visible {
 .screen-fresher .fresher-hero-lead { font-size: clamp(1.75rem, 3.1vw, 2.75rem) !important; }
 .screen-fresher .fresher-qs-wrap { margin-top: 10px; }
 .pro-section-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px; }
-.pro-section-nav button { min-height: 42px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-surface); color: var(--text-secondary); padding: 9px 15px; font: inherit; font-size: .83rem; font-weight: 700; cursor: pointer; }
-.pro-section-nav button.active { color: var(--investor-positive); background: rgba(21,128,61,.09); border-color: rgba(21,128,61,.35); }
+.pro-section-nav button { min-height: 44px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface); color: var(--text-secondary); padding: 9px 14px; font: inherit; font-size: .83rem; font-weight: 700; cursor: pointer; }
+.pro-section-nav button.active { color: var(--investor-positive); background: rgba(21,128,61,.1); border-color: rgba(21,128,61,.4); }
 .pro-section-nav button:focus-visible { outline: 3px solid var(--investor-positive); outline-offset: 2px; }
 .tab-bar[data-active-group="market"] .tab-btn:not([data-pro-group~="market"]),
+.tab-bar[data-active-group="patterns"] .tab-btn:not([data-pro-group~="patterns"]),
 .tab-bar[data-active-group="stockme"] .tab-btn:not([data-pro-group~="stockme"]),
 .tab-bar[data-active-group="research"] .tab-btn:not([data-pro-group~="research"]),
 .tab-bar[data-active-group="workspace"] .tab-btn:not([data-pro-group~="workspace"]) { display: none; }
-#intermediateTerminal .bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; margin-bottom: 8px !important; }
-#intermediateTerminal .bento-card { min-height: 146px; }
-.pro-more-context { margin-bottom: 18px; }
-.pro-more-context summary { display: inline-flex; gap: 10px; align-items: center; min-height: 40px; color: var(--text-primary); font-size: .83rem; font-weight: 700; cursor: pointer; }
-.pro-more-context summary span { color: var(--text-secondary); font-weight: 500; }
-.pro-more-context .bento-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; margin-top: 10px !important; }
 #tab-playbook { scroll-margin-top: 18px; }
 
 @media (max-width: 768px) {
     .screen-fresher .fresher-hero-studio { padding-top: 4px; margin-bottom: 12px; }
     .screen-fresher .fresher-hero-heading { margin-top: 8px !important; }
-    #intermediateTerminal .bento-grid { grid-template-columns: 1fr !important; }
-    #intermediateTerminal .bento-card { min-height: 126px; }
-    .pro-more-context .bento-grid { grid-template-columns: 1fr !important; }
-    .pro-section-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .pro-section-nav button { padding: 9px 5px; }
-    #intermediateTerminal #screenerTable { display: block; width: 100%; }
-    #intermediateTerminal #screenerTable thead { display: none; }
-    #intermediateTerminal #screenerTable tbody { display: grid; gap: 10px; }
-    #intermediateTerminal #screenerTable tbody tr { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; gap: 3px 8px; align-items: center; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px; background: var(--bg-surface); }
-    #intermediateTerminal #screenerTable tbody td { display: none !important; padding: 0 !important; border: 0; white-space: normal; overflow-wrap: normal; }
-    #intermediateTerminal #screenerTable tbody td:nth-child(1),
-    #intermediateTerminal #screenerTable tbody td:nth-child(2),
-    #intermediateTerminal #screenerTable tbody td:nth-child(3),
-    #intermediateTerminal #screenerTable tbody td:nth-child(6),
-    #intermediateTerminal #screenerTable tbody td:nth-child(8) { display: block !important; }
-    #intermediateTerminal #screenerTable tbody td:nth-child(1) { grid-row: 1 / 3; grid-column: 1; }
-    #intermediateTerminal #screenerTable tbody td:nth-child(2) { grid-row: 1; grid-column: 2; font-size: .88rem; line-height: 1.3; }
-    #intermediateTerminal #screenerTable tbody td:nth-child(3) { grid-row: 2; grid-column: 2; color: var(--text-secondary); font-size: .73rem; }
-    #intermediateTerminal #screenerTable tbody td:nth-child(6) { grid-row: 1; grid-column: 3; text-align: right; font-size: .96rem; font-weight: 750; }
-    #intermediateTerminal #screenerTable tbody td:nth-child(8) { grid-row: 2; grid-column: 3; text-align: right; font-size: .73rem; }
-    #intermediateTerminal #screenerTable tbody td:nth-child(8)::before { content: 'From yearly high '; color: var(--text-secondary); }
 }

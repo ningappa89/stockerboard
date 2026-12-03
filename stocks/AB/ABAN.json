@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 43.98,
-      "high": 44.75,
-      "low": 43.85,
-      "open": 44.75,
-      "time": "2025-09-10",
-      "volume": 44622
-    },
-    {
       "close": 44.06,
       "high": 44.9,
       "low": 43.36,
@@ -2017,13 +2009,21 @@
       "open": 14.62,
       "time": "2026-12-01",
       "volume": 15225
+    },
+    {
+      "close": 15.35,
+      "high": 15.35,
+      "low": 15.35,
+      "open": 15.35,
+      "time": "2026-12-02",
+      "volume": 15935
     }
   ],
   "company_name": "ABAN OFFSHORE LTD.",
   "history": {
-    "first_session": "2025-09-10",
+    "first_session": "2025-09-11",
     "has_full_52w_history": true,
-    "last_session": "2026-12-01",
+    "last_session": "2026-12-02",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.99x"
+    "volume_multiplier": "1.0x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 0.69,
-    "change_pct": 4.95,
-    "close": 14.62,
-    "previous_close": 13.93,
+    "as_of": "2026-12-02",
+    "change": 0.73,
+    "change_pct": 4.99,
+    "close": 15.35,
+    "previous_close": 14.62,
     "type": "EOD_CLOSE",
-    "volume": 15225
+    "volume": 15935
   },
   "range": {
-    "distance_from_high_pct": -67.95,
-    "distance_from_low_pct": 13.42,
+    "distance_from_high_pct": -66.35,
+    "distance_from_low_pct": 19.08,
     "high_52w": 45.62,
     "history_basis": "52_WEEK",
     "low_52w": 12.89,
-    "range_position_pct": 5.29
+    "range_position_pct": 7.52
   },
   "risk_model": {
-    "invalidation_floor": 14.11,
-    "risk_per_share": 0.8,
-    "technical_pivot": 14.91
+    "invalidation_floor": 14.81,
+    "risk_per_share": 0.85,
+    "technical_pivot": 15.66
   },
   "schema_version": "1.0",
   "sector": null,

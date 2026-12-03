@@ -1801,14 +1801,22 @@
       "open": 51.71,
       "time": "2026-12-01",
       "volume": 8440
+    },
+    {
+      "close": 52.67,
+      "high": 52.99,
+      "low": 52.1,
+      "open": 52.99,
+      "time": "2026-12-02",
+      "volume": 1831
     }
   ],
   "company_name": "HMT LTD.",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 225
+    "last_session": "2026-12-02",
+    "sessions_available": 226
   },
   "industry": null,
   "isin": "INE262A01018",
@@ -1816,31 +1824,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 49,
+    "momentum_score": 48,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.74x"
+    "volume_multiplier": "0.17x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 0.67,
-    "change_pct": 1.28,
-    "close": 53.19,
-    "previous_close": 52.52,
+    "as_of": "2026-12-02",
+    "change": -0.52,
+    "change_pct": -0.98,
+    "close": 52.67,
+    "previous_close": 53.19,
     "type": "EOD_CLOSE",
-    "volume": 8440
+    "volume": 1831
   },
   "range": {
-    "distance_from_high_pct": -27.09,
-    "distance_from_low_pct": 29.73,
+    "distance_from_high_pct": -27.8,
+    "distance_from_low_pct": 28.46,
     "high_52w": 72.95,
     "history_basis": "52_WEEK",
     "low_52w": 41.0,
-    "range_position_pct": 38.15
+    "range_position_pct": 36.53
   },
   "risk_model": {
-    "invalidation_floor": 51.33,
-    "risk_per_share": 2.92,
-    "technical_pivot": 54.25
+    "invalidation_floor": 50.83,
+    "risk_per_share": 2.89,
+    "technical_pivot": 53.72
   },
   "schema_version": "1.0",
   "sector": null,

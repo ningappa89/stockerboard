@@ -47,7 +47,7 @@
             details.id = 'investorDataCoverage';
             details.append(element('summary', '', 'Data coverage and dates'));
             const body = element('div', 'investor-data-coverage-body');
-            body.append(element('p', '', `${contract.population.count.toLocaleString('en-IN')} companies in the canonical universe. Technical screens in Pro use a separate 350-stock snapshot.`));
+            body.append(element('p', '', `${contract.population.count.toLocaleString('en-IN')} companies in the canonical universe. Technical screens in Pro use a separate ${(APP_DATA.market_screener || []).length}-stock snapshot.`));
             body.append(element('p', '', `Universe prices: ${contract.dates.universe_as_of}. Pro technical snapshot: ${contract.dates.pro_market_session}. Ratio dates and scopes vary by company.`));
             if (contract.dossier_coverage) {
                 const coverage = contract.dossier_coverage;
@@ -125,128 +125,146 @@
         container.replaceChildren(fragment);
     };
 
+    function getProStockLookup() {
+        const map = new Map();
+        for (const list of [APP_DATA.market_screener || [], APP_DATA.breakouts || [], APP_DATA.consolidations || []]) {
+            for (const item of list) {
+                if (item && item.symbol && !map.has(item.symbol)) map.set(item.symbol, item);
+            }
+        }
+        return map;
+    }
+
     window.renderProMobileCards = function (rows) {
         const container = document.getElementById('proMobileCards');
         if (!container) return;
         const watched = new Set(typeof getWatchlist === 'function' ? getWatchlist() : []);
+        const stockMap = getProStockLookup();
+        const vm = window.StockerboardProViewModel;
+        const releaseAsOf = (typeof APP_DATA !== 'undefined' && APP_DATA.session_date) || null;
         const fragment = document.createDocumentFragment();
 
         for (const row of rows) {
             const sym = row.dataset.sym;
             if (!sym) continue;
-            const name = row.dataset.name || sym;
-            const sec = row.dataset.sec || 'General';
-            const dist = parseFloat(row.dataset.dist || '0');
-            const mom = row.dataset.mom || '—';
-            const volmult = row.dataset.volmult || '—';
-            const roe = row.dataset.roe;
-            const pe = row.dataset.pe;
+            const raw = stockMap.get(sym) || null;
+            const model = vm
+                ? (raw
+                    ? vm.normalizeStock(raw, { releaseAsOf })
+                    : vm.stockModelFromDataset(row.dataset, { session_date: releaseAsOf }))
+                : null;
+            if (!model) continue;
 
-            const price = row.cells[5]?.textContent.trim() || '—';
-            const high52 = row.cells[6]?.textContent.trim() || '—';
-            const distStr = row.cells[7]?.textContent.trim() || (dist >= 0 ? `+${dist.toFixed(1)}%` : `${dist.toFixed(1)}%`);
+            const name = model.identity.name;
+            const sec = model.identity.sectorLabel;
+            const price = model.quote.formatted;
+            const distText = model.range.distanceText;
+            const momText = model.momentum.formatted;
+            const momClass = model.momentum.band === 'strong' ? 'score-strong' : 'score-neutral';
+            const setupLabel = model.signals.additionalCount > 0
+                ? `${model.signals.primaryLabel} (+${model.signals.additionalCount})`
+                : model.signals.primaryLabel;
+            const setupClass = model.signals.badgeClass ? `pro-setup-tag ${model.signals.badgeClass}` : 'pro-setup-tag is-neutral';
 
-            let regime = 'Consolidation';
-            let regimeClass = 'regime-consolidation';
-            if (row.dataset.confluence === '1') {
-                regime = 'Multi-Confluence';
-                regimeClass = 'regime-confluence';
-            } else if (row.dataset.stage2 === '1') {
-                regime = 'Stage 2 Pullback';
-                regimeClass = 'regime-stage2';
-            } else if (row.dataset.pivot === '1') {
-                regime = 'Pocket Pivot';
-                regimeClass = 'regime-pivot';
-            } else if (row.dataset.vcp === '1') {
-                regime = 'Minervini VCP';
-                regimeClass = 'regime-vcp';
-            } else if (dist >= -0.5) {
-                regime = '52W Breakout';
-                regimeClass = 'regime-breakout';
-            } else if (dist >= -3.0) {
-                regime = 'Coiled (<3%)';
-                regimeClass = 'regime-coiled';
-            }
-
-            const peDisplay = (pe && pe !== '-1.0' && pe !== '-999') ? `${parseFloat(pe).toFixed(1)}x` : '—';
-            const roeDisplay = (roe && roe !== '-1.0' && roe !== '-999') ? `${parseFloat(roe).toFixed(1)}%` : '—';
-
-            const card = element('div', 'pro-stock-card');
+            const card = element('article', 'pro-stock-card');
             card.dataset.symbol = sym;
 
             const hdr = element('div', 'pro-card-header');
             const ident = element('div', 'pro-card-identity');
             ident.append(
-                element('span', 'pro-card-symbol', sym),
                 element('span', 'pro-card-name', name),
-                element('span', 'pro-card-sector', sec)
+                element('span', 'pro-card-symbol', `${sym} · ${sec}`)
             );
 
-            const star = element('button', 'pro-watchlist-btn', watched.has(sym) ? '★' : '☆');
+            const isWatchedInitial = watched.has(sym);
+            const star = element('button', 'pro-watchlist-btn', isWatchedInitial ? '★' : '☆');
             star.type = 'button';
-            star.setAttribute('aria-label', `${watched.has(sym) ? 'Remove' : 'Add'} ${sym} to watchlist`);
-            star.setAttribute('aria-pressed', String(watched.has(sym)));
-            star.onclick = (e) => {
+            star.setAttribute('aria-label', `${isWatchedInitial ? 'Remove' : 'Add'} ${sym} ${isWatchedInitial ? 'from' : 'to'} watchlist`);
+            star.setAttribute('aria-pressed', String(isWatchedInitial));
+            star.onclick = async (e) => {
                 e.stopPropagation();
-                if (typeof toggleWatchlist === 'function') toggleWatchlist(sym, star);
-                const isW = typeof getWatchlist === 'function' && getWatchlist().includes(sym);
-                star.textContent = isW ? '★' : '☆';
-                star.setAttribute('aria-pressed', String(isW));
+                star.disabled = true;
+                try {
+                    if (typeof toggleWatchlist === 'function') {
+                        await Promise.resolve(toggleWatchlist(sym, star));
+                    }
+                    const isW = typeof getWatchlist === 'function' && getWatchlist().includes(sym);
+                    star.textContent = isW ? '★' : '☆';
+                    star.setAttribute('aria-pressed', String(isW));
+                    star.setAttribute('aria-label', `${isW ? 'Remove' : 'Add'} ${sym} ${isW ? 'from' : 'to'} watchlist`);
+                } finally {
+                    star.disabled = false;
+                }
             };
             hdr.append(ident, star);
 
             const mainMetric = element('div', 'pro-card-main-metric');
             const priceBlock = element('div', 'pro-price-block');
-            priceBlock.append(
-                element('span', 'pro-price', price),
-                element('span', `pro-change ${dist >= -1.0 ? 'badge-up' : 'badge-flat'}`, distStr)
-            );
+            priceBlock.append(element('span', 'pro-price', price));
+            if (model.quote.differsFromRelease && model.quote.asOf) {
+                priceBlock.append(element('small', 'pro-date-note', `Price ${model.quote.asOf}`));
+            }
 
             const highBlock = element('div', 'pro-high-dist-block');
-            highBlock.append(
-                element('span', 'pro-high-val', distStr),
-                element('span', 'pro-high-lbl', 'from 52W High')
-            );
+            highBlock.append(element('span', 'pro-high-val', distText));
             mainMetric.append(priceBlock, highBlock);
 
             const hls = element('div', 'pro-card-highlights');
             const hlMom = element('div', 'pro-hl-item');
             hlMom.append(
-                element('span', 'hl-lbl', 'Momentum Strength'),
-                element('span', 'hl-val score-high', `${mom} / 100`)
+                element('span', 'hl-lbl', 'Momentum'),
+                element('span', `hl-val ${momClass}`, momText)
             );
             const hlRegime = element('div', 'pro-hl-item');
             hlRegime.append(
-                element('span', 'hl-lbl', 'Setup Regime'),
-                element('span', `hl-val ${regimeClass}`, regime)
+                element('span', 'hl-lbl', 'Setup'),
+                element('span', `hl-val ${setupClass}`, setupLabel)
             );
             hls.append(hlMom, hlRegime);
 
+            const footerRow = element('div', 'pro-card-actions');
             const details = element('details', 'pro-card-expandable');
-            const summary = element('summary', 'pro-expand-trigger', 'View Volume, P/E & ROE');
+            const summary = element('summary', 'pro-expand-trigger', 'Details');
             const content = element('div', 'pro-expanded-content');
 
-            const rowVol = element('div', 'detail-row');
-            rowVol.append(element('span', '', 'Volume Surge:'), element('strong', '', `${volmult}x`));
-
-            const rowHigh = element('div', 'detail-row');
-            rowHigh.append(element('span', '', '52W High:'), element('strong', '', high52));
-
-            const rowVal = element('div', 'detail-row');
-            rowVal.append(element('span', '', 'P/E / ROE:'), element('strong', '', `${peDisplay} / ${roeDisplay}`));
-
-            const link = element('a', 'pro-dossier-link', 'Open Full Analysis & Chart ➔');
-            link.href = `#stock/${sym}`;
-            link.onclick = (e) => {
-                e.preventDefault();
-                if (typeof openStockDrawer === 'function') openStockDrawer(sym);
-                else if (typeof openStockDossier === 'function') openStockDossier(sym);
+            const addDetailRow = (label, val, note) => {
+                const r = element('div', 'detail-row');
+                r.append(element('span', '', label));
+                const right = element('div', 'detail-val-wrap');
+                right.append(element('strong', '', val));
+                if (note) right.append(element('small', 'pro-detail-note', note));
+                r.append(right);
+                content.append(r);
             };
 
-            content.append(rowVol, rowHigh, rowVal, link);
+            const rangeVal = model.range.status === 'AVAILABLE'
+                ? `${model.range.positionText} (${vm.formatInr(model.range.low)} – ${vm.formatInr(model.range.high)})`
+                : 'Unavailable';
+            addDetailRow(model.range.label, rangeVal);
+            addDetailRow('Relative volume', model.volume.relativeFormatted);
+            addDetailRow('Volume (shares)', model.volume.sharesFormatted);
+            addDetailRow(
+                'P/E',
+                model.financials.pe.formatted,
+                model.financials.pe.differsFromRelease && model.financials.pe.priceAsOf ? `Price ${model.financials.pe.priceAsOf}` : null
+            );
+            addDetailRow(
+                'ROE',
+                model.financials.roe.formatted,
+                model.financials.roe.periodEnd && model.financials.roe.status === 'AVAILABLE' ? `Period ${model.financials.roe.periodEnd}` : null
+            );
+
             details.append(summary, content);
 
-            card.append(hdr, mainMetric, hls, details);
+            const openLink = element('a', 'pro-dossier-link', 'Open company');
+            openLink.href = `#stock/${sym}`;
+            openLink.onclick = (e) => {
+                e.preventDefault();
+                if (typeof openStockDrawer === 'function') openStockDrawer(sym);
+            };
+
+            footerRow.append(details, openLink);
+            card.append(hdr, mainMetric, hls, footerRow);
             fragment.append(card);
         }
 
@@ -490,9 +508,12 @@
         const tbody = document.querySelector('#screenerTable tbody');
         if (!tbody) return;
         const rows = [...tbody.rows];
-        const numeric = (row, field) => field === 'price'
-            ? number(row.cells[5].textContent.replace(/[^\d.\-]/g, ''))
-            : number(row.dataset[field]);
+        const numeric = (row, field) => {
+            if (field === 'price') {
+                return number(row.dataset.cmp) ?? number(row.querySelector('[data-field="price"]')?.dataset.sortValue) ?? number(row.cells[5]?.textContent.replace(/[^\d.\-]/g, ''));
+            }
+            return number(row.dataset[field]);
+        };
         rows.sort((a, b) => {
             if (key === 'published') return Number(a.dataset.publishedRank) - Number(b.dataset.publishedRank);
             if (key === 'company_asc') return a.dataset.name.localeCompare(b.dataset.name) || a.dataset.sym.localeCompare(b.dataset.sym);

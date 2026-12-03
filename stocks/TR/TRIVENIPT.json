@@ -281,14 +281,22 @@
       "open": 515.1,
       "time": "2026-12-01",
       "volume": 384211
+    },
+    {
+      "close": 532.85,
+      "high": 536.0,
+      "low": 515.0,
+      "open": 531.75,
+      "time": "2026-12-02",
+      "volume": 113290
     }
   ],
   "company_name": "Triveni Power Transmission Limited",
   "history": {
     "first_session": "2026-10-12",
     "has_full_52w_history": false,
-    "last_session": "2026-12-01",
-    "sessions_available": 35
+    "last_session": "2026-12-02",
+    "sessions_available": 36
   },
   "industry": null,
   "isin": "INE2WKE01011",
@@ -296,31 +304,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 49,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.5x"
+    "momentum_score": 51,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.74x"
   },
   "price": {
-    "as_of": "2026-12-01",
-    "change": 11.35,
-    "change_pct": 2.2,
-    "close": 526.45,
-    "previous_close": 515.1,
+    "as_of": "2026-12-02",
+    "change": 6.4,
+    "change_pct": 1.22,
+    "close": 532.85,
+    "previous_close": 526.45,
     "type": "EOD_CLOSE",
-    "volume": 384211
+    "volume": 113290
   },
   "range": {
-    "distance_from_high_pct": -26.88,
-    "distance_from_low_pct": 28.37,
+    "distance_from_high_pct": -25.99,
+    "distance_from_low_pct": 29.93,
     "high_52w": 720.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 410.1,
-    "range_position_pct": 37.54
+    "range_position_pct": 39.61
   },
   "risk_model": {
-    "invalidation_floor": 508.02,
-    "risk_per_share": 28.96,
-    "technical_pivot": 536.98
+    "invalidation_floor": 514.2,
+    "risk_per_share": 29.31,
+    "technical_pivot": 543.51
   },
   "schema_version": "1.0",
   "sector": null,
