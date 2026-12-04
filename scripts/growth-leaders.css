@@ -362,6 +362,11 @@
 
 :root[data-theme="dark"] .gl-eyebrow { color: var(--pro-link, #b7dec5); }
 
+/* The section already has a heading and its own view navigation. */
+html:has(#growth-leaders-release) #intermediateTerminal .tab-bar[data-active-group="growth"] {
+    display: none !important;
+}
+
 .gl-session { color: var(--pro-muted, #54665b); font-size: .78rem; font-variant-numeric: tabular-nums; width: 100%; }
 .gl-kpi:last-child { border-inline-end: 0; }
 .gl-kpi small { display: block; color: var(--pro-muted, #54665b); font-size: .71rem; line-height: 1.5; }

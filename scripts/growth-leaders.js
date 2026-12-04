@@ -188,9 +188,9 @@
             btn.type = 'button';
             btn.onclick = () => {
                 btn.hidden = true;
-                const stockmeBtn = document.getElementById('tabBtnStockMe');
-                if (typeof root.showProGroup === 'function') root.showProGroup('stockme', false);
-                if (typeof root.switchTab === 'function' && stockmeBtn) root.switchTab('tab-stockme-analysis', stockmeBtn);
+                const growthBtn = document.getElementById('tabBtnGrowthLeaders');
+                if (typeof root.showProGroup === 'function') root.showProGroup('growth', false);
+                if (typeof root.switchTab === 'function' && growthBtn) root.switchTab('tab-growth-leaders', growthBtn);
             };
             document.body.append(btn);
             state.returnContextBtn = btn;
@@ -547,7 +547,7 @@
     }
 
     async function init() {
-        const container = document.getElementById('tab-stockme-analysis');
+        const container = document.getElementById('tab-growth-leaders');
         const cfgEl = document.getElementById('growth-leaders-release');
         if (!container || !cfgEl || cfgEl.dataset.mode === 'disabled') return;
         try {
@@ -564,8 +564,13 @@
             state.index = idx;
             state.candidatesPayload = cand;
             state.activeView = 'qualified';
-            document.querySelectorAll('[data-pro-section="stockme"], #proMobileSectionSelect option[value="stockme"]').forEach(node => { node.textContent = 'Growth Leaders'; });
             render(container);
+            function restoreGrowthRoute() {
+                if (root.location.hash !== '#tab-growth-leaders') return;
+                if (typeof root.showProGroup === 'function') root.showProGroup('growth');
+            }
+            root.addEventListener('hashchange', restoreGrowthRoute);
+            restoreGrowthRoute();
         } catch (err) {
             container.replaceChildren(el('p', 'gl-load-error', 'Growth Leaders is unavailable for this session. Its release could not be verified. Other Pro research remains available.'));
         }
