@@ -3,22 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 2.01,
-      "high": 2.05,
-      "low": 1.95,
-      "open": 2.03,
-      "time": "2025-11-26",
-      "volume": 9902
-    },
-    {
-      "close": 1.96,
-      "high": 2.04,
-      "low": 1.91,
-      "open": 2.04,
-      "time": "2025-11-27",
-      "volume": 25425
-    },
-    {
       "close": 1.98,
       "high": 2.0,
       "low": 1.91,
@@ -361,6 +345,14 @@
       "open": 1.44,
       "time": "2026-01-30",
       "volume": 35918
+    },
+    {
+      "close": 1.45,
+      "high": 1.49,
+      "low": 1.35,
+      "open": 1.49,
+      "time": "2026-02-01",
+      "volume": 96745
     },
     {
       "close": 1.38,
@@ -2017,13 +2009,21 @@
       "open": 1.47,
       "time": "2026-12-03",
       "volume": 9403
+    },
+    {
+      "close": 1.38,
+      "high": 1.48,
+      "low": 1.38,
+      "open": 1.38,
+      "time": "2026-12-04",
+      "volume": 88544
     }
   ],
   "company_name": "MT EDUCARE LTD.",
   "history": {
-    "first_session": "2025-11-26",
+    "first_session": "2025-11-28",
     "has_full_52w_history": true,
-    "last_session": "2026-12-03",
+    "last_session": "2026-12-04",
     "sessions_available": 252
   },
   "industry": null,
@@ -2033,30 +2033,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.92x"
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "6.14x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": -0.02,
-    "change_pct": -1.36,
-    "close": 1.45,
-    "previous_close": 1.47,
+    "as_of": "2026-12-04",
+    "change": -0.07,
+    "change_pct": -4.83,
+    "close": 1.38,
+    "previous_close": 1.45,
     "type": "EOD_CLOSE",
-    "volume": 9403
+    "volume": 88544
   },
   "range": {
-    "distance_from_high_pct": -42.69,
-    "distance_from_low_pct": 23.93,
+    "distance_from_high_pct": -45.45,
+    "distance_from_low_pct": 17.95,
     "high_52w": 2.53,
     "history_basis": "52_WEEK",
     "low_52w": 1.17,
-    "range_position_pct": 20.59
+    "range_position_pct": 15.44
   },
   "risk_model": {
-    "invalidation_floor": 1.4,
+    "invalidation_floor": 1.33,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.48
+    "technical_pivot": 1.41
   },
   "schema_version": "1.0",
   "sector": null,

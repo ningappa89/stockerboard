@@ -3,22 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 328.1,
-      "high": 334.8,
-      "low": 321.3,
-      "open": 322.05,
-      "time": "2025-07-31",
-      "volume": 1106191
-    },
-    {
-      "close": 311.7,
-      "high": 323.8,
-      "low": 311.7,
-      "open": 311.7,
-      "time": "2025-08-01",
-      "volume": 1892712
-    },
-    {
       "close": 296.15,
       "high": 296.15,
       "low": 296.15,
@@ -817,6 +801,14 @@
       "open": 134.04,
       "time": "2026-01-27",
       "volume": 151139
+    },
+    {
+      "close": 127.34,
+      "high": 127.34,
+      "low": 127.34,
+      "open": 127.34,
+      "time": "2026-02-01",
+      "volume": 183110
     },
     {
       "close": 120.98,
@@ -2017,13 +2009,21 @@
       "open": 59.28,
       "time": "2026-12-03",
       "volume": 852525
+    },
+    {
+      "close": 62.24,
+      "high": 62.24,
+      "low": 57.1,
+      "open": 58.1,
+      "time": "2026-12-04",
+      "volume": 1031624
     }
   ],
   "company_name": "RELIANCE INFRASTRUCTU LTD",
   "history": {
-    "first_session": "2025-07-31",
+    "first_session": "2025-08-04",
     "has_full_52w_history": true,
-    "last_session": "2026-12-03",
+    "last_session": "2026-12-04",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Volume Expansion",
-    "volume_multiplier": "4.43x"
+    "volume_multiplier": "4.33x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 2.82,
+    "as_of": "2026-12-04",
+    "change": 2.96,
     "change_pct": 4.99,
-    "close": 59.28,
-    "previous_close": 56.46,
+    "close": 62.24,
+    "previous_close": 59.28,
     "type": "EOD_CLOSE",
-    "volume": 852525
+    "volume": 1031624
   },
   "range": {
-    "distance_from_high_pct": -82.29,
-    "distance_from_low_pct": 39.29,
-    "high_52w": 334.8,
+    "distance_from_high_pct": -79.46,
+    "distance_from_low_pct": 46.24,
+    "high_52w": 303.0,
     "history_basis": "52_WEEK",
     "low_52w": 42.56,
-    "range_position_pct": 5.72
+    "range_position_pct": 7.56
   },
   "risk_model": {
-    "invalidation_floor": 57.21,
-    "risk_per_share": 3.26,
-    "technical_pivot": 60.47
+    "invalidation_floor": 60.06,
+    "risk_per_share": 3.42,
+    "technical_pivot": 63.48
   },
   "schema_version": "1.0",
   "sector": null,

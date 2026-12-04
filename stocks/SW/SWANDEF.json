@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 115.5,
-      "high": 115.5,
-      "low": 115.5,
-      "open": 115.5,
-      "time": "2025-05-02",
-      "volume": 266
-    },
-    {
       "close": 121.27,
       "high": 121.27,
       "low": 121.27,
@@ -2017,13 +2009,21 @@
       "open": 2683.0,
       "time": "2026-12-03",
       "volume": 12772
+    },
+    {
+      "close": 2719.0,
+      "high": 2735.0,
+      "low": 2645.0,
+      "open": 2696.0,
+      "time": "2026-12-04",
+      "volume": 4735
     }
   ],
   "company_name": "SWAN DEFENCE N HEVY IND L",
   "history": {
-    "first_session": "2025-05-02",
+    "first_session": "2025-05-05",
     "has_full_52w_history": true,
-    "last_session": "2026-12-03",
+    "last_session": "2026-12-04",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 74,
+    "momentum_score": 75,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.6x"
+    "volume_multiplier": "0.6x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 16.4,
-    "change_pct": 0.61,
-    "close": 2713.1,
-    "previous_close": 2696.7,
+    "as_of": "2026-12-04",
+    "change": 5.9,
+    "change_pct": 0.22,
+    "close": 2719.0,
+    "previous_close": 2713.1,
     "type": "EOD_CLOSE",
-    "volume": 12772
+    "volume": 4735
   },
   "range": {
-    "distance_from_high_pct": -10.16,
-    "distance_from_low_pct": 2249.0,
+    "distance_from_high_pct": -9.97,
+    "distance_from_low_pct": 2142.1,
     "high_52w": 3020.0,
     "history_basis": "52_WEEK",
-    "low_52w": 115.5,
-    "range_position_pct": 89.43
+    "low_52w": 121.27,
+    "range_position_pct": 89.62
   },
   "risk_model": {
-    "invalidation_floor": 2618.14,
-    "risk_per_share": 149.22,
-    "technical_pivot": 2767.36
+    "invalidation_floor": 2623.84,
+    "risk_per_share": 149.54,
+    "technical_pivot": 2773.38
   },
   "schema_version": "1.0",
   "sector": null,

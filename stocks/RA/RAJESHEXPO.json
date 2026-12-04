@@ -3,22 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 191.15,
-      "high": 195.95,
-      "low": 188.85,
-      "open": 188.85,
-      "time": "2025-11-20",
-      "volume": 833205
-    },
-    {
-      "close": 186.13,
-      "high": 190.46,
-      "low": 185.1,
-      "open": 190.46,
-      "time": "2025-11-21",
-      "volume": 244616
-    },
-    {
       "close": 191.43,
       "high": 192.99,
       "low": 183.5,
@@ -361,6 +345,14 @@
       "open": 162.2,
       "time": "2026-01-30",
       "volume": 167742
+    },
+    {
+      "close": 163.87,
+      "high": 164.95,
+      "low": 157.51,
+      "open": 159.99,
+      "time": "2026-02-01",
+      "volume": 70620
     },
     {
       "close": 161.43,
@@ -2017,13 +2009,21 @@
       "open": 42.05,
       "time": "2026-12-03",
       "volume": 262255
+    },
+    {
+      "close": 40.94,
+      "high": 42.16,
+      "low": 39.5,
+      "open": 40.81,
+      "time": "2026-12-04",
+      "volume": 331915
     }
   ],
   "company_name": "RAJESH EXPORTS LTD.",
   "history": {
-    "first_session": "2025-11-20",
+    "first_session": "2025-11-24",
     "has_full_52w_history": true,
-    "last_session": "2026-12-03",
+    "last_session": "2026-12-04",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.55x"
+    "volume_multiplier": "1.93x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": -0.93,
-    "change_pct": -2.21,
-    "close": 41.22,
-    "previous_close": 42.15,
+    "as_of": "2026-12-04",
+    "change": -0.28,
+    "change_pct": -0.68,
+    "close": 40.94,
+    "previous_close": 41.22,
     "type": "EOD_CLOSE",
-    "volume": 262255
+    "volume": 331915
   },
   "range": {
-    "distance_from_high_pct": -82.67,
-    "distance_from_low_pct": 1.28,
+    "distance_from_high_pct": -82.79,
+    "distance_from_low_pct": 3.65,
     "high_52w": 237.88,
     "history_basis": "52_WEEK",
-    "low_52w": 40.7,
-    "range_position_pct": 0.26
+    "low_52w": 39.5,
+    "range_position_pct": 0.73
   },
   "risk_model": {
-    "invalidation_floor": 39.78,
-    "risk_per_share": 2.26,
-    "technical_pivot": 42.04
+    "invalidation_floor": 39.51,
+    "risk_per_share": 2.25,
+    "technical_pivot": 41.76
   },
   "schema_version": "1.0",
   "sector": null,

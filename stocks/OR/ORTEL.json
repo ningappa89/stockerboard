@@ -27,6 +27,14 @@
       "volume": 17887
     },
     {
+      "close": 1.39,
+      "high": 1.39,
+      "low": 1.33,
+      "open": 1.33,
+      "time": "2026-02-01",
+      "volume": 19366
+    },
+    {
       "close": 1.4,
       "high": 1.45,
       "low": 1.35,
@@ -1289,14 +1297,22 @@
       "open": 1.42,
       "time": "2026-12-03",
       "volume": 360
+    },
+    {
+      "close": 1.44,
+      "high": 1.44,
+      "low": 1.32,
+      "open": 1.32,
+      "time": "2026-12-04",
+      "volume": 3800
     }
   ],
   "company_name": "Ortel Communications Limited",
   "history": {
     "first_session": "2026-01-05",
     "has_full_52w_history": false,
-    "last_session": "2026-12-03",
-    "sessions_available": 161
+    "last_session": "2026-12-04",
+    "sessions_available": 163
   },
   "industry": null,
   "isin": "INE849L01019",
@@ -1306,29 +1322,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.08x"
+    "volume_multiplier": "0.82x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": -0.07,
-    "change_pct": -4.83,
-    "close": 1.38,
-    "previous_close": 1.45,
+    "as_of": "2026-12-04",
+    "change": 0.06,
+    "change_pct": 4.35,
+    "close": 1.44,
+    "previous_close": 1.38,
     "type": "EOD_CLOSE",
-    "volume": 360
+    "volume": 3800
   },
   "range": {
-    "distance_from_high_pct": -40.77,
-    "distance_from_low_pct": 15.0,
+    "distance_from_high_pct": -38.2,
+    "distance_from_low_pct": 20.0,
     "high_52w": 2.33,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 1.2,
-    "range_position_pct": 15.93
+    "range_position_pct": 21.24
   },
   "risk_model": {
-    "invalidation_floor": 1.33,
+    "invalidation_floor": 1.39,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.41
+    "technical_pivot": 1.47
   },
   "schema_version": "1.0",
   "sector": null,

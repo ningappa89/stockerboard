@@ -385,14 +385,22 @@
       "open": 135.05,
       "time": "2026-12-03",
       "volume": 1469315
+    },
+    {
+      "close": 139.75,
+      "high": 143.52,
+      "low": 138.21,
+      "open": 139.08,
+      "time": "2026-12-04",
+      "volume": 461800
     }
   ],
   "company_name": "Sonaselection India Limited",
   "history": {
     "first_session": "2026-09-24",
     "has_full_52w_history": false,
-    "last_session": "2026-12-03",
-    "sessions_available": 48
+    "last_session": "2026-12-04",
+    "sessions_available": 49
   },
   "industry": null,
   "isin": "INE0LLZ01011",
@@ -400,31 +408,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 81,
-    "setup_type": "Pocket Pivot",
-    "volume_multiplier": "2.42x"
+    "momentum_score": 83,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.76x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 3.47,
-    "change_pct": 2.58,
-    "close": 137.86,
-    "previous_close": 134.39,
+    "as_of": "2026-12-04",
+    "change": 1.89,
+    "change_pct": 1.37,
+    "close": 139.75,
+    "previous_close": 137.86,
     "type": "EOD_CLOSE",
-    "volume": 1469315
+    "volume": 461800
   },
   "range": {
-    "distance_from_high_pct": -5.45,
-    "distance_from_low_pct": 56.48,
+    "distance_from_high_pct": -4.15,
+    "distance_from_low_pct": 58.63,
     "high_52w": 145.8,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 88.1,
-    "range_position_pct": 86.24
+    "range_position_pct": 89.51
   },
   "risk_model": {
-    "invalidation_floor": 133.03,
-    "risk_per_share": 7.59,
-    "technical_pivot": 140.62
+    "invalidation_floor": 134.86,
+    "risk_per_share": 7.69,
+    "technical_pivot": 142.55
   },
   "schema_version": "1.0",
   "sector": null,

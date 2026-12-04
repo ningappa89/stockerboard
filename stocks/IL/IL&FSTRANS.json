@@ -163,6 +163,14 @@
       "volume": 26262
     },
     {
+      "close": 2.65,
+      "high": 2.85,
+      "low": 2.6,
+      "open": 2.63,
+      "time": "2026-02-01",
+      "volume": 33661
+    },
+    {
       "close": 2.6,
       "high": 2.74,
       "low": 2.6,
@@ -1817,14 +1825,22 @@
       "open": 1.68,
       "time": "2026-12-03",
       "volume": 135324
+    },
+    {
+      "close": 1.78,
+      "high": 1.78,
+      "low": 1.73,
+      "open": 1.73,
+      "time": "2026-12-04",
+      "volume": 136048
     }
   ],
   "company_name": "IL&FS TRANSPORTATION NETWORKS",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-03",
-    "sessions_available": 227
+    "last_session": "2026-12-04",
+    "sessions_available": 229
   },
   "industry": null,
   "isin": "INE975G01012",
@@ -1834,29 +1850,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.11x"
+    "volume_multiplier": "2.01x"
   },
   "price": {
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-04",
     "change": 0.08,
-    "change_pct": 4.94,
-    "close": 1.7,
-    "previous_close": 1.62,
+    "change_pct": 4.71,
+    "close": 1.78,
+    "previous_close": 1.7,
     "type": "EOD_CLOSE",
-    "volume": 135324
+    "volume": 136048
   },
   "range": {
-    "distance_from_high_pct": -44.08,
-    "distance_from_low_pct": 25.93,
+    "distance_from_high_pct": -41.45,
+    "distance_from_low_pct": 31.85,
     "high_52w": 3.04,
     "history_basis": "52_WEEK",
     "low_52w": 1.35,
-    "range_position_pct": 20.71
+    "range_position_pct": 25.44
   },
   "risk_model": {
-    "invalidation_floor": 1.64,
+    "invalidation_floor": 1.72,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.73
+    "technical_pivot": 1.82
   },
   "schema_version": "1.0",
   "sector": null,

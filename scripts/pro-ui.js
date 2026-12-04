@@ -390,7 +390,8 @@
         const toolbar = document.querySelector('#intermediateTerminal .action-toolbar');
         const activeGroup = document.querySelector('#intermediateTerminal .tab-bar')?.dataset.activeGroup || 'market';
         if (toolbar) {
-            toolbar.style.display = (tabId === 'tab-sectors' || activeGroup === 'patterns') ? 'none' : '';
+            const growthOwnsControls = tabId === 'tab-stockme-analysis' && (document.getElementById('growth-leaders-release') || document.querySelector('#tab-stockme-analysis .gl-load-error'));
+            toolbar.style.display = (tabId === 'tab-sectors' || activeGroup === 'patterns' || growthOwnsControls) ? 'none' : '';
         }
     }
 

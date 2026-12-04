@@ -3,22 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 3.23,
-      "high": 3.25,
-      "low": 3.2,
-      "open": 3.25,
-      "time": "2025-11-26",
-      "volume": 4515
-    },
-    {
-      "close": 3.26,
-      "high": 3.39,
-      "low": 3.09,
-      "open": 3.39,
-      "time": "2025-11-27",
-      "volume": 2672
-    },
-    {
       "close": 3.19,
       "high": 3.26,
       "low": 3.13,
@@ -361,6 +345,14 @@
       "open": 3.06,
       "time": "2026-01-30",
       "volume": 7730
+    },
+    {
+      "close": 3.18,
+      "high": 3.31,
+      "low": 3.1,
+      "open": 3.16,
+      "time": "2026-02-01",
+      "volume": 13667
     },
     {
       "close": 3.08,
@@ -2017,13 +2009,21 @@
       "open": 2.64,
       "time": "2026-12-03",
       "volume": 16207
+    },
+    {
+      "close": 2.67,
+      "high": 2.79,
+      "low": 2.64,
+      "open": 2.75,
+      "time": "2026-12-04",
+      "volume": 4242
     }
   ],
   "company_name": "PREMIER LTD.",
   "history": {
-    "first_session": "2025-11-26",
+    "first_session": "2025-11-28",
     "has_full_52w_history": true,
-    "last_session": "2026-12-03",
+    "last_session": "2026-12-04",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 60,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.48x"
+    "volume_multiplier": "0.39x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 0.0,
-    "change_pct": 0.0,
-    "close": 2.73,
+    "as_of": "2026-12-04",
+    "change": -0.06,
+    "change_pct": -2.2,
+    "close": 2.67,
     "previous_close": 2.73,
     "type": "EOD_CLOSE",
-    "volume": 16207
+    "volume": 4242
   },
   "range": {
-    "distance_from_high_pct": -19.47,
-    "distance_from_low_pct": 10.53,
-    "high_52w": 3.39,
+    "distance_from_high_pct": -19.82,
+    "distance_from_low_pct": 8.1,
+    "high_52w": 3.33,
     "history_basis": "52_WEEK",
     "low_52w": 2.47,
-    "range_position_pct": 28.26
+    "range_position_pct": 23.26
   },
   "risk_model": {
-    "invalidation_floor": 2.63,
+    "invalidation_floor": 2.58,
     "risk_per_share": 0.5,
-    "technical_pivot": 2.78
+    "technical_pivot": 2.72
   },
   "schema_version": "1.0",
   "sector": null,

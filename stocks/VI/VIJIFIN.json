@@ -3,22 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 2.54,
-      "high": 2.89,
-      "low": 2.52,
-      "open": 2.89,
-      "time": "2025-11-26",
-      "volume": 1602885
-    },
-    {
-      "close": 2.61,
-      "high": 2.65,
-      "low": 2.31,
-      "open": 2.51,
-      "time": "2025-11-27",
-      "volume": 703358
-    },
-    {
       "close": 2.75,
       "high": 2.8,
       "low": 2.53,
@@ -361,6 +345,14 @@
       "open": 2.32,
       "time": "2026-01-30",
       "volume": 759557
+    },
+    {
+      "close": 2.52,
+      "high": 2.53,
+      "low": 2.45,
+      "open": 2.51,
+      "time": "2026-02-01",
+      "volume": 243527
     },
     {
       "close": 2.46,
@@ -2017,13 +2009,21 @@
       "open": 11.5,
       "time": "2026-12-03",
       "volume": 95922
+    },
+    {
+      "close": 12.09,
+      "high": 12.2,
+      "low": 11.26,
+      "open": 11.78,
+      "time": "2026-12-04",
+      "volume": 159937
     }
   ],
   "company_name": "VIJI FINANCE LTD",
   "history": {
-    "first_session": "2025-11-26",
+    "first_session": "2025-11-28",
     "has_full_52w_history": true,
-    "last_session": "2026-12-03",
+    "last_session": "2026-12-04",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 42,
+    "momentum_score": 45,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.47x"
+    "volume_multiplier": "0.78x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 0.25,
-    "change_pct": 2.17,
-    "close": 11.76,
-    "previous_close": 11.51,
+    "as_of": "2026-12-04",
+    "change": 0.33,
+    "change_pct": 2.81,
+    "close": 12.09,
+    "previous_close": 11.76,
     "type": "EOD_CLOSE",
-    "volume": 95922
+    "volume": 159937
   },
   "range": {
-    "distance_from_high_pct": -31.79,
-    "distance_from_low_pct": 485.07,
+    "distance_from_high_pct": -29.87,
+    "distance_from_low_pct": 501.49,
     "high_52w": 17.24,
     "history_basis": "52_WEEK",
     "low_52w": 2.01,
-    "range_position_pct": 64.02
+    "range_position_pct": 66.19
   },
   "risk_model": {
-    "invalidation_floor": 11.35,
-    "risk_per_share": 0.65,
-    "technical_pivot": 12.0
+    "invalidation_floor": 11.67,
+    "risk_per_share": 0.66,
+    "technical_pivot": 12.33
   },
   "schema_version": "1.0",
   "sector": null,

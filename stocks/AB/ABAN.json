@@ -3,22 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 43.95,
-      "high": 45.0,
-      "low": 43.0,
-      "open": 44.44,
-      "time": "2025-09-12",
-      "volume": 51940
-    },
-    {
-      "close": 43.89,
-      "high": 44.63,
-      "low": 43.01,
-      "open": 44.49,
-      "time": "2025-09-15",
-      "volume": 39088
-    },
-    {
       "close": 43.88,
       "high": 44.24,
       "low": 43.51,
@@ -761,6 +745,14 @@
       "open": 21.63,
       "time": "2026-01-30",
       "volume": 72425
+    },
+    {
+      "close": 21.54,
+      "high": 21.98,
+      "low": 20.78,
+      "open": 20.78,
+      "time": "2026-02-01",
+      "volume": 60231
     },
     {
       "close": 21.12,
@@ -2017,13 +2009,21 @@
       "open": 16.11,
       "time": "2026-12-03",
       "volume": 155058
+    },
+    {
+      "close": 15.15,
+      "high": 15.15,
+      "low": 15.15,
+      "open": 15.15,
+      "time": "2026-12-04",
+      "volume": 31295
     }
   ],
   "company_name": "ABAN OFFSHORE LTD.",
   "history": {
-    "first_session": "2025-09-12",
+    "first_session": "2025-09-16",
     "has_full_52w_history": true,
-    "last_session": "2026-12-03",
+    "last_session": "2026-12-04",
     "sessions_available": 252
   },
   "industry": null,
@@ -2033,30 +2033,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "6.66x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.31x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 0.59,
-    "change_pct": 3.84,
-    "close": 15.94,
-    "previous_close": 15.35,
+    "as_of": "2026-12-04",
+    "change": -0.79,
+    "change_pct": -4.96,
+    "close": 15.15,
+    "previous_close": 15.94,
     "type": "EOD_CLOSE",
-    "volume": 155058
+    "volume": 31295
   },
   "range": {
-    "distance_from_high_pct": -65.06,
-    "distance_from_low_pct": 23.66,
+    "distance_from_high_pct": -66.79,
+    "distance_from_low_pct": 17.53,
     "high_52w": 45.62,
     "history_basis": "52_WEEK",
     "low_52w": 12.89,
-    "range_position_pct": 9.32
+    "range_position_pct": 6.9
   },
   "risk_model": {
-    "invalidation_floor": 15.38,
-    "risk_per_share": 0.88,
-    "technical_pivot": 16.26
+    "invalidation_floor": 14.62,
+    "risk_per_share": 0.83,
+    "technical_pivot": 15.45
   },
   "schema_version": "1.0",
   "sector": null,

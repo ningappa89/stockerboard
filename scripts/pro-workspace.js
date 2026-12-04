@@ -171,7 +171,9 @@
         const tab = terminal?.querySelector('.tab-content.active');
         const symbols = root.StockerboardPro?.symbols() || [];
         const collectionViews = ['tab-screener', 'tab-breakouts', 'tab-consolidations', 'tab-fundamentals', 'tab-actions', 'tab-stockme-analysis', 'tab-watchlist', 'tab-journal'];
-        if (toolbar && tab) toolbar.style.display = collectionViews.includes(tab.id) ? '' : 'none';
+        const growthOwnsControls = tab?.id === 'tab-stockme-analysis'
+            && (document.getElementById('growth-leaders-release') || tab.querySelector('.gl-load-error'));
+        if (toolbar && tab) toolbar.style.display = !growthOwnsControls && collectionViews.includes(tab.id) ? '' : 'none';
         const copy = document.getElementById('btnProCopyTV');
         const csv = document.getElementById('btnProExportCSV');
         if (copy) copy.disabled = !symbols.length;

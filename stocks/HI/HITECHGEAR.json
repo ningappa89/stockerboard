@@ -3,22 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 705.65,
-      "high": 738.0,
-      "low": 701.0,
-      "open": 738.0,
-      "time": "2025-11-26",
-      "volume": 1337
-    },
-    {
-      "close": 716.35,
-      "high": 729.5,
-      "low": 708.0,
-      "open": 722.0,
-      "time": "2025-11-27",
-      "volume": 1349
-    },
-    {
       "close": 704.9,
       "high": 735.95,
       "low": 695.0,
@@ -361,6 +345,14 @@
       "open": 655.55,
       "time": "2026-01-30",
       "volume": 1048
+    },
+    {
+      "close": 659.6,
+      "high": 675.0,
+      "low": 655.0,
+      "open": 655.0,
+      "time": "2026-02-01",
+      "volume": 1117
     },
     {
       "close": 664.95,
@@ -2017,13 +2009,21 @@
       "open": 467.45,
       "time": "2026-12-03",
       "volume": 11061
+    },
+    {
+      "close": 464.4,
+      "high": 469.65,
+      "low": 450.25,
+      "open": 457.1,
+      "time": "2026-12-04",
+      "volume": 4234
     }
   ],
   "company_name": "THE HI-TECH GEARS LIMITED",
   "history": {
-    "first_session": "2025-11-26",
+    "first_session": "2025-11-28",
     "has_full_52w_history": true,
-    "last_session": "2026-12-03",
+    "last_session": "2026-12-04",
     "sessions_available": 252
   },
   "industry": null,
@@ -2033,30 +2033,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "4.69x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.89x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": -9.45,
-    "change_pct": -2.02,
-    "close": 458.0,
-    "previous_close": 467.45,
+    "as_of": "2026-12-04",
+    "change": 6.4,
+    "change_pct": 1.4,
+    "close": 464.4,
+    "previous_close": 458.0,
     "type": "EOD_CLOSE",
-    "volume": 11061
+    "volume": 4234
   },
   "range": {
-    "distance_from_high_pct": -41.66,
-    "distance_from_low_pct": 2.92,
+    "distance_from_high_pct": -40.84,
+    "distance_from_low_pct": 4.36,
     "high_52w": 785.0,
     "history_basis": "52_WEEK",
     "low_52w": 445.0,
-    "range_position_pct": 3.82
+    "range_position_pct": 5.71
   },
   "risk_model": {
-    "invalidation_floor": 441.97,
-    "risk_per_share": 25.19,
-    "technical_pivot": 467.16
+    "invalidation_floor": 448.15,
+    "risk_per_share": 25.54,
+    "technical_pivot": 473.69
   },
   "schema_version": "1.0",
   "sector": null,

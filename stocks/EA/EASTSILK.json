@@ -307,6 +307,14 @@
       "volume": 12380
     },
     {
+      "close": 73.13,
+      "high": 73.13,
+      "low": 73.13,
+      "open": 73.13,
+      "time": "2026-02-01",
+      "volume": 982
+    },
+    {
       "close": 76.78,
       "high": 76.78,
       "low": 76.78,
@@ -1833,14 +1841,22 @@
       "open": 100.27,
       "time": "2026-12-03",
       "volume": 7117
+    },
+    {
+      "close": 105.28,
+      "high": 105.28,
+      "low": 103.1,
+      "open": 105.28,
+      "time": "2026-12-04",
+      "volume": 2736
     }
   ],
   "company_name": "EASTERN SILK INDUSTRIES LTD.",
   "history": {
     "first_session": "2025-08-18",
     "has_full_52w_history": false,
-    "last_session": "2026-12-03",
-    "sessions_available": 229
+    "last_session": "2026-12-04",
+    "sessions_available": 231
   },
   "industry": null,
   "isin": "INE962C01035",
@@ -1850,29 +1866,29 @@
     "is_stage2": true,
     "momentum_score": 90,
     "setup_type": "52W High Breakout",
-    "volume_multiplier": "4.72x"
+    "volume_multiplier": "1.66x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 4.77,
-    "change_pct": 4.99,
-    "close": 100.27,
-    "previous_close": 95.5,
+    "as_of": "2026-12-04",
+    "change": 5.01,
+    "change_pct": 5.0,
+    "close": 105.28,
+    "previous_close": 100.27,
     "type": "EOD_CLOSE",
-    "volume": 7117
+    "volume": 2736
   },
   "range": {
     "distance_from_high_pct": 0.0,
-    "distance_from_low_pct": 317.79,
-    "high_52w": 100.27,
+    "distance_from_low_pct": 338.67,
+    "high_52w": 105.28,
     "history_basis": "52_WEEK",
     "low_52w": 24.0,
     "range_position_pct": 100.0
   },
   "risk_model": {
-    "invalidation_floor": 96.76,
-    "risk_per_share": 4.31,
-    "technical_pivot": 101.07
+    "invalidation_floor": 101.6,
+    "risk_per_share": 4.52,
+    "technical_pivot": 106.12
   },
   "schema_version": "1.0",
   "sector": null,

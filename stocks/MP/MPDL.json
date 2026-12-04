@@ -457,14 +457,22 @@
       "open": 29.99,
       "time": "2026-12-03",
       "volume": 4529
+    },
+    {
+      "close": 27.88,
+      "high": 28.66,
+      "low": 26.68,
+      "open": 28.66,
+      "time": "2026-12-04",
+      "volume": 798
     }
   ],
   "company_name": "MPDL LIMITED",
   "history": {
     "first_session": "2026-08-18",
     "has_full_52w_history": false,
-    "last_session": "2026-12-03",
-    "sessions_available": 57
+    "last_session": "2026-12-04",
+    "sessions_available": 58
   },
   "industry": null,
   "isin": "INE493H01014",
@@ -473,30 +481,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "5.62x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.11x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 1.29,
-    "change_pct": 4.71,
-    "close": 28.66,
-    "previous_close": 27.37,
+    "as_of": "2026-12-04",
+    "change": -0.78,
+    "change_pct": -2.72,
+    "close": 27.88,
+    "previous_close": 28.66,
     "type": "EOD_CLOSE",
-    "volume": 4529
+    "volume": 798
   },
   "range": {
-    "distance_from_high_pct": -36.72,
-    "distance_from_low_pct": 32.32,
+    "distance_from_high_pct": -38.44,
+    "distance_from_low_pct": 28.72,
     "high_52w": 45.29,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 21.66,
-    "range_position_pct": 29.62
+    "range_position_pct": 26.32
   },
   "risk_model": {
-    "invalidation_floor": 27.66,
-    "risk_per_share": 1.57,
-    "technical_pivot": 29.23
+    "invalidation_floor": 26.9,
+    "risk_per_share": 1.54,
+    "technical_pivot": 28.44
   },
   "schema_version": "1.0",
   "sector": null,

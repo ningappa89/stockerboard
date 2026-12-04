@@ -473,46 +473,54 @@
       "open": 290.55,
       "time": "2026-12-03",
       "volume": 3262699
+    },
+    {
+      "close": 317.6,
+      "high": 335.0,
+      "low": 309.95,
+      "open": 315.0,
+      "time": "2026-12-04",
+      "volume": 1081885
     }
   ],
   "company_name": "Rays of Belief Limited",
   "history": {
     "first_session": "2026-09-08",
     "has_full_52w_history": false,
-    "last_session": "2026-12-03",
-    "sessions_available": 59
+    "last_session": "2026-12-04",
+    "sessions_available": 60
   },
   "industry": null,
   "isin": "INE1FCO01014",
   "metrics": {
     "is_breakout": false,
-    "is_coiled": true,
+    "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 86,
-    "setup_type": "Pocket Pivot",
-    "volume_multiplier": "3.52x"
+    "momentum_score": 82,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.11x"
   },
   "price": {
-    "as_of": "2026-12-03",
-    "change": 27.85,
-    "change_pct": 9.59,
-    "close": 318.4,
-    "previous_close": 290.55,
+    "as_of": "2026-12-04",
+    "change": -0.8,
+    "change_pct": -0.25,
+    "close": 317.6,
+    "previous_close": 318.4,
     "type": "EOD_CLOSE",
-    "volume": 3262699
+    "volume": 1081885
   },
   "range": {
-    "distance_from_high_pct": -2.03,
-    "distance_from_low_pct": 58.33,
-    "high_52w": 325.0,
+    "distance_from_high_pct": -5.19,
+    "distance_from_low_pct": 57.93,
+    "high_52w": 335.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 201.1,
-    "range_position_pct": 94.67
+    "range_position_pct": 87.01
   },
   "risk_model": {
-    "invalidation_floor": 307.26,
-    "risk_per_share": 17.51,
-    "technical_pivot": 324.77
+    "invalidation_floor": 306.48,
+    "risk_per_share": 17.47,
+    "technical_pivot": 323.95
   },
   "schema_version": "1.0",
   "sector": null,
