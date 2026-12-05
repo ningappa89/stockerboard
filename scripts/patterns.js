@@ -25,7 +25,8 @@
     }
     async function checked(path, digest) {
         if (!/^[a-f0-9]{64}$/.test(digest || '')) throw new Error('Missing release checksum');
-        const response = await fetch('/'+path, {cache:'no-cache'});
+        // A failed checksum must not poison retries through a cached 304 response.
+        const response = await fetch('/'+path, {cache:'no-store'});
         if (!response.ok) throw new Error('Research data unavailable');
         const bytes = await response.arrayBuffer();
         const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), n=>n.toString(16).padStart(2,'0')).join('');
@@ -61,9 +62,10 @@
     function makeView(slug) {
         const panel = document.querySelector(`[data-pattern-family="${slug}"] .pattern-panel`);
         const view = {slug,panel,request:null,release:null,selected:null,chart:null,point:null,selection:0};
-        panel.innerHTML = `<header class="pattern-heading"><div><p class="pattern-eyebrow">Pro research · Patterns</p><h2></h2></div><p class="pattern-date"></p></header>
+        panel.innerHTML = `<label class="pattern-family-switch">Pattern<select aria-label="Pattern family"></select></label>
+            <header class="pattern-heading"><div><p class="pattern-eyebrow">Pro research · Patterns</p><h2></h2></div><p class="pattern-date"></p></header>
             <p class="pattern-preview"><strong>Research preview</strong> Recognition review is in progress. Pattern observations are not investment recommendations.</p>
-            <p class="pattern-message" role="status"></p><button type="button" class="pattern-retry" hidden>Retry verified scan</button>
+            <p class="pattern-message" role="status"></p><div class="pattern-load-actions"><button type="button" class="pattern-retry" hidden>Retry verified scan</button><button type="button" class="pattern-refresh" hidden>Refresh release</button></div>
             <dl class="pattern-counts" hidden></dl>
             <details class="pattern-coverage" hidden><summary>Scan coverage and exclusions</summary><div class="pattern-coverage-body"></div></details>
             <form class="pattern-controls" hidden><label>Company<input type="search" class="pattern-search" placeholder="Company name or symbol" autocomplete="off"></label>
@@ -80,6 +82,10 @@
             <a class="pattern-company-link">Open company research ↗</a></section>
             <aside class="pattern-shortlist"><h3>Evaluated companies</h3><p class="pattern-list-count" role="status"></p><ul class="pattern-list"></ul></aside></div>`;
         view.el = selector => panel.querySelector(selector);
+        const families=view.el('[aria-label="Pattern family"]');
+        for(const [key,title] of Object.entries(names))families.append(new Option(title,key));
+        families.value=slug;
+        families.addEventListener('change',()=>document.querySelector(`[aria-controls="tab-${families.value}"]`)?.click());
         view.el('h2').textContent=names[slug];
         const healthEl=document.getElementById('publicationHealth');
         let freshLabel=' · Freshness unverified';
@@ -93,7 +99,8 @@
         view.el('canvas').setAttribute('aria-describedby',uid+'-point '+uid+'-instructions');
         view.el('form').addEventListener('submit',event=>event.preventDefault());
         ['.pattern-search','.pattern-scope','.pattern-filter','.pattern-sort'].forEach(selector=>view.el(selector).addEventListener(selector==='.pattern-search'?'input':'change',()=>renderList(view)));
-        view.el('.pattern-retry').addEventListener('click',()=>{ view.request=null; open(slug); });
+        view.el('.pattern-retry').addEventListener('click',()=>{ view.request=null; indexRequest=null; open(slug); });
+        view.el('.pattern-refresh').addEventListener('click',()=>location.reload());
         view.el('.pattern-method').addEventListener('toggle',event=>{if(event.target.open)window.StockerboardAnalytics?.track('pattern_explanation_opened',{family:slug,expansion_source:'methodology'});});
         const canvas=view.el('canvas');
         const pointAt=event=>{ if(!view.chart)return; const rect=canvas.getBoundingClientRect(); const i=Math.round((event.clientX-rect.left-46)/(rect.width-62)*(view.chart.candles.length-1)); inspect(view,Math.max(0,Math.min(view.chart.candles.length-1,i))); };
@@ -229,11 +236,24 @@
     async function open(slug) {
         if(!Object.hasOwn(names,slug))return;
         const view=views.get(slug)||makeView(slug);if(view.request)return view.request;
-        view.el('.pattern-message').textContent='Loading the verified daily scan…';view.el('.pattern-retry').hidden=true;
+        view.el('.pattern-message').textContent='Loading the verified daily scan…';view.el('.pattern-retry').hidden=true;view.el('.pattern-refresh').hidden=true;
         view.request=(async()=>{
             try {
                 const manifest=await releaseIndex(),meta=manifest.families[slug];
-                if(meta?.status!=='AVAILABLE')throw new Error('Family scan unavailable');
+                for(const option of view.el('[aria-label="Pattern family"]').options) {
+                    const family=manifest.families[option.value];
+                    option.textContent=names[option.value]+(family?.status==='AVAILABLE'?'':family?.reason==='PUBLICATION_DISABLED_OR_GATES_NOT_MET'?' · Held':' · Unavailable');
+                }
+                if(meta?.status!=='AVAILABLE') {
+                    const held=meta?.reason==='PUBLICATION_DISABLED_OR_GATES_NOT_MET';
+                    const processing=['IN_PROGRESS','WAITING_RETRY_WINDOW'].includes(meta?.reason);
+                    view.el('.pattern-message').textContent=held
+                        ? 'Release checks are pending for this pattern. This is a held view, not a “no patterns” result. Other pattern families remain available.'
+                        : processing ? 'The daily scan is awaiting completion or a scheduled retry. This is not a “no patterns” result. Choose another pattern, or refresh after the next release.'
+                        : 'The daily scan could not be certified for this release. Other pattern families remain available. Refresh after the next successful pipeline run.';
+                    view.el('.pattern-refresh').hidden=false;
+                    return;
+                }
                 if(!new RegExp('^pro-research/patterns/releases/[a-f0-9]{24}/'+slug+'\\.json$').test(meta.path))throw new Error('Invalid family route');
                 const release=await checked(meta.path,meta.sha256);
                 if(release.contract!==manifest.contract||release.session!==manifest.session||release.family!==slug||release.quality_status!=='CERTIFIED'||release.research_stage!=='PREVIEW'||!release.rows.every(row=>validRow(row,slug,release.session)))throw new Error('Invalid family contract');
@@ -245,7 +265,7 @@
                 const symbol=new URLSearchParams(location.search).get('symbol');if(symbol)view.el('.pattern-search').value=symbol;
                 view.el('.pattern-controls').hidden=false;view.el('.pattern-workspace').hidden=false;renderList(view);
                 window.StockerboardAnalytics?.track('pattern_viewed',{family:slug,scope:view.el('.pattern-scope').value,market_session:release.session,status:'AVAILABLE'});
-            } catch(error){view.request=null;view.el('.pattern-message').textContent='Verified scan unavailable. Retry, or refresh the page if a newer market release was published. This is not a “no patterns” result.';view.el('.pattern-retry').hidden=false;}
+            } catch(error){view.request=null;view.el('.pattern-message').textContent='Verified scan unavailable. Retry, or refresh the page if a newer market release was published. This is not a “no patterns” result.';view.el('.pattern-retry').hidden=false;view.el('.pattern-refresh').hidden=false;}
         })();return view.request;
     }
     window.StockerboardPatterns={open};

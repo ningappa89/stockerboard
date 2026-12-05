@@ -20,7 +20,7 @@
     "preview": false,
     "requested_mode": "preview",
     "session": "2026-12-04",
-    "runtime_seconds": 48.78,
+    "runtime_seconds": 42.75,
     "coverage": {
       "cohort": 2629,
       "excluded": 1216,
@@ -49,7 +49,7 @@
     "status": "PARTIAL",
     "session": "2026-12-04",
     "gold_run_id": "gold_run_9d6a2b93300a",
-    "index_sha256": "b980a647bc4476656802864101477e75e48c7c99cbc5e3793356df024ead282b",
+    "index_sha256": "ca81f163aec973cf7f589fc49569404e87d8bc1b807ca18db6949ca0f2f9ee91",
     "families": {
       "cup-with-handle": {
         "title": "Cup with Handle",
@@ -174,20 +174,20 @@
       }
     },
     "assets": {
-      "scripts/patterns.js": "2d4ae6273541eb29138188a00e09d690a18fac33b97a95fc794da2f8aff9c6a1",
-      "scripts/patterns.css": "e31d6392b709433fd45770877445b3da8ac8ac6ea3810587aafa0bb49410a5d5"
+      "scripts/patterns.js": "d429d53723596ce7827e0cd6196144861a4c179eb5368b641cbe7273b5b964e9",
+      "scripts/patterns.css": "1b4f3be6e1019a842569494ef1811b8fb9406e06bdff251a65673a1e86a9ca60"
     },
-    "runtime_seconds": 166.516
+    "runtime_seconds": 82.203
   },
   "growth_leaders": {
     "status": "AVAILABLE",
     "feature_mode": "preview",
     "session": "2026-12-04",
-    "release_id": "GLV1_df33f91edf32ffd138c90912",
+    "release_id": "GLV1_7cb16be2c19063931919e3b9",
     "policy_version": "STOCKME_GROWTH_LEADERS_V1",
     "policy_sha256": "a17afa463ac722278ce8555c4069798e8262027e53ac32363af8e9bee0b015d4",
-    "input_sha256": "5dac9a8e2d3dcbc115e8816a02e59cab834c4e6bf655bbce80679cb09852a62d",
-    "index_sha256": "07232bcc605cc3cd559020747912da4b7855ff4033491130d2b215de44a1140a",
+    "input_sha256": "0d89d840b90dd4b56609ca8024a8b74c9742168f4c78343bace5a325380b82dc",
+    "index_sha256": "9e3dfd6b727ac941f6078396aafec6f18105217602108ba06dce6f7b75791bb3",
     "canonical_assessed_count": 2629,
     "near_high_candidate_count": 133,
     "qualified_count": 0,
@@ -199,11 +199,8 @@
       "ownership_certified": 0
     },
     "shadow_gate": {
-      "unique_sessions": 1,
-      "required_sessions": 20,
-      "ready": false,
-      "latest_session": "2026-12-04",
-      "policy_sha256": "a17afa463ac722278ce8555c4069798e8262027e53ac32363af8e9bee0b015d4"
+      "status": "NOT_QUALIFYING",
+      "reason": "Historical replays cannot count as live daily shadow runs"
     },
     "market_context": {
       "system_mode": "UNKNOWN",
@@ -230,6 +227,6 @@
       "required_session": "2026-12-04"
     }
   },
-  "html_sha256": "b82b614427b2ab6f562b3cfdcf62fcba76c9c47e2a46d95eb9841eb42e5f89f3",
-  "certified_at_utc": "2026-12-04T17:30:17.994205+00:00"
+  "html_sha256": "8bc729ccbe101b1e7c0d59c027f4a6c190cfda58349207b700a1a117354932a2",
+  "certified_at_utc": "2026-12-05T14:56:04.090829+00:00"
 }
