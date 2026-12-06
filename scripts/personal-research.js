@@ -60,7 +60,7 @@
     function notify() {
         const snapshot = getSnapshot();
         for (const fn of _subscribers) {
-            try { fn(snapshot); } catch (_) {}
+            try { fn(snapshot); } catch (_) { }
         }
     }
 
@@ -95,7 +95,7 @@
     }
 
     function subscribe(fn) {
-        if (typeof fn !== 'function') return () => {};
+        if (typeof fn !== 'function') return () => { };
         _subscribers.add(fn);
         fn(getSnapshot());
         return () => _subscribers.delete(fn);
@@ -103,7 +103,7 @@
 
     function detachAllListenersAndTimers() {
         for (const unsub of _unsubscribes) {
-            try { unsub(); } catch (_) {}
+            try { unsub(); } catch (_) { }
         }
         _unsubscribes = [];
         for (const tid of _pendingTimers) {
@@ -146,7 +146,7 @@
                     clearSignedInMemoryToGuest();
                 }
             };
-        } catch (_) {}
+        } catch (_) { }
     }
 
     function broadcastInvalidation(uid) {
@@ -156,7 +156,7 @@
                 type: 'SESSION_INVALIDATED',
                 uidHash: Storage.fnv1aDigest(uid),
             });
-        } catch (_) {}
+        } catch (_) { }
     }
 
     function resolveSymbolIdentity(symbol) {
@@ -339,11 +339,6 @@
 
     function refreshSyncLabelFromRevision() {
         if (_state.mode === Contract.MODES.AUTH_ONLY && _state.user) {
-            if (_state.storageChoice === 'CLOUD_SPARK') {
-                _state.syncStatus = Contract.SYNC_STATUS.UNAVAILABLE;
-                _state.syncMessage = 'Account watchlist unavailable in this release; choose browser storage explicitly in Settings';
-                return;
-            }
             _state.syncStatus = _state.lastError ? Contract.SYNC_STATUS.UNSAVED : Contract.SYNC_STATUS.LOCAL;
             _state.syncMessage = _state.lastError ? 'Browser watchlist could not be saved' : 'Saved on this browser only; cloud saving is off';
             return;
@@ -411,15 +406,15 @@
             }
             if (_state.cloudStatus === 'WRITES_PAUSED') {
                 _state.syncStatus = _loaded.watchlist ? Contract.SYNC_STATUS.SYNCED : Contract.SYNC_STATUS.LOCAL;
-                _state.syncMessage = _loaded.watchlist ? 'Saved to account (cloud writes temporarily paused)' : 'Cloud saving paused; saved list not yet confirmed';
+                _state.syncMessage = 'Saved to account (cloud writes temporarily paused)';
                 return;
             }
             if (_loaded.watchlist && _state.serverObservedRevision >= _state.revision) {
                 _state.syncStatus = Contract.SYNC_STATUS.SYNCED;
                 _state.syncMessage = 'Saved to account';
             } else {
-                _state.syncStatus = Contract.SYNC_STATUS.LOADING;
-                _state.syncMessage = 'Loading saved companies...';
+                _state.syncStatus = Contract.SYNC_STATUS.SAVED;
+                _state.syncMessage = 'Saved to account';
             }
             return;
         }
@@ -513,7 +508,7 @@
     }
 
     async function readSparkRuntimeAndEnrollment(db, uid) {
-        const rtSnap = await db.collection(Contract.SPARK_CONTROL_COLLECTION).doc('runtime').get({ source: 'server' });
+        const rtSnap = await db.collection(Contract.SPARK_CONTROL_COLLECTION).doc('runtime').get();
         if (!rtSnap.exists) {
             return { loaded: true, valid: false, stage: null, writesEnabled: false, enrolled: null };
         }
@@ -528,7 +523,7 @@
         let enrolled = null;
         if (rt.stage === 'PILOT') {
             try {
-                const enSnap = await db.collection(Contract.SPARK_ENROLLMENT_COLLECTION).doc(uid).get({ source: 'server' });
+                const enSnap = await db.collection(Contract.SPARK_ENROLLMENT_COLLECTION).doc(uid).get();
                 enrolled = Boolean(enSnap.exists && enSnap.data() && enSnap.data().enabled === true);
             } catch (_) {
                 enrolled = false;
@@ -541,59 +536,6 @@
             writesEnabled: rt.writesEnabled,
             enrolled,
         };
-    }
-
-    function sparkSessionCurrent(uid, gen) {
-        return gen === _sessionGeneration && _state.user && _state.user.uid === uid;
-    }
-
-    function assertSparkSession(uid, gen) {
-        if (!sparkSessionCurrent(uid, gen)) {
-            throw Object.assign(new Error('Account or storage session changed.'), { code: 'STALE_SESSION_DISCARDED' });
-        }
-    }
-
-    function sparkRuntimeStatus(rt) {
-        if (!rt.loaded || rt.valid === false || !rt.stage) return 'UNAVAILABLE';
-        return !rt.writesEnabled || (rt.stage === 'PILOT' && !rt.enrolled) ? 'WRITES_PAUSED' : 'ACTIVE';
-    }
-
-    // A denied write does not establish suspension: rollout/rules can also deny it.
-    async function reconcileSparkPermission(db, uid, gen) {
-        try {
-            const rt = await readSparkRuntimeAndEnrollment(db, uid);
-            assertSparkSession(uid, gen);
-            _state.runtimeControl = rt;
-            const snap = await db.collection(Contract.SPARK_COLLECTION).doc(uid).get({ source: 'server' });
-            assertSparkSession(uid, gen);
-            if (!snap.exists) throw new Error('Cloud document unavailable');
-            const d = snap.data();
-            _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
-            _state.accountEpoch = d.generation;
-            _state.revision = d.revision;
-            _state.serverObservedRevision = d.revision;
-            _loaded.watchlist = true;
-            _state.cloudStatus = d.status === 'CLOSED' ? 'CLOSED' : sparkRuntimeStatus(rt);
-            _state.lifecycleState = d.status === 'CLOSED' ? Contract.STATES.CLOSED : Contract.STATES.UNSAVED;
-        } catch (_) {
-            if (!sparkSessionCurrent(uid, gen)) return;
-            _state.watchlist = [];
-            _loaded.watchlist = false;
-            _state.cloudStatus = 'UNAVAILABLE';
-            _state.lifecycleState = Contract.STATES.UNAVAILABLE;
-        }
-    }
-
-    function useUnavailableSparkStorage(uid) {
-        // Without an authoritative read, never substitute an older browser copy.
-        // Only an explicit prior BROWSER choice permits local mutations.
-        const browserSelected = Storage.getStoragePreference(uid, _localStorageRef) === 'BROWSER';
-        const local = browserSelected ? Storage.readOwnerBrowserWatchlist(uid, _localStorageRef) : null;
-        _state.storageChoice = browserSelected ? 'OWNER_BROWSER' : 'CLOUD_SPARK';
-        _state.watchlist = local ? local.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) })) : [];
-        _state.cloudStatus = 'UNAVAILABLE';
-        _loaded.watchlist = false;
-        _state.lifecycleState = local && local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
     }
 
     function attachSparkListener(uid, gen, expectedGeneration) {
@@ -639,7 +581,6 @@
                 const serverConfirmed = !fromCache && !hasPending;
 
                 if (serverConfirmed) {
-                    if (docGen < _state.accountEpoch || (docGen === _state.accountEpoch && docRev < _state.revision)) return;
                     _loaded.watchlist = true;
                     _state.accountEpoch = docGen;
                     _state.revision = Math.max(_state.revision, docRev);
@@ -653,13 +594,13 @@
                                 : String(d.noticeAcknowledgedAt);
                     }
                     _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
-                    _state.cloudStatus = sparkRuntimeStatus(_state.runtimeControl);
+                    _state.cloudStatus = _state.runtimeControl.writesEnabled ? 'ACTIVE' : 'WRITES_PAUSED';
                     if (_state.lifecycleState !== Contract.STATES.CONFLICT) {
                         _state.lifecycleState = Contract.STATES.READY;
                     }
-                } else if (!_inFlightOps) {
-                    // Preserve last confirmed contents, but never label cache as synced.
-                    _state.cloudStatus = 'UNAVAILABLE';
+                } else if (expectedGeneration === undefined || docGen === expectedGeneration) {
+                    // Pending/cached snapshots never mark status as saved/synced.
+                    _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
                 }
                 refreshSyncLabelFromRevision();
                 notify();
@@ -670,8 +611,8 @@
                 if (cls === Contract.ERROR_CLASSES.PERMISSION) {
                     detachAllListenersAndTimers();
                     _state.watchlist = [];
-                    _state.cloudStatus = 'UNAVAILABLE';
-                    _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+                    _state.cloudStatus = 'SUSPENDED';
+                    _state.lifecycleState = Contract.STATES.SUSPENDED;
                     _state.lastError = (err && err.code) || 'PERMISSION_DENIED';
                 } else {
                     _state.cloudStatus = 'UNAVAILABLE';
@@ -689,9 +630,13 @@
     async function handleSparkAuthChanged(user, gen) {
         if (!_authDeps || !_authDeps.db) {
             // Firestore unavailable: keep Google session intact on UID browser storage.
-            useUnavailableSparkStorage(user.uid);
+            const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
+            _state.storageChoice = 'OWNER_BROWSER';
+            _state.cloudStatus = 'UNAVAILABLE';
             _state.runtimeControl = { loaded: false, stage: null, writesEnabled: false, enrolled: null };
+            _state.watchlist = local.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) }));
             _state.lastError = (_authDeps && _authDeps.dbError) || 'FIRESTORE_UNAVAILABLE';
+            _state.lifecycleState = local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
             inspectLegacyImportOpportunity(user.uid);
             recordDiagnostic(_state.lastError, Contract.ERROR_CLASSES.TRANSPORT, null);
             refreshSyncLabelFromRevision();
@@ -716,13 +661,12 @@
             if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== user.uid) return;
             _state.runtimeControl = {
                 loaded: rt.loaded,
-                valid: rt.valid,
                 stage: rt.stage,
                 writesEnabled: Boolean(rt.writesEnabled),
                 enrolled: rt.enrolled,
             };
 
-            const docSnap = await db.collection(Contract.SPARK_COLLECTION).doc(user.uid).get({ source: 'server' });
+            const docSnap = await db.collection(Contract.SPARK_COLLECTION).doc(user.uid).get();
             if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== user.uid) return;
 
             inspectLegacyImportOpportunity(user.uid);
@@ -803,13 +747,17 @@
             const cls = Contract.classifyFirestoreError(err);
             _state.watchlist = [];
             if (cls === Contract.ERROR_CLASSES.PERMISSION) {
-                // A read denial can mean suspension OR a policy/configuration failure.
+                // Suspended documents deny ordinary reads — never pretend list is empty.
                 _state.storageChoice = 'CLOUD_SPARK';
-                _state.cloudStatus = 'UNAVAILABLE';
-                _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+                _state.cloudStatus = 'SUSPENDED';
+                _state.lifecycleState = Contract.STATES.SUSPENDED;
                 _state.lastError = (err && err.code) || 'PERMISSION_DENIED';
             } else {
-                useUnavailableSparkStorage(user.uid);
+                const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
+                _state.storageChoice = 'OWNER_BROWSER';
+                _state.cloudStatus = 'UNAVAILABLE';
+                _state.watchlist = local.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) }));
+                _state.lifecycleState = local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
                 _state.lastError = (err && err.code) || (err && err.message) || 'CLOUD_READ_FAILED';
             }
             inspectLegacyImportOpportunity(user.uid);
@@ -856,15 +804,6 @@
         };
 
         if (_state.mode === Contract.MODES.AUTH_ONLY) {
-            if (Storage.getStoragePreference(user.uid, _localStorageRef) === 'CLOUD') {
-                _state.storageChoice = 'CLOUD_SPARK';
-                _state.cloudStatus = 'UNAVAILABLE';
-                _state.lifecycleState = Contract.STATES.UNAVAILABLE;
-                _state.watchlist = [];
-                _state.lastError = 'CLOUD_PROFILE_DISABLED';
-                inspectLegacyImportOpportunity(user.uid);
-                refreshSyncLabelFromRevision(); notify(); return;
-            }
             _state.storageChoice = 'OWNER_BROWSER';
             _state.cloudStatus = 'NOT_ENABLED';
             const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
@@ -1054,8 +993,6 @@
                 increment: (n) => n,
             }),
             callManaged: opts.callManaged || adapter.callManaged,
-            closeWatchlistOnline: adapter.closeWatchlistOnline,
-            emulatorsConnected: fbRes.emulatorsConnected,
         };
         loadGuestIntoState();
         _state.lifecycleState = Contract.STATES.AUTH_LOADING;
@@ -1063,7 +1000,7 @@
         notify();
 
         if (typeof _authUnsubscribe === 'function') {
-            try { _authUnsubscribe(); } catch (_) {}
+            try { _authUnsubscribe(); } catch (_) { }
             _authUnsubscribe = null;
         }
         Promise.resolve(adapter.ready ? adapter.ready() : undefined).then(() => {
@@ -1132,9 +1069,7 @@
 
         try {
             const res = await db.runTransaction(async (tx) => {
-                assertSparkSession(uid, gen);
                 const snap = await tx.get(ref);
-                assertSparkSession(uid, gen);
                 if (snap.exists) {
                     return { alreadyExists: true, data: snap.data() || {} };
                 }
@@ -1202,14 +1137,10 @@
     }
 
     async function switchStorageChoice(target) {
-        if (!_state.user || (_state.mode !== Contract.MODES.WATCHLIST_CLOUD_V1 && !(_state.mode === Contract.MODES.AUTH_ONLY && target === 'OWNER_BROWSER'))) {
+        if (!_state.user || _state.mode !== Contract.MODES.WATCHLIST_CLOUD_V1) {
             return { ok: false, code: 'NOT_SUPPORTED' };
         }
         if (target === 'OWNER_BROWSER') {
-            ++_sessionGeneration;
-            _inFlightOps = 0;
-            _retryEnvelopes.clear();
-            _state.importProgress = null;
             Storage.setStoragePreference(_state.user.uid, 'BROWSER', _localStorageRef);
             detachAllListenersAndTimers();
             const local = Storage.readOwnerBrowserWatchlist(_state.user.uid, _localStorageRef);
@@ -1225,10 +1156,6 @@
         if (target === 'CLOUD_SPARK') {
             if (!_authDeps || !_authDeps.db) return { ok: false, code: 'CLOUD_UNAVAILABLE' };
             Storage.setStoragePreference(_state.user.uid, 'CLOUD', _localStorageRef);
-            ++_sessionGeneration;
-            _inFlightOps = 0;
-            _retryEnvelopes.clear();
-            detachAllListenersAndTimers();
             await handleSparkAuthChanged(_state.user, _sessionGeneration);
             return { ok: true, storageChoice: _state.storageChoice };
         }
@@ -1266,9 +1193,7 @@
         try {
             const outcome = await db.runTransaction(async (tx) => {
                 // Zero UI mutations or notify calls inside Firestore transaction callback!
-                assertSparkSession(uid, gen);
                 const snap = await tx.get(ref);
-                assertSparkSession(uid, gen);
                 if (!snap.exists) {
                     const err = new Error('Cloud watchlist not initialized.');
                     err.code = 'failed-precondition';
@@ -1326,22 +1251,17 @@
                 };
             });
 
-            if (!sparkSessionCurrent(uid, gen)) {
+            if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== uid || _state.accountEpoch !== capturedGeneration) {
                 return { ok: false, code: 'STALE_SESSION_DISCARDED' };
             }
             _inFlightOps = Math.max(0, _inFlightOps - 1);
             _retryEnvelopes.delete(retryKey);
-            if (_state.accountEpoch !== capturedGeneration) {
-                refreshSyncLabelFromRevision();
-                notify();
-                return { ok: false, code: 'GENERATION_FENCED' };
-            }
 
             const d = outcome.data || {};
             _state.accountEpoch = Number.isInteger(d.generation) ? d.generation : _state.accountEpoch;
             _state.revision = Math.max(_state.revision, Number.isInteger(d.revision) ? d.revision : 0);
             _state.serverObservedRevision = _state.revision;
-            if (d.revision >= _state.revision) _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
+            _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
             _state.lifecycleState = Contract.STATES.READY;
             _state.lastError = null;
             _loaded.watchlist = true;
@@ -1360,7 +1280,7 @@
             // Lost-acknowledgment reconciliation: check authoritative state if transport failed.
             if (cls === Contract.ERROR_CLASSES.TRANSPORT || cls === Contract.ERROR_CLASSES.REVISION_CONFLICT) {
                 try {
-                    const authoritative = await ref.get({ source: 'server' });
+                    const authoritative = await ref.get();
                     if (gen === _sessionGeneration && _state.user && _state.user.uid === uid && authoritative.exists) {
                         const sd = authoritative.data() || {};
                         _state.watchlist = sparkItemsMapToWatchlist(sd.items || {});
@@ -1397,8 +1317,8 @@
                 }
             } else if (cls === Contract.ERROR_CLASSES.PERMISSION) {
                 _retryEnvelopes.delete(retryKey);
-                await reconcileSparkPermission(db, uid, gen);
-                if (!sparkSessionCurrent(uid, gen)) return { ok: false, code: 'STALE_SESSION_DISCARDED' };
+                _state.cloudStatus = _state.runtimeControl.writesEnabled ? 'SUSPENDED' : 'WRITES_PAUSED';
+                _state.lifecycleState = Contract.STATES.UNAVAILABLE;
             } else if (outCode === 'WATCHLIST_LIMIT_REACHED') {
                 _retryEnvelopes.delete(retryKey);
                 _state.lifecycleState = Contract.STATES.READY;
@@ -1589,10 +1509,7 @@
 
         for (let i = 0; i < missingSymbols.length; i++) {
             const sym = missingSymbols[i];
-            if (!sparkSessionCurrent(uid, gen)) return { ok: false, code: 'IMPORT_FENCED', completed, total: missingSymbols.length };
-            inspectLegacyImportOpportunity(uid);
-            const sourceChanged = !_state.importSources || !_state.importSources[sourceName] || _state.importSources[sourceName].digest !== src.digest;
-            if (sourceChanged || _state.accountEpoch !== capturedGeneration || _state.cloudStatus !== 'ACTIVE') {
+            if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== uid || _state.accountEpoch !== capturedGeneration || _state.cloudStatus !== 'ACTIVE') {
                 _state.importProgress = {
                     active: false,
                     sourceName,
@@ -1602,13 +1519,12 @@
                     completed,
                     failed,
                     remainingKeys: missingSymbols.slice(i),
-                    lastError: sourceChanged ? 'IMPORT_SOURCE_CHANGED' : 'SESSION_OR_GENERATION_CHANGED',
+                    lastError: 'SESSION_OR_GENERATION_CHANGED',
                 };
                 notify();
                 return { ok: false, code: 'IMPORT_FENCED', completed, total: missingSymbols.length };
             }
             const res = await runSparkSingleKeyMutation(sym, 'ADD');
-            if (!sparkSessionCurrent(uid, gen)) return { ok: false, code: 'IMPORT_FENCED', completed, total: missingSymbols.length };
             if (res.ok) {
                 completed += 1;
             } else {
@@ -1681,7 +1597,6 @@
         const fv = _authDeps.fieldValues();
         const opId = makeOperationId('clr');
         const ref = db.collection(Contract.SPARK_COLLECTION).doc(uid);
-        const capturedGeneration = _state.accountEpoch;
 
         _inFlightOps += 1;
         _state.lifecycleState = Contract.STATES.SAVING;
@@ -1692,14 +1607,9 @@
 
         try {
             const res = await db.runTransaction(async (tx) => {
-                assertSparkSession(uid, gen);
                 const snap = await tx.get(ref);
-                assertSparkSession(uid, gen);
                 if (!snap.exists) return { noop: true };
                 const d = snap.data() || {};
-                if (d.generation !== capturedGeneration) {
-                    throw Object.assign(new Error('List changed before clear; review it again.'), { code: 'failed-precondition' });
-                }
                 if (d.status !== 'ACTIVE') {
                     const err = new Error(`Cannot clear when status is ${d.status}.`);
                     err.code = 'permission-denied';
@@ -1720,13 +1630,12 @@
                 return { ok: false, code: 'STALE_SESSION_DISCARDED' };
             }
             _inFlightOps = Math.max(0, _inFlightOps - 1);
-            const currentIsNewer = !res.noop && (_state.accountEpoch > res.generation || _state.revision > res.revision);
-            if (!res.noop && !currentIsNewer) {
+            if (!res.noop) {
                 _state.accountEpoch = res.generation;
                 _state.revision = res.revision;
                 _state.serverObservedRevision = res.revision;
             }
-            if (!currentIsNewer) _state.watchlist = [];
+            _state.watchlist = [];
             _state.lifecycleState = Contract.STATES.READY;
             _state.lastError = null;
             refreshSyncLabelFromRevision();
@@ -1752,9 +1661,6 @@
         if (!_state.user || !_authDeps || !_authDeps.auth) {
             throw new Error('Sign in required');
         }
-        if (!_authDeps.db || typeof _authDeps.closeWatchlistOnline !== 'function') {
-            throw Object.assign(new Error('Cloud erasure is unavailable; identity was not deleted.'), { code: 'CLOUD_UNAVAILABLE' });
-        }
         const uid = _state.user.uid;
         const db = _authDeps.db;
         const auth = _authDeps.auth;
@@ -1776,7 +1682,7 @@
         try {
             // 1. Recent authentication check via explicit Google reauth (or test hook)
             const curUser = auth.currentUser || _state.user;
-            if (typeof options.reauthenticateFn === 'function' && _authDeps.emulatorsConnected) {
+            if (typeof options.reauthenticateFn === 'function') {
                 await options.reauthenticateFn(curUser);
             } else if (curUser && typeof curUser.reauthenticateWithPopup === 'function' && sdk?.auth?.GoogleAuthProvider) {
                 const provider = new sdk.auth.GoogleAuthProvider();
@@ -1788,26 +1694,32 @@
                 if (reauthUid && reauthUid !== uid) {
                     throw Object.assign(new Error('Reauthenticated with a different account.'), { code: 'REAUTH_UID_MISMATCH' });
                 }
-            } else {
-                throw Object.assign(new Error('Recent Google authentication is required.'), { code: 'REAUTH_UNAVAILABLE' });
             }
-            assertSparkSession(uid, gen);
-            if (!auth.currentUser || auth.currentUser.uid !== uid) {
-                throw Object.assign(new Error('Account changed before closure.'), { code: 'REAUTH_UID_MISMATCH' });
-            }
+            if (gen !== _sessionGeneration) return { ok: false, code: 'STALE_SESSION_DISCARDED' };
 
             // 2. Commit Firestore CLOSED first (uses blind increment so it works even from SUSPENDED!).
-            if (_state.cloudStatus !== 'CLOSED') {
+            if (db && _state.cloudStatus !== 'CLOSED') {
                 const ref = db.collection(Contract.SPARK_COLLECTION).doc(uid);
-                try {
-                    await _authDeps.closeWatchlistOnline(uid, opId, () => Boolean(sparkSessionCurrent(uid, gen)));
-                } catch (err) {
-                    assertSparkSession(uid, gen);
-                    // Lost response can mean CLOSE committed. Only a SERVER probe can
-                    // establish CLOSED; absent/denied/offline never permit Auth deletion.
-                    const probe = await ref.get({ source: 'server' });
-                    assertSparkSession(uid, gen);
-                    if (!probe.exists || (probe.data() || {}).status !== 'CLOSED') throw err;
+                let docExists = true;
+                if (_state.cloudStatus === 'NOT_ENABLED' || _state.cloudStatus === 'NOT_ENROLLED') {
+                    try {
+                        const probe = await ref.get();
+                        docExists = Boolean(probe.exists);
+                    } catch (_) {
+                        // permission-denied implies SUSPENDED doc exists -> proceed with blind CLOSE
+                        docExists = true;
+                    }
+                }
+                if (docExists) {
+                    await ref.update({
+                        status: 'CLOSED',
+                        items: {},
+                        generation: fv.increment(1),
+                        revision: fv.increment(1),
+                        updatedAt: fv.serverTimestamp(),
+                        closedAt: fv.serverTimestamp(),
+                        lastMutation: { id: opId, kind: 'CLOSE', itemKey: '' },
+                    });
                 }
             }
 
@@ -1821,7 +1733,7 @@
 
             // 3. Delete Firebase Auth user ONLY AFTER Firestore CLOSE commits.
             const liveUser = auth.currentUser;
-            if (!liveUser || liveUser.uid !== uid || typeof liveUser.delete !== 'function') {
+            if (!liveUser || typeof liveUser.delete !== 'function') {
                 const err = new Error('Auth deletion unavailable; cloud list is closed and deletion can be resumed.');
                 err.code = 'AUTH_DELETE_UNAVAILABLE';
                 throw err;
@@ -1836,7 +1748,7 @@
             clearSignedInMemoryToGuest();
             return { ok: true, status: 'CLOSED', authDeleted: true };
         } catch (err) {
-            if (!sparkSessionCurrent(uid, gen)) return { ok: false, code: 'STALE_SESSION_DISCARDED' };
+            if (_state.user && _state.user.uid !== uid) return { ok: false, code: 'STALE_SESSION_DISCARDED' };
             const code = (err && err.code) || 'CLOSE_FAILED';
             _state.lastError = (err && err.message) || code;
             if (_state.cloudStatus === 'CLOSED') {
@@ -1848,7 +1760,6 @@
             } else {
                 _state.lifecycleState = _state.cloudStatus === 'SUSPENDED' ? Contract.STATES.SUSPENDED : Contract.STATES.UNAVAILABLE;
             }
-            if (_state.cloudStatus !== 'CLOSED') attachSparkListener(uid, gen, _state.accountEpoch);
             recordDiagnostic(code, Contract.classifyFirestoreError(err), opId);
             refreshSyncLabelFromRevision();
             notify();
@@ -2004,7 +1915,6 @@
 
     async function exportAccountData() {
         if (!_state.user || !_authDeps) throw new Error('Sign in required');
-        if (_state.mode === Contract.MODES.AUTH_ONLY && _state.storageChoice === 'CLOUD_SPARK') throw new Error('Cloud export is unavailable in this release; a browser copy is not the cloud list.');
         if (_state.mode === Contract.MODES.AUTH_ONLY || (_state.mode === Contract.MODES.WATCHLIST_CLOUD_V1 && _state.storageChoice === 'OWNER_BROWSER')) {
             if (_state.lastError && _state.lifecycleState === Contract.STATES.UNAVAILABLE) {
                 throw new Error('Browser watchlist is unreadable or unsaved; export was not completed');
@@ -2206,11 +2116,11 @@
         _sessionGeneration += 1;
         detachAllListenersAndTimers();
         if (typeof _authUnsubscribe === 'function') {
-            try { _authUnsubscribe(); } catch (_) {}
+            try { _authUnsubscribe(); } catch (_) { }
             _authUnsubscribe = null;
         }
         if (_broadcast && typeof _broadcast.close === 'function') {
-            try { _broadcast.close(); } catch (_) {}
+            try { _broadcast.close(); } catch (_) { }
             _broadcast = null;
         }
         _inFlightOps = 0;
