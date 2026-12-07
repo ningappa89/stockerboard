@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 3.19,
-      "high": 3.26,
-      "low": 3.13,
-      "open": 3.26,
-      "time": "2025-11-28",
-      "volume": 5521
-    },
-    {
       "close": 3.12,
       "high": 3.32,
       "low": 3.1,
@@ -2017,13 +2009,21 @@
       "open": 2.75,
       "time": "2026-12-04",
       "volume": 4242
+    },
+    {
+      "close": 2.74,
+      "high": 2.8,
+      "low": 2.61,
+      "open": 2.8,
+      "time": "2026-12-07",
+      "volume": 2875
     }
   ],
   "company_name": "PREMIER LTD.",
   "history": {
-    "first_session": "2025-11-28",
+    "first_session": "2025-12-01",
     "has_full_52w_history": true,
-    "last_session": "2026-12-04",
+    "last_session": "2026-12-07",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 60,
+    "momentum_score": 63,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.39x"
+    "volume_multiplier": "0.29x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": -0.06,
-    "change_pct": -2.2,
-    "close": 2.67,
-    "previous_close": 2.73,
+    "as_of": "2026-12-07",
+    "change": 0.07,
+    "change_pct": 2.62,
+    "close": 2.74,
+    "previous_close": 2.67,
     "type": "EOD_CLOSE",
-    "volume": 4242
+    "volume": 2875
   },
   "range": {
-    "distance_from_high_pct": -19.82,
-    "distance_from_low_pct": 8.1,
+    "distance_from_high_pct": -17.72,
+    "distance_from_low_pct": 10.93,
     "high_52w": 3.33,
     "history_basis": "52_WEEK",
     "low_52w": 2.47,
-    "range_position_pct": 23.26
+    "range_position_pct": 31.4
   },
   "risk_model": {
-    "invalidation_floor": 2.58,
+    "invalidation_floor": 2.64,
     "risk_per_share": 0.5,
-    "technical_pivot": 2.72
+    "technical_pivot": 2.79
   },
   "schema_version": "1.0",
   "sector": null,

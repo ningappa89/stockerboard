@@ -257,14 +257,22 @@
       "open": 302.15,
       "time": "2026-12-04",
       "volume": 911104
+    },
+    {
+      "close": 318.75,
+      "high": 325.95,
+      "low": 310.15,
+      "open": 316.35,
+      "time": "2026-12-07",
+      "volume": 1518565
     }
   ],
   "company_name": "HD Fire Protect Limited",
   "history": {
     "first_session": "2026-10-21",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 32
+    "last_session": "2026-12-07",
+    "sessions_available": 33
   },
   "industry": null,
   "isin": "INE18AK01028",
@@ -272,31 +280,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 77,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "1.23x"
+    "momentum_score": 80,
+    "setup_type": "Pocket Pivot",
+    "volume_multiplier": "1.89x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": 9.35,
-    "change_pct": 3.1,
-    "close": 310.55,
-    "previous_close": 301.2,
+    "as_of": "2026-12-07",
+    "change": 8.2,
+    "change_pct": 2.64,
+    "close": 318.75,
+    "previous_close": 310.55,
     "type": "EOD_CLOSE",
-    "volume": 911104
+    "volume": 1518565
   },
   "range": {
-    "distance_from_high_pct": -8.66,
-    "distance_from_low_pct": 22.0,
+    "distance_from_high_pct": -6.25,
+    "distance_from_low_pct": 25.22,
     "high_52w": 340.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 254.55,
-    "range_position_pct": 65.54
+    "range_position_pct": 75.13
   },
   "risk_model": {
-    "invalidation_floor": 299.68,
-    "risk_per_share": 17.08,
-    "technical_pivot": 316.76
+    "invalidation_floor": 307.59,
+    "risk_per_share": 17.53,
+    "technical_pivot": 325.12
   },
   "schema_version": "1.0",
   "sector": null,

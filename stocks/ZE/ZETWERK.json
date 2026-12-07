@@ -241,46 +241,54 @@
       "open": 201.2,
       "time": "2026-12-04",
       "volume": 8292328
+    },
+    {
+      "close": 194.72,
+      "high": 203.0,
+      "low": 193.9,
+      "open": 200.87,
+      "time": "2026-12-07",
+      "volume": 2775138
     }
   ],
   "company_name": "Zetwerk Manufacturing Businesses Limited",
   "history": {
     "first_session": "2026-10-23",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 30
+    "last_session": "2026-12-07",
+    "sessions_available": 31
   },
   "industry": null,
   "isin": "INE09PO01019",
   "metrics": {
     "is_breakout": false,
-    "is_coiled": true,
+    "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 86,
-    "setup_type": "Minervini VCP",
-    "volume_multiplier": "1.38x"
+    "momentum_score": 81,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.48x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": 0.68,
-    "change_pct": 0.34,
-    "close": 201.55,
-    "previous_close": 200.87,
+    "as_of": "2026-12-07",
+    "change": -6.83,
+    "change_pct": -3.39,
+    "close": 194.72,
+    "previous_close": 201.55,
     "type": "EOD_CLOSE",
-    "volume": 8292328
+    "volume": 2775138
   },
   "range": {
-    "distance_from_high_pct": -2.52,
-    "distance_from_low_pct": 58.2,
+    "distance_from_high_pct": -5.82,
+    "distance_from_low_pct": 52.84,
     "high_52w": 206.75,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 127.4,
-    "range_position_pct": 93.45
+    "range_position_pct": 84.84
   },
   "risk_model": {
-    "invalidation_floor": 194.5,
-    "risk_per_share": 11.08,
-    "technical_pivot": 205.58
+    "invalidation_floor": 187.9,
+    "risk_per_share": 10.71,
+    "technical_pivot": 198.61
   },
   "schema_version": "1.0",
   "sector": null,

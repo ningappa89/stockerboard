@@ -1161,14 +1161,22 @@
       "open": 6.94,
       "time": "2026-12-04",
       "volume": 3662
+    },
+    {
+      "close": 6.03,
+      "high": 6.6,
+      "low": 6.0,
+      "open": 6.6,
+      "time": "2026-12-07",
+      "volume": 69364
     }
   ],
   "company_name": "MORARJEE TEXTILES LTD.",
   "history": {
     "first_session": "2026-01-05",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 145
+    "last_session": "2026-12-07",
+    "sessions_available": 146
   },
   "industry": null,
   "isin": "INE161G01027",
@@ -1177,30 +1185,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.36x"
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "5.13x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": -0.33,
-    "change_pct": -4.98,
-    "close": 6.3,
-    "previous_close": 6.63,
+    "as_of": "2026-12-07",
+    "change": -0.27,
+    "change_pct": -4.29,
+    "close": 6.03,
+    "previous_close": 6.3,
     "type": "EOD_CLOSE",
-    "volume": 3662
+    "volume": 69364
   },
   "range": {
-    "distance_from_high_pct": -49.23,
-    "distance_from_low_pct": 66.67,
+    "distance_from_high_pct": -51.41,
+    "distance_from_low_pct": 59.52,
     "high_52w": 12.41,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 3.78,
-    "range_position_pct": 29.2
+    "range_position_pct": 26.07
   },
   "risk_model": {
-    "invalidation_floor": 6.08,
+    "invalidation_floor": 5.82,
     "risk_per_share": 0.5,
-    "technical_pivot": 6.43
+    "technical_pivot": 6.15
   },
   "schema_version": "1.0",
   "sector": null,

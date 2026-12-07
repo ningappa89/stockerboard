@@ -497,14 +497,22 @@
       "open": 252.45,
       "time": "2026-12-04",
       "volume": 8590
+    },
+    {
+      "close": 257.3,
+      "high": 260.0,
+      "low": 245.05,
+      "open": 247.8,
+      "time": "2026-12-07",
+      "volume": 79135
     }
   ],
   "company_name": "Priority Jewels Limited",
   "history": {
     "first_session": "2026-09-04",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 62
+    "last_session": "2026-12-07",
+    "sessions_available": 63
   },
   "industry": null,
   "isin": "INE15EH01014",
@@ -513,30 +521,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.29x"
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "2.48x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": -7.2,
-    "change_pct": -2.82,
-    "close": 247.8,
-    "previous_close": 255.0,
+    "as_of": "2026-12-07",
+    "change": 9.5,
+    "change_pct": 3.83,
+    "close": 257.3,
+    "previous_close": 247.8,
     "type": "EOD_CLOSE",
-    "volume": 8590
+    "volume": 79135
   },
   "range": {
-    "distance_from_high_pct": -35.8,
-    "distance_from_low_pct": 18.22,
+    "distance_from_high_pct": -33.34,
+    "distance_from_low_pct": 22.75,
     "high_52w": 386.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 209.61,
-    "range_position_pct": 21.65
+    "range_position_pct": 27.04
   },
   "risk_model": {
-    "invalidation_floor": 239.13,
-    "risk_per_share": 13.63,
-    "technical_pivot": 252.76
+    "invalidation_floor": 248.29,
+    "risk_per_share": 14.16,
+    "technical_pivot": 262.45
   },
   "schema_version": "1.0",
   "sector": null,

@@ -361,14 +361,22 @@
       "open": 111.5,
       "time": "2026-12-04",
       "volume": 1547291
+    },
+    {
+      "close": 109.99,
+      "high": 110.82,
+      "low": 107.71,
+      "open": 110.05,
+      "time": "2026-12-07",
+      "volume": 1504029
     }
   ],
   "company_name": "GSPL Transmission Limited",
   "history": {
     "first_session": "2026-09-30",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 45
+    "last_session": "2026-12-07",
+    "sessions_available": 46
   },
   "industry": null,
   "isin": "INE1TUG01013",
@@ -378,29 +386,29 @@
     "is_stage2": false,
     "momentum_score": 43,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.79x"
+    "volume_multiplier": "0.75x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": -0.7,
-    "change_pct": -0.63,
-    "close": 109.72,
-    "previous_close": 110.42,
+    "as_of": "2026-12-07",
+    "change": 0.27,
+    "change_pct": 0.25,
+    "close": 109.99,
+    "previous_close": 109.72,
     "type": "EOD_CLOSE",
-    "volume": 1547291
+    "volume": 1504029
   },
   "range": {
-    "distance_from_high_pct": -31.25,
-    "distance_from_low_pct": 14.1,
+    "distance_from_high_pct": -31.08,
+    "distance_from_low_pct": 14.38,
     "high_52w": 159.6,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 96.16,
-    "range_position_pct": 21.37
+    "range_position_pct": 21.8
   },
   "risk_model": {
-    "invalidation_floor": 105.88,
-    "risk_per_share": 6.03,
-    "technical_pivot": 111.91
+    "invalidation_floor": 106.14,
+    "risk_per_share": 6.05,
+    "technical_pivot": 112.19
   },
   "schema_version": "1.0",
   "sector": null,

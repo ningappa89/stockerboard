@@ -1697,14 +1697,22 @@
       "open": 1.05,
       "time": "2026-12-04",
       "volume": 573493
+    },
+    {
+      "close": 0.95,
+      "high": 0.98,
+      "low": 0.95,
+      "open": 0.97,
+      "time": "2026-12-07",
+      "volume": 51787
     }
   ],
   "company_name": "ARSHIYA LIMITED",
   "history": {
     "first_session": "2025-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 212
+    "last_session": "2026-12-07",
+    "sessions_available": 213
   },
   "industry": null,
   "isin": "INE968D01022",
@@ -1713,30 +1721,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "3.43x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.33x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": -0.01,
-    "change_pct": -1.0,
-    "close": 0.99,
-    "previous_close": 1.0,
+    "as_of": "2026-12-07",
+    "change": -0.04,
+    "change_pct": -4.04,
+    "close": 0.95,
+    "previous_close": 0.99,
     "type": "EOD_CLOSE",
-    "volume": 573493
+    "volume": 51787
   },
   "range": {
-    "distance_from_high_pct": -71.39,
-    "distance_from_low_pct": 45.59,
+    "distance_from_high_pct": -72.54,
+    "distance_from_low_pct": 39.71,
     "high_52w": 3.46,
     "history_basis": "52_WEEK",
     "low_52w": 0.68,
-    "range_position_pct": 11.15
+    "range_position_pct": 9.71
   },
   "risk_model": {
-    "invalidation_floor": 0.96,
+    "invalidation_floor": 0.92,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.01
+    "technical_pivot": 0.97
   },
   "schema_version": "1.0",
   "sector": null,

@@ -353,14 +353,22 @@
       "open": 54.3,
       "time": "2026-12-04",
       "volume": 12697151
+    },
+    {
+      "close": 53.31,
+      "high": 54.19,
+      "low": 53.0,
+      "open": 53.89,
+      "time": "2026-12-07",
+      "volume": 8101802
     }
   ],
   "company_name": "Moneyview Limited",
   "history": {
     "first_session": "2026-10-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 44
+    "last_session": "2026-12-07",
+    "sessions_available": 45
   },
   "industry": null,
   "isin": "INE0PTN01011",
@@ -370,29 +378,29 @@
     "is_stage2": false,
     "momentum_score": 62,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.3x"
+    "volume_multiplier": "0.21x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": -0.26,
-    "change_pct": -0.48,
-    "close": 53.51,
-    "previous_close": 53.77,
+    "as_of": "2026-12-07",
+    "change": -0.2,
+    "change_pct": -0.37,
+    "close": 53.31,
+    "previous_close": 53.51,
     "type": "EOD_CLOSE",
-    "volume": 12697151
+    "volume": 8101802
   },
   "range": {
-    "distance_from_high_pct": -18.27,
-    "distance_from_low_pct": 16.94,
+    "distance_from_high_pct": -18.57,
+    "distance_from_low_pct": 16.5,
     "high_52w": 65.47,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 45.76,
-    "range_position_pct": 39.32
+    "range_position_pct": 38.31
   },
   "risk_model": {
-    "invalidation_floor": 51.64,
+    "invalidation_floor": 51.44,
     "risk_per_share": 2.94,
-    "technical_pivot": 54.58
+    "technical_pivot": 54.38
   },
   "schema_version": "1.0",
   "sector": null,

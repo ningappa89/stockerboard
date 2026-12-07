@@ -121,46 +121,54 @@
       "open": 119.8,
       "time": "2026-12-04",
       "volume": 925
+    },
+    {
+      "close": 115.93,
+      "high": 121.9,
+      "low": 113.01,
+      "open": 121.9,
+      "time": "2026-12-07",
+      "volume": 3983
     }
   ],
   "company_name": "ESSEN SPECIALITY FILMS L",
   "history": {
     "first_session": "2026-11-13",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 15
+    "last_session": "2026-12-07",
+    "sessions_available": 16
   },
   "industry": null,
   "isin": "INE0ITO01014",
   "metrics": {
     "is_breakout": false,
     "is_coiled": false,
-    "is_stage2": true,
-    "momentum_score": 72,
+    "is_stage2": false,
+    "momentum_score": 69,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.12x"
+    "volume_multiplier": "0.53x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": 1.81,
-    "change_pct": 1.55,
-    "close": 118.43,
-    "previous_close": 116.62,
+    "as_of": "2026-12-07",
+    "change": -2.5,
+    "change_pct": -2.11,
+    "close": 115.93,
+    "previous_close": 118.43,
     "type": "EOD_CLOSE",
-    "volume": 925
+    "volume": 3983
   },
   "range": {
-    "distance_from_high_pct": -11.55,
-    "distance_from_low_pct": 9.51,
+    "distance_from_high_pct": -13.42,
+    "distance_from_low_pct": 7.19,
     "high_52w": 133.9,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 108.15,
-    "range_position_pct": 39.92
+    "range_position_pct": 30.21
   },
   "risk_model": {
-    "invalidation_floor": 114.28,
-    "risk_per_share": 6.52,
-    "technical_pivot": 120.8
+    "invalidation_floor": 111.87,
+    "risk_per_share": 6.38,
+    "technical_pivot": 118.25
   },
   "schema_version": "1.0",
   "sector": null,

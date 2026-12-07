@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 11.79,
-      "high": 12.11,
-      "low": 10.86,
-      "open": 11.44,
-      "time": "2025-10-23",
-      "volume": 4469
-    },
-    {
       "close": 11.92,
       "high": 12.03,
       "low": 11.17,
@@ -2017,13 +2009,21 @@
       "open": 4.41,
       "time": "2026-12-04",
       "volume": 2227
+    },
+    {
+      "close": 4.2,
+      "high": 4.35,
+      "low": 4.2,
+      "open": 4.21,
+      "time": "2026-12-07",
+      "volume": 7231
     }
   ],
   "company_name": "BIL VYAPAR LIMITED",
   "history": {
-    "first_session": "2025-10-23",
+    "first_session": "2025-10-24",
     "has_full_52w_history": true,
-    "last_session": "2026-12-04",
+    "last_session": "2026-12-07",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.45x"
+    "volume_multiplier": "1.43x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": 0.1,
-    "change_pct": 2.31,
-    "close": 4.42,
-    "previous_close": 4.32,
+    "as_of": "2026-12-07",
+    "change": -0.22,
+    "change_pct": -4.98,
+    "close": 4.2,
+    "previous_close": 4.42,
     "type": "EOD_CLOSE",
-    "volume": 2227
+    "volume": 7231
   },
   "range": {
-    "distance_from_high_pct": -63.5,
-    "distance_from_low_pct": 19.46,
-    "high_52w": 12.11,
+    "distance_from_high_pct": -65.09,
+    "distance_from_low_pct": 13.51,
+    "high_52w": 12.03,
     "history_basis": "52_WEEK",
     "low_52w": 3.7,
-    "range_position_pct": 8.56
+    "range_position_pct": 6.0
   },
   "risk_model": {
-    "invalidation_floor": 4.27,
+    "invalidation_floor": 4.05,
     "risk_per_share": 0.5,
-    "technical_pivot": 4.51
+    "technical_pivot": 4.28
   },
   "schema_version": "1.0",
   "sector": null,

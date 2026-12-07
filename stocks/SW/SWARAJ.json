@@ -625,46 +625,54 @@
       "open": 427.0,
       "time": "2026-12-04",
       "volume": 192190
+    },
+    {
+      "close": 440.35,
+      "high": 444.0,
+      "low": 420.7,
+      "open": 430.0,
+      "time": "2026-12-07",
+      "volume": 156378
     }
   ],
   "company_name": "SWARAJ SUITING LIMITED",
   "history": {
     "first_session": "2026-08-13",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 78
+    "last_session": "2026-12-07",
+    "sessions_available": 79
   },
   "industry": null,
   "isin": "INE0GMR01016",
   "metrics": {
     "is_breakout": false,
-    "is_coiled": false,
+    "is_coiled": true,
     "is_stage2": true,
-    "momentum_score": 82,
-    "setup_type": "Pocket Pivot",
-    "volume_multiplier": "1.9x"
+    "momentum_score": 86,
+    "setup_type": "Minervini VCP",
+    "volume_multiplier": "1.48x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": -0.75,
-    "change_pct": -0.18,
-    "close": 427.05,
-    "previous_close": 427.8,
+    "as_of": "2026-12-07",
+    "change": 13.3,
+    "change_pct": 3.11,
+    "close": 440.35,
+    "previous_close": 427.05,
     "type": "EOD_CLOSE",
-    "volume": 192190
+    "volume": 156378
   },
   "range": {
-    "distance_from_high_pct": -5.08,
-    "distance_from_low_pct": 64.19,
+    "distance_from_high_pct": -2.12,
+    "distance_from_low_pct": 69.3,
     "high_52w": 449.9,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 260.1,
-    "range_position_pct": 87.96
+    "range_position_pct": 94.97
   },
   "risk_model": {
-    "invalidation_floor": 412.1,
-    "risk_per_share": 23.49,
-    "technical_pivot": 435.59
+    "invalidation_floor": 424.94,
+    "risk_per_share": 24.22,
+    "technical_pivot": 449.16
   },
   "schema_version": "1.0",
   "sector": null,

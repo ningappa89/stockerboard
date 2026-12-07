@@ -1801,14 +1801,22 @@
       "open": 2.09,
       "time": "2026-12-04",
       "volume": 90243
+    },
+    {
+      "close": 1.86,
+      "high": 2.0,
+      "low": 1.86,
+      "open": 2.0,
+      "time": "2026-12-07",
+      "volume": 39122
     }
   ],
   "company_name": "ANKIT METAL & POWER LTD.",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-04",
-    "sessions_available": 225
+    "last_session": "2026-12-07",
+    "sessions_available": 226
   },
   "industry": null,
   "isin": "INE106I01010",
@@ -1816,31 +1824,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 49,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.83x"
+    "momentum_score": 45,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.16x"
   },
   "price": {
-    "as_of": "2026-12-04",
-    "change": -0.07,
-    "change_pct": -3.48,
-    "close": 1.94,
-    "previous_close": 2.01,
+    "as_of": "2026-12-07",
+    "change": -0.08,
+    "change_pct": -4.12,
+    "close": 1.86,
+    "previous_close": 1.94,
     "type": "EOD_CLOSE",
-    "volume": 90243
+    "volume": 39122
   },
   "range": {
-    "distance_from_high_pct": -26.79,
-    "distance_from_low_pct": 50.39,
+    "distance_from_high_pct": -29.81,
+    "distance_from_low_pct": 44.19,
     "high_52w": 2.65,
     "history_basis": "52_WEEK",
     "low_52w": 1.29,
-    "range_position_pct": 47.79
+    "range_position_pct": 41.91
   },
   "risk_model": {
-    "invalidation_floor": 1.87,
+    "invalidation_floor": 1.79,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.98
+    "technical_pivot": 1.9
   },
   "schema_version": "1.0",
   "sector": null,
