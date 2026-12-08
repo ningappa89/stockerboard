@@ -361,46 +361,54 @@
       "open": 534.7,
       "time": "2026-12-07",
       "volume": 1158567
+    },
+    {
+      "close": 565.45,
+      "high": 569.0,
+      "low": 542.0,
+      "open": 542.0,
+      "time": "2026-12-08",
+      "volume": 1192844
     }
   ],
   "company_name": "A-One Steels India Limited",
   "history": {
     "first_session": "2026-10-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-07",
-    "sessions_available": 45
+    "last_session": "2026-12-08",
+    "sessions_available": 46
   },
   "industry": null,
   "isin": "INE0OTC01025",
   "metrics": {
-    "is_breakout": false,
-    "is_coiled": false,
+    "is_breakout": true,
+    "is_coiled": true,
     "is_stage2": true,
-    "momentum_score": 84,
+    "momentum_score": 89,
     "setup_type": "Minervini VCP",
     "volume_multiplier": "0.59x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": 4.15,
-    "change_pct": 0.77,
-    "close": 542.35,
-    "previous_close": 538.2,
+    "as_of": "2026-12-08",
+    "change": 23.1,
+    "change_pct": 4.26,
+    "close": 565.45,
+    "previous_close": 542.35,
     "type": "EOD_CLOSE",
-    "volume": 1158567
+    "volume": 1192844
   },
   "range": {
-    "distance_from_high_pct": -3.99,
-    "distance_from_low_pct": 55.02,
-    "high_52w": 564.9,
+    "distance_from_high_pct": -0.62,
+    "distance_from_low_pct": 61.63,
+    "high_52w": 569.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 349.85,
-    "range_position_pct": 89.51
+    "range_position_pct": 98.38
   },
   "risk_model": {
-    "invalidation_floor": 523.37,
-    "risk_per_share": 29.83,
-    "technical_pivot": 553.2
+    "invalidation_floor": 545.66,
+    "risk_per_share": 24.31,
+    "technical_pivot": 569.97
   },
   "schema_version": "1.0",
   "sector": null,

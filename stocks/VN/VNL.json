@@ -329,14 +329,22 @@
       "open": 119.98,
       "time": "2026-12-07",
       "volume": 111415
+    },
+    {
+      "close": 112.43,
+      "high": 120.05,
+      "low": 110.12,
+      "open": 119.0,
+      "time": "2026-12-08",
+      "volume": 111334
     }
   ],
   "company_name": "Vishal Nirmiti Limited",
   "history": {
     "first_session": "2026-10-08",
     "has_full_52w_history": false,
-    "last_session": "2026-12-07",
-    "sessions_available": 41
+    "last_session": "2026-12-08",
+    "sessions_available": 42
   },
   "industry": null,
   "isin": "INE1O5L01025",
@@ -346,29 +354,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.0x"
+    "volume_multiplier": "1.04x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": 0.08,
-    "change_pct": 0.07,
-    "close": 118.97,
-    "previous_close": 118.89,
+    "as_of": "2026-12-08",
+    "change": -6.54,
+    "change_pct": -5.5,
+    "close": 112.43,
+    "previous_close": 118.97,
     "type": "EOD_CLOSE",
-    "volume": 111415
+    "volume": 111334
   },
   "range": {
-    "distance_from_high_pct": -44.67,
-    "distance_from_low_pct": 33.39,
+    "distance_from_high_pct": -47.71,
+    "distance_from_low_pct": 26.06,
     "high_52w": 215.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 89.19,
-    "range_position_pct": 23.67
+    "range_position_pct": 18.47
   },
   "risk_model": {
-    "invalidation_floor": 114.81,
-    "risk_per_share": 6.54,
-    "technical_pivot": 121.35
+    "invalidation_floor": 108.49,
+    "risk_per_share": 6.19,
+    "technical_pivot": 114.68
   },
   "schema_version": "1.0",
   "sector": null,

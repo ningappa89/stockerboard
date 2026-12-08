@@ -401,14 +401,22 @@
       "open": 140.0,
       "time": "2026-12-07",
       "volume": 316232
+    },
+    {
+      "close": 140.11,
+      "high": 140.9,
+      "low": 137.04,
+      "open": 137.6,
+      "time": "2026-12-08",
+      "volume": 173602
     }
   ],
   "company_name": "Sonaselection India Limited",
   "history": {
     "first_session": "2026-09-24",
     "has_full_52w_history": false,
-    "last_session": "2026-12-07",
-    "sessions_available": 50
+    "last_session": "2026-12-08",
+    "sessions_available": 51
   },
   "industry": null,
   "isin": "INE0LLZ01011",
@@ -416,31 +424,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 80,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.51x"
+    "momentum_score": 84,
+    "setup_type": "Minervini VCP",
+    "volume_multiplier": "0.28x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": -2.82,
-    "change_pct": -2.02,
-    "close": 136.93,
-    "previous_close": 139.75,
+    "as_of": "2026-12-08",
+    "change": 3.18,
+    "change_pct": 2.32,
+    "close": 140.11,
+    "previous_close": 136.93,
     "type": "EOD_CLOSE",
-    "volume": 316232
+    "volume": 173602
   },
   "range": {
-    "distance_from_high_pct": -6.08,
-    "distance_from_low_pct": 55.43,
+    "distance_from_high_pct": -3.9,
+    "distance_from_low_pct": 59.04,
     "high_52w": 145.8,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 88.1,
-    "range_position_pct": 84.63
+    "range_position_pct": 90.14
   },
   "risk_model": {
-    "invalidation_floor": 132.14,
-    "risk_per_share": 7.53,
-    "technical_pivot": 139.67
+    "invalidation_floor": 135.21,
+    "risk_per_share": 7.7,
+    "technical_pivot": 142.91
   },
   "schema_version": "1.0",
   "sector": null,

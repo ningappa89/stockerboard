@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 4.21,
-      "high": 4.42,
-      "low": 4.21,
-      "open": 4.25,
-      "time": "2025-07-28",
-      "volume": 4244317
-    },
-    {
       "close": 4.42,
       "high": 4.42,
       "low": 4.01,
@@ -2017,13 +2009,21 @@
       "open": 1.51,
       "time": "2026-12-07",
       "volume": 311855
+    },
+    {
+      "close": 1.52,
+      "high": 1.57,
+      "low": 1.51,
+      "open": 1.57,
+      "time": "2026-12-08",
+      "volume": 303606
     }
   ],
   "company_name": "Reliance Home Finance Limited",
   "history": {
-    "first_session": "2025-07-28",
+    "first_session": "2025-07-29",
     "has_full_52w_history": true,
-    "last_session": "2026-12-07",
+    "last_session": "2026-12-08",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.79x"
+    "volume_multiplier": "0.76x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": 0.03,
-    "change_pct": 1.99,
-    "close": 1.54,
-    "previous_close": 1.51,
+    "as_of": "2026-12-08",
+    "change": -0.02,
+    "change_pct": -1.3,
+    "close": 1.52,
+    "previous_close": 1.54,
     "type": "EOD_CLOSE",
-    "volume": 311855
+    "volume": 303606
   },
   "range": {
-    "distance_from_high_pct": -72.05,
-    "distance_from_low_pct": 38.74,
+    "distance_from_high_pct": -72.41,
+    "distance_from_low_pct": 36.94,
     "high_52w": 5.51,
     "history_basis": "52_WEEK",
     "low_52w": 1.11,
-    "range_position_pct": 9.77
+    "range_position_pct": 9.32
   },
   "risk_model": {
-    "invalidation_floor": 1.49,
+    "invalidation_floor": 1.47,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.57
+    "technical_pivot": 1.55
   },
   "schema_version": "1.0",
   "sector": null,

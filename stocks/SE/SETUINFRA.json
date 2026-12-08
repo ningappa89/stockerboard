@@ -1689,14 +1689,22 @@
       "open": 0.37,
       "time": "2026-12-07",
       "volume": 108549
+    },
+    {
+      "close": 0.38,
+      "high": 0.38,
+      "low": 0.36,
+      "open": 0.36,
+      "time": "2026-12-08",
+      "volume": 38306
     }
   ],
   "company_name": "SETUBANDHAN INFRA LTD",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-07",
-    "sessions_available": 211
+    "last_session": "2026-12-08",
+    "sessions_available": 212
   },
   "industry": null,
   "isin": "INE023M01027",
@@ -1705,30 +1713,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.2x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.75x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": 0.0,
-    "change_pct": 0.0,
-    "close": 0.37,
+    "as_of": "2026-12-08",
+    "change": 0.01,
+    "change_pct": 2.7,
+    "close": 0.38,
     "previous_close": 0.37,
     "type": "EOD_CLOSE",
-    "volume": 108549
+    "volume": 38306
   },
   "range": {
-    "distance_from_high_pct": -47.14,
-    "distance_from_low_pct": 15.62,
+    "distance_from_high_pct": -45.71,
+    "distance_from_low_pct": 18.75,
     "high_52w": 0.7,
     "history_basis": "52_WEEK",
     "low_52w": 0.32,
-    "range_position_pct": 13.16
+    "range_position_pct": 15.79
   },
   "risk_model": {
-    "invalidation_floor": 0.36,
+    "invalidation_floor": 0.37,
     "risk_per_share": 0.5,
-    "technical_pivot": 0.38
+    "technical_pivot": 0.39
   },
   "schema_version": "1.0",
   "sector": null,

@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 428.75,
-      "high": 434.0,
-      "low": 420.0,
-      "open": 425.0,
-      "time": "2025-12-01",
-      "volume": 64490
-    },
-    {
       "close": 416.5,
       "high": 430.0,
       "low": 410.0,
@@ -2017,13 +2009,21 @@
       "open": 316.2,
       "time": "2026-12-07",
       "volume": 116197
+    },
+    {
+      "close": 344.25,
+      "high": 344.25,
+      "low": 332.0,
+      "open": 339.0,
+      "time": "2026-12-08",
+      "volume": 204538
     }
   ],
   "company_name": "BGR ENERGY SYSTEMS LTD.",
   "history": {
-    "first_session": "2025-12-01",
+    "first_session": "2025-12-02",
     "has_full_52w_history": true,
-    "last_session": "2026-12-07",
+    "last_session": "2026-12-08",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 53,
+    "momentum_score": 60,
     "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.0x"
+    "volume_multiplier": "3.09x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": 11.7,
-    "change_pct": 3.7,
-    "close": 327.9,
-    "previous_close": 316.2,
+    "as_of": "2026-12-08",
+    "change": 16.35,
+    "change_pct": 4.99,
+    "close": 344.25,
+    "previous_close": 327.9,
     "type": "EOD_CLOSE",
-    "volume": 116197
+    "volume": 204538
   },
   "range": {
-    "distance_from_high_pct": -24.45,
-    "distance_from_low_pct": 50.41,
-    "high_52w": 434.0,
+    "distance_from_high_pct": -19.94,
+    "distance_from_low_pct": 57.91,
+    "high_52w": 430.0,
     "history_basis": "52_WEEK",
     "low_52w": 218.0,
-    "range_position_pct": 50.88
+    "range_position_pct": 59.55
   },
   "risk_model": {
-    "invalidation_floor": 316.42,
-    "risk_per_share": 18.04,
-    "technical_pivot": 334.46
+    "invalidation_floor": 332.2,
+    "risk_per_share": 18.93,
+    "technical_pivot": 351.13
   },
   "schema_version": "1.0",
   "sector": null,

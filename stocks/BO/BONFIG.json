@@ -249,14 +249,22 @@
       "open": 800.0,
       "time": "2026-12-07",
       "volume": 384129
+    },
+    {
+      "close": 777.95,
+      "high": 805.0,
+      "low": 771.65,
+      "open": 802.1,
+      "time": "2026-12-08",
+      "volume": 326798
     }
   ],
   "company_name": "Bonfiglioli Transmissions Limited",
   "history": {
     "first_session": "2026-10-23",
     "has_full_52w_history": false,
-    "last_session": "2026-12-07",
-    "sessions_available": 31
+    "last_session": "2026-12-08",
+    "sessions_available": 32
   },
   "industry": null,
   "isin": "INE28SO01013",
@@ -264,31 +272,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 77,
+    "momentum_score": 73,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.4x"
+    "volume_multiplier": "0.34x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": 2.15,
-    "change_pct": 0.27,
-    "close": 799.75,
-    "previous_close": 797.6,
+    "as_of": "2026-12-08",
+    "change": -21.8,
+    "change_pct": -2.73,
+    "close": 777.95,
+    "previous_close": 799.75,
     "type": "EOD_CLOSE",
-    "volume": 384129
+    "volume": 326798
   },
   "range": {
-    "distance_from_high_pct": -8.26,
-    "distance_from_low_pct": 51.64,
+    "distance_from_high_pct": -10.76,
+    "distance_from_low_pct": 47.51,
     "high_52w": 871.75,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 527.4,
-    "range_position_pct": 79.09
+    "range_position_pct": 72.76
   },
   "risk_model": {
-    "invalidation_floor": 771.76,
-    "risk_per_share": 43.99,
-    "technical_pivot": 815.75
+    "invalidation_floor": 750.72,
+    "risk_per_share": 42.79,
+    "technical_pivot": 793.51
   },
   "schema_version": "1.0",
   "sector": null,

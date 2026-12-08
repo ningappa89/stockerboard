@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 413.3,
-      "high": 519.15,
-      "low": 413.3,
-      "open": 496.0,
-      "time": "2025-03-04",
-      "volume": 950582
-    },
-    {
       "close": 372.0,
       "high": 372.0,
       "low": 372.0,
@@ -2017,13 +2009,21 @@
       "open": 9.15,
       "time": "2026-12-07",
       "volume": 50736
+    },
+    {
+      "close": 9.16,
+      "high": 9.3,
+      "low": 9.02,
+      "open": 9.24,
+      "time": "2026-12-08",
+      "volume": 51238
     }
   ],
   "company_name": "Gensol Engineering Limited",
   "history": {
-    "first_session": "2025-03-04",
+    "first_session": "2025-03-05",
     "has_full_52w_history": true,
-    "last_session": "2026-12-07",
+    "last_session": "2026-12-08",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.71x"
+    "volume_multiplier": "0.73x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": -0.28,
-    "change_pct": -2.97,
-    "close": 9.14,
-    "previous_close": 9.42,
+    "as_of": "2026-12-08",
+    "change": 0.02,
+    "change_pct": 0.22,
+    "close": 9.16,
+    "previous_close": 9.14,
     "type": "EOD_CLOSE",
-    "volume": 50736
+    "volume": 51238
   },
   "range": {
-    "distance_from_high_pct": -98.24,
-    "distance_from_low_pct": 6.16,
-    "high_52w": 519.15,
+    "distance_from_high_pct": -97.54,
+    "distance_from_low_pct": 6.39,
+    "high_52w": 372.0,
     "history_basis": "52_WEEK",
     "low_52w": 8.61,
-    "range_position_pct": 0.1
+    "range_position_pct": 0.15
   },
   "risk_model": {
-    "invalidation_floor": 8.82,
+    "invalidation_floor": 8.84,
     "risk_per_share": 0.5,
-    "technical_pivot": 9.32
+    "technical_pivot": 9.34
   },
   "schema_version": "1.0",
   "sector": null,

@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 18.1,
-      "high": 18.11,
-      "low": 17.1,
-      "open": 17.42,
-      "time": "2025-12-01",
-      "volume": 12938
-    },
-    {
       "close": 19.0,
       "high": 19.0,
       "low": 17.64,
@@ -2017,13 +2009,21 @@
       "open": 19.5,
       "time": "2026-12-07",
       "volume": 20884
+    },
+    {
+      "close": 20.93,
+      "high": 20.94,
+      "low": 19.52,
+      "open": 19.55,
+      "time": "2026-12-08",
+      "volume": 19742
     }
   ],
   "company_name": "EQUIPPP SOCIAL IMPACT TECHNOLO",
   "history": {
-    "first_session": "2025-12-01",
+    "first_session": "2025-12-02",
     "has_full_52w_history": true,
-    "last_session": "2026-12-07",
+    "last_session": "2026-12-08",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 55,
+    "momentum_score": 61,
     "setup_type": "Volume Expansion",
-    "volume_multiplier": "4.88x"
+    "volume_multiplier": "3.75x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": 0.45,
-    "change_pct": 2.31,
-    "close": 19.95,
-    "previous_close": 19.5,
+    "as_of": "2026-12-08",
+    "change": 0.98,
+    "change_pct": 4.91,
+    "close": 20.93,
+    "previous_close": 19.95,
     "type": "EOD_CLOSE",
-    "volume": 20884
+    "volume": 19742
   },
   "range": {
-    "distance_from_high_pct": -22.94,
-    "distance_from_low_pct": 44.04,
+    "distance_from_high_pct": -19.16,
+    "distance_from_low_pct": 51.12,
     "high_52w": 25.89,
     "history_basis": "52_WEEK",
     "low_52w": 13.85,
-    "range_position_pct": 50.66
+    "range_position_pct": 58.8
   },
   "risk_model": {
-    "invalidation_floor": 19.25,
-    "risk_per_share": 1.1,
-    "technical_pivot": 20.35
+    "invalidation_floor": 20.2,
+    "risk_per_share": 1.15,
+    "technical_pivot": 21.35
   },
   "schema_version": "1.0",
   "sector": null,

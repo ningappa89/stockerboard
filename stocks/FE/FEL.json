@@ -1841,14 +1841,22 @@
       "open": 0.35,
       "time": "2026-12-07",
       "volume": 218146
+    },
+    {
+      "close": 0.37,
+      "high": 0.37,
+      "low": 0.36,
+      "open": 0.36,
+      "time": "2026-12-08",
+      "volume": 135849
     }
   ],
   "company_name": "Future Enterprises Limited",
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-07",
-    "sessions_available": 230
+    "last_session": "2026-12-08",
+    "sessions_available": 231
   },
   "industry": null,
   "isin": "INE623B01027",
@@ -1856,31 +1864,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 45,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.05x"
+    "momentum_score": 48,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.39x"
   },
   "price": {
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "change": 0.01,
-    "change_pct": 2.86,
-    "close": 0.36,
-    "previous_close": 0.35,
+    "change_pct": 2.78,
+    "close": 0.37,
+    "previous_close": 0.36,
     "type": "EOD_CLOSE",
-    "volume": 218146
+    "volume": 135849
   },
   "range": {
-    "distance_from_high_pct": -29.41,
-    "distance_from_low_pct": 38.46,
+    "distance_from_high_pct": -27.45,
+    "distance_from_low_pct": 42.31,
     "high_52w": 0.51,
     "history_basis": "52_WEEK",
     "low_52w": 0.26,
-    "range_position_pct": 40.0
+    "range_position_pct": 44.0
   },
   "risk_model": {
-    "invalidation_floor": 0.35,
+    "invalidation_floor": 0.36,
     "risk_per_share": 0.5,
-    "technical_pivot": 0.37
+    "technical_pivot": 0.38
   },
   "schema_version": "1.0",
   "sector": null,

@@ -257,14 +257,22 @@
       "open": 270.55,
       "time": "2026-12-07",
       "volume": 234468
+    },
+    {
+      "close": 265.0,
+      "high": 273.65,
+      "low": 262.15,
+      "open": 271.8,
+      "time": "2026-12-08",
+      "volume": 50670
     }
   ],
   "company_name": "Fusion CX Limited",
   "history": {
     "first_session": "2026-10-22",
     "has_full_52w_history": false,
-    "last_session": "2026-12-07",
-    "sessions_available": 32
+    "last_session": "2026-12-08",
+    "sessions_available": 33
   },
   "industry": null,
   "isin": "INE0N2201019",
@@ -272,31 +280,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 68,
+    "momentum_score": 66,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.85x"
+    "volume_multiplier": "0.19x"
   },
   "price": {
-    "as_of": "2026-12-07",
-    "change": 0.05,
-    "change_pct": 0.02,
-    "close": 270.65,
-    "previous_close": 270.6,
+    "as_of": "2026-12-08",
+    "change": -5.65,
+    "change_pct": -2.09,
+    "close": 265.0,
+    "previous_close": 270.65,
     "type": "EOD_CLOSE",
-    "volume": 234468
+    "volume": 50670
   },
   "range": {
-    "distance_from_high_pct": -14.05,
-    "distance_from_low_pct": 3.18,
+    "distance_from_high_pct": -15.85,
+    "distance_from_low_pct": 1.09,
     "high_52w": 314.9,
     "history_basis": "AVAILABLE_HISTORY",
-    "low_52w": 262.3,
-    "range_position_pct": 15.87
+    "low_52w": 262.15,
+    "range_position_pct": 5.4
   },
   "risk_model": {
-    "invalidation_floor": 261.18,
-    "risk_per_share": 14.88,
-    "technical_pivot": 276.06
+    "invalidation_floor": 255.72,
+    "risk_per_share": 14.58,
+    "technical_pivot": 270.3
   },
   "schema_version": "1.0",
   "sector": null,
