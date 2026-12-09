@@ -4,14 +4,6 @@
   "candles": [
     {
       "close": 0.39,
-      "high": 0.41,
-      "low": 0.39,
-      "open": 0.4,
-      "time": "2025-07-25",
-      "volume": 10344460
-    },
-    {
-      "close": 0.39,
       "high": 0.4,
       "low": 0.39,
       "open": 0.39,
@@ -2017,13 +2009,21 @@
       "open": 0.11,
       "time": "2026-12-08",
       "volume": 16206987
+    },
+    {
+      "close": 0.1,
+      "high": 0.12,
+      "low": 0.1,
+      "open": 0.12,
+      "time": "2026-12-09",
+      "volume": 133260013
     }
   ],
   "company_name": "DHARAN INFRA-EPC LIMITED",
   "history": {
-    "first_session": "2025-07-25",
+    "first_session": "2025-07-28",
     "has_full_52w_history": true,
-    "last_session": "2026-12-08",
+    "last_session": "2026-12-09",
     "sessions_available": 252
   },
   "industry": null,
@@ -2033,30 +2033,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "1.15x"
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "6.5x"
   },
   "price": {
-    "as_of": "2026-12-08",
-    "change": 0.0,
-    "change_pct": 0.0,
-    "close": 0.11,
+    "as_of": "2026-12-09",
+    "change": -0.01,
+    "change_pct": -9.09,
+    "close": 0.1,
     "previous_close": 0.11,
     "type": "EOD_CLOSE",
-    "volume": 16206987
+    "volume": 133260013
   },
   "range": {
-    "distance_from_high_pct": -81.97,
+    "distance_from_high_pct": -83.61,
     "distance_from_low_pct": 0.0,
     "high_52w": 0.61,
     "history_basis": "52_WEEK",
-    "low_52w": 0.11,
+    "low_52w": 0.1,
     "range_position_pct": 0.0
   },
   "risk_model": {
-    "invalidation_floor": 0.11,
+    "invalidation_floor": 0.1,
     "risk_per_share": 0.5,
-    "technical_pivot": 0.11
+    "technical_pivot": 0.1
   },
   "schema_version": "1.0",
   "sector": null,

@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 0.57,
-      "high": 0.65,
-      "low": 0.53,
-      "open": 0.63,
-      "time": "2025-12-02",
-      "volume": 2832022
-    },
-    {
       "close": 0.55,
       "high": 0.6,
       "low": 0.53,
@@ -2017,13 +2009,21 @@
       "open": 0.26,
       "time": "2026-12-08",
       "volume": 865705
+    },
+    {
+      "close": 0.25,
+      "high": 0.26,
+      "low": 0.24,
+      "open": 0.25,
+      "time": "2026-12-09",
+      "volume": 353335
     }
   ],
   "company_name": "SHRENIK LIMITED",
   "history": {
-    "first_session": "2025-12-02",
+    "first_session": "2025-12-03",
     "has_full_52w_history": true,
-    "last_session": "2026-12-08",
+    "last_session": "2026-12-09",
     "sessions_available": 252
   },
   "industry": null,
@@ -2033,25 +2033,25 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.8x"
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.12x"
   },
   "price": {
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "change": 0.0,
     "change_pct": 0.0,
     "close": 0.25,
     "previous_close": 0.25,
     "type": "EOD_CLOSE",
-    "volume": 865705
+    "volume": 353335
   },
   "range": {
-    "distance_from_high_pct": -61.54,
+    "distance_from_high_pct": -59.02,
     "distance_from_low_pct": 31.58,
-    "high_52w": 0.65,
+    "high_52w": 0.61,
     "history_basis": "52_WEEK",
     "low_52w": 0.19,
-    "range_position_pct": 13.04
+    "range_position_pct": 14.29
   },
   "risk_model": {
     "invalidation_floor": 0.24,

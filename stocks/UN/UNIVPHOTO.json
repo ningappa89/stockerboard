@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 255.75,
-      "high": 270.2,
-      "low": 252.4,
-      "open": 262.6,
-      "time": "2025-12-01",
-      "volume": 3624
-    },
-    {
       "close": 248.55,
       "high": 259.5,
       "low": 245.25,
@@ -2017,13 +2009,21 @@
       "open": 515.0,
       "time": "2026-12-08",
       "volume": 2204
+    },
+    {
+      "close": 524.7,
+      "high": 525.0,
+      "low": 524.7,
+      "open": 524.7,
+      "time": "2026-12-09",
+      "volume": 634
     }
   ],
   "company_name": "UNIVERSUS PHOTO IMAGINGS LIMIT",
   "history": {
-    "first_session": "2025-12-01",
+    "first_session": "2025-12-02",
     "has_full_52w_history": true,
-    "last_session": "2026-12-08",
+    "last_session": "2026-12-09",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 68,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.11x"
+    "momentum_score": 65,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "0.59x"
   },
   "price": {
-    "as_of": "2026-12-08",
-    "change": 10.45,
-    "change_pct": 1.99,
-    "close": 535.4,
-    "previous_close": 524.95,
+    "as_of": "2026-12-09",
+    "change": -10.7,
+    "change_pct": -2.0,
+    "close": 524.7,
+    "previous_close": 535.4,
     "type": "EOD_CLOSE",
-    "volume": 2204
+    "volume": 634
   },
   "range": {
-    "distance_from_high_pct": -14.3,
-    "distance_from_low_pct": 196.46,
+    "distance_from_high_pct": -16.01,
+    "distance_from_low_pct": 190.53,
     "high_52w": 624.75,
     "history_basis": "52_WEEK",
     "low_52w": 180.6,
-    "range_position_pct": 79.88
+    "range_position_pct": 77.47
   },
   "risk_model": {
-    "invalidation_floor": 516.66,
-    "risk_per_share": 29.45,
-    "technical_pivot": 546.11
+    "invalidation_floor": 506.34,
+    "risk_per_share": 28.85,
+    "technical_pivot": 535.19
   },
   "schema_version": "1.0",
   "sector": null,

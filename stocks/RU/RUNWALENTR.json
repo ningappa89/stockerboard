@@ -361,14 +361,22 @@
       "open": 264.77,
       "time": "2026-12-08",
       "volume": 83192
+    },
+    {
+      "close": 264.29,
+      "high": 267.53,
+      "low": 253.12,
+      "open": 262.5,
+      "time": "2026-12-09",
+      "volume": 272287
     }
   ],
   "company_name": "Runwal Enterprises Limited",
   "history": {
     "first_session": "2026-10-05",
     "has_full_52w_history": false,
-    "last_session": "2026-12-08",
-    "sessions_available": 45
+    "last_session": "2026-12-09",
+    "sessions_available": 46
   },
   "industry": null,
   "isin": "INE804W01029",
@@ -376,31 +384,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 63,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.73x"
+    "momentum_score": 68,
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "2.15x"
   },
   "price": {
-    "as_of": "2026-12-08",
-    "change": -11.84,
-    "change_pct": -4.47,
-    "close": 252.93,
-    "previous_close": 264.77,
+    "as_of": "2026-12-09",
+    "change": 11.36,
+    "change_pct": 4.49,
+    "close": 264.29,
+    "previous_close": 252.93,
     "type": "EOD_CLOSE",
-    "volume": 83192
+    "volume": 272287
   },
   "range": {
-    "distance_from_high_pct": -17.81,
-    "distance_from_low_pct": 32.29,
+    "distance_from_high_pct": -14.12,
+    "distance_from_low_pct": 38.23,
     "high_52w": 307.75,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 191.2,
-    "range_position_pct": 52.96
+    "range_position_pct": 62.71
   },
   "risk_model": {
-    "invalidation_floor": 244.08,
-    "risk_per_share": 13.91,
-    "technical_pivot": 257.99
+    "invalidation_floor": 255.04,
+    "risk_per_share": 14.54,
+    "technical_pivot": 269.58
   },
   "schema_version": "1.0",
   "sector": null,

@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 128.75,
-      "high": 131.43,
-      "low": 128.6,
-      "open": 131.43,
-      "time": "2025-12-02",
-      "volume": 4761
-    },
-    {
       "close": 127.51,
       "high": 131.98,
       "low": 126.4,
@@ -2017,13 +2009,21 @@
       "open": 138.4,
       "time": "2026-12-08",
       "volume": 9500
+    },
+    {
+      "close": 135.36,
+      "high": 138.89,
+      "low": 134.64,
+      "open": 135.18,
+      "time": "2026-12-09",
+      "volume": 12449
     }
   ],
   "company_name": "VICEROY HOTELS LIMITED",
   "history": {
-    "first_session": "2025-12-02",
+    "first_session": "2025-12-03",
     "has_full_52w_history": true,
-    "last_session": "2026-12-08",
+    "last_session": "2026-12-09",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 66,
+    "momentum_score": 65,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.81x"
+    "volume_multiplier": "1.05x"
   },
   "price": {
-    "as_of": "2026-12-08",
-    "change": -0.47,
-    "change_pct": -0.34,
-    "close": 136.55,
-    "previous_close": 137.02,
+    "as_of": "2026-12-09",
+    "change": -1.19,
+    "change_pct": -0.87,
+    "close": 135.36,
+    "previous_close": 136.55,
     "type": "EOD_CLOSE",
-    "volume": 9500
+    "volume": 12449
   },
   "range": {
-    "distance_from_high_pct": -15.55,
-    "distance_from_low_pct": 19.21,
+    "distance_from_high_pct": -16.29,
+    "distance_from_low_pct": 18.17,
     "high_52w": 161.7,
     "history_basis": "52_WEEK",
     "low_52w": 114.55,
-    "range_position_pct": 46.66
+    "range_position_pct": 44.14
   },
   "risk_model": {
-    "invalidation_floor": 131.77,
-    "risk_per_share": 7.51,
-    "technical_pivot": 139.28
+    "invalidation_floor": 130.62,
+    "risk_per_share": 7.45,
+    "technical_pivot": 138.07
   },
   "schema_version": "1.0",
   "sector": null,

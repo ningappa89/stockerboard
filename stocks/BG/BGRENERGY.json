@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 416.5,
-      "high": 430.0,
-      "low": 410.0,
-      "open": 427.0,
-      "time": "2025-12-02",
-      "volume": 67324
-    },
-    {
       "close": 416.0,
       "high": 423.65,
       "low": 411.0,
@@ -2017,13 +2009,21 @@
       "open": 339.0,
       "time": "2026-12-08",
       "volume": 204538
+    },
+    {
+      "close": 338.3,
+      "high": 354.0,
+      "low": 329.75,
+      "open": 353.4,
+      "time": "2026-12-09",
+      "volume": 114205
     }
   ],
   "company_name": "BGR ENERGY SYSTEMS LTD.",
   "history": {
-    "first_session": "2025-12-02",
+    "first_session": "2025-12-03",
     "has_full_52w_history": true,
-    "last_session": "2026-12-08",
+    "last_session": "2026-12-09",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 60,
-    "setup_type": "Volume Expansion",
-    "volume_multiplier": "3.09x"
+    "momentum_score": 59,
+    "setup_type": "Liquid Active",
+    "volume_multiplier": "1.61x"
   },
   "price": {
-    "as_of": "2026-12-08",
-    "change": 16.35,
-    "change_pct": 4.99,
-    "close": 344.25,
-    "previous_close": 327.9,
+    "as_of": "2026-12-09",
+    "change": -5.95,
+    "change_pct": -1.73,
+    "close": 338.3,
+    "previous_close": 344.25,
     "type": "EOD_CLOSE",
-    "volume": 204538
+    "volume": 114205
   },
   "range": {
-    "distance_from_high_pct": -19.94,
-    "distance_from_low_pct": 57.91,
-    "high_52w": 430.0,
+    "distance_from_high_pct": -20.15,
+    "distance_from_low_pct": 55.18,
+    "high_52w": 423.65,
     "history_basis": "52_WEEK",
     "low_52w": 218.0,
-    "range_position_pct": 59.55
+    "range_position_pct": 58.5
   },
   "risk_model": {
-    "invalidation_floor": 332.2,
-    "risk_per_share": 18.93,
-    "technical_pivot": 351.13
+    "invalidation_floor": 326.46,
+    "risk_per_share": 18.61,
+    "technical_pivot": 345.07
   },
   "schema_version": "1.0",
   "sector": null,
