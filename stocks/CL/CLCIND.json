@@ -593,14 +593,22 @@
       "open": 47.48,
       "time": "2026-12-09",
       "volume": 1312
+    },
+    {
+      "close": 49.85,
+      "high": 49.85,
+      "low": 49.85,
+      "open": 49.85,
+      "time": "2026-12-10",
+      "volume": 59
     }
   ],
   "company_name": "CLC Industries Limited",
   "history": {
     "first_session": "2026-01-30",
     "has_full_52w_history": false,
-    "last_session": "2026-12-09",
-    "sessions_available": 74
+    "last_session": "2026-12-10",
+    "sessions_available": 75
   },
   "industry": null,
   "isin": "INE376C01038",
@@ -608,31 +616,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 53,
+    "momentum_score": 59,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.33x"
+    "volume_multiplier": "0.02x"
   },
   "price": {
-    "as_of": "2026-12-09",
-    "change": 2.26,
-    "change_pct": 5.0,
-    "close": 47.48,
-    "previous_close": 45.22,
+    "as_of": "2026-12-10",
+    "change": 2.37,
+    "change_pct": 4.99,
+    "close": 49.85,
+    "previous_close": 47.48,
     "type": "EOD_CLOSE",
-    "volume": 1312
+    "volume": 59
   },
   "range": {
-    "distance_from_high_pct": -24.09,
-    "distance_from_low_pct": 455.97,
+    "distance_from_high_pct": -20.3,
+    "distance_from_low_pct": 483.72,
     "high_52w": 62.55,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 8.54,
-    "range_position_pct": 72.1
+    "range_position_pct": 76.49
   },
   "risk_model": {
-    "invalidation_floor": 45.82,
-    "risk_per_share": 2.61,
-    "technical_pivot": 48.43
+    "invalidation_floor": 48.11,
+    "risk_per_share": 2.74,
+    "technical_pivot": 50.85
   },
   "schema_version": "1.0",
   "sector": null,

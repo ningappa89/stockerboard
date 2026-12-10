@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 14.01,
-      "high": 14.94,
-      "low": 13.93,
-      "open": 14.94,
-      "time": "2025-08-29",
-      "volume": 9473
-    },
-    {
       "close": 14.04,
       "high": 14.71,
       "low": 13.98,
@@ -2017,13 +2009,21 @@
       "open": 6.2,
       "time": "2026-12-09",
       "volume": 3389
+    },
+    {
+      "close": 6.27,
+      "high": 6.49,
+      "low": 6.05,
+      "open": 6.49,
+      "time": "2026-12-10",
+      "volume": 17456
     }
   ],
   "company_name": "Simbhaoli Sugars Ltd",
   "history": {
-    "first_session": "2025-08-29",
+    "first_session": "2025-09-01",
     "has_full_52w_history": true,
-    "last_session": "2026-12-09",
+    "last_session": "2026-12-10",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.18x"
+    "volume_multiplier": "0.93x"
   },
   "price": {
-    "as_of": "2026-12-09",
-    "change": -0.09,
-    "change_pct": -1.41,
-    "close": 6.31,
-    "previous_close": 6.4,
+    "as_of": "2026-12-10",
+    "change": -0.04,
+    "change_pct": -0.63,
+    "close": 6.27,
+    "previous_close": 6.31,
     "type": "EOD_CLOSE",
-    "volume": 3389
+    "volume": 17456
   },
   "range": {
-    "distance_from_high_pct": -60.54,
-    "distance_from_low_pct": 6.05,
+    "distance_from_high_pct": -60.79,
+    "distance_from_low_pct": 5.38,
     "high_52w": 15.99,
     "history_basis": "52_WEEK",
     "low_52w": 5.95,
-    "range_position_pct": 3.59
+    "range_position_pct": 3.19
   },
   "risk_model": {
-    "invalidation_floor": 6.09,
+    "invalidation_floor": 6.05,
     "risk_per_share": 0.5,
-    "technical_pivot": 6.44
+    "technical_pivot": 6.4
   },
   "schema_version": "1.0",
   "sector": null,

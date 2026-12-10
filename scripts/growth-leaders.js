@@ -125,7 +125,7 @@
             ? (payload.qualified || [])
             : (payload.candidates || []);
         if (state.activeView === 'incomplete') {
-            base = payload.incomplete || [];
+            base = payload.evidence_gaps || payload.incomplete || [];
         }
         if (state.setupFilter !== 'all') {
             base = base.filter(r => r.setup_status === state.setupFilter);
@@ -307,7 +307,9 @@
         for (const [val, lbl, note] of [
             [summary.near_high_candidate_count ?? 0, 'Near yearly highs', `${Number(summary.eligible_count ?? 0).toLocaleString('en-IN')} eligible equities`],
             [summary.qualified_count ?? 0, 'Growth qualified', 'All required core rules met'],
-            [summary.incomplete_count ?? 0, 'Need more evidence', `Across ${Number(total).toLocaleString('en-IN')} companies assessed`],
+            [summary.evidence_gap_count ?? ((summary.incomplete_count ?? 0) + (summary.review_required_count ?? 0)),
+                summary.evidence_gap_count == null ? 'Incomplete or under review' : 'Evidence gaps',
+                `Across ${Number(total).toLocaleString('en-IN')} companies assessed`],
             [summary.blocked_identity_count ?? 0, 'Identity held', 'Excluded until verified'],
         ]) {
             const box = el('div', 'gl-kpi');
@@ -317,7 +319,10 @@
         rootPanel.append(kpis);
         if (summary.data_readiness && summary.data_readiness !== 'COMPLETE') {
             const notice = el('div', 'gl-coverage-note');
-            notice.append(el('strong', '', 'Evidence coverage is incomplete.'), document.createTextNode(' Missing earnings history never counts as a pass. Price strength and growth qualification are separate checks.'));
+            notice.append(el('strong', '', 'Evidence coverage is incomplete.'), document.createTextNode(
+                summary.evidence_gap_count == null
+                    ? ' A company can fail a growth rule and still lack earnings evidence.'
+                    : ` ${summary.candidate_evidence_gap_count} near-high candidates need evidence. This includes candidates that also failed a growth rule.`));
             rootPanel.append(notice);
         }
 
@@ -334,7 +339,7 @@
         for (const [id, label] of [
             ['qualified', `Growth qualified (${(state.candidatesPayload?.qualified || []).length})`],
             ['candidates', `Near-high candidates (${(state.candidatesPayload?.candidates || []).length})`],
-            ['incomplete', 'Insufficient data'],
+            ['incomplete', state.candidatesPayload?.evidence_gaps ? 'Evidence gaps' : 'Insufficient data'],
         ]) {
             const btn = el('button', 'gl-subtab', label);
             btn.type = 'button';
@@ -572,6 +577,7 @@
             root.addEventListener('hashchange', restoreGrowthRoute);
             restoreGrowthRoute();
         } catch (err) {
+            console.warn('Growth Leaders could not load:', err.message);
             container.replaceChildren(el('p', 'gl-load-error', 'Growth Leaders is unavailable for this session. Its release could not be verified. Other Pro research remains available.'));
         }
     }

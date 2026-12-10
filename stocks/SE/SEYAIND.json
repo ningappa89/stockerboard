@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 17.62,
-      "high": 18.49,
-      "low": 17.5,
-      "open": 17.5,
-      "time": "2025-10-16",
-      "volume": 91773
-    },
-    {
       "close": 17.98,
       "high": 18.23,
       "low": 16.9,
@@ -2017,13 +2009,21 @@
       "open": 12.38,
       "time": "2026-12-09",
       "volume": 3120
+    },
+    {
+      "close": 12.45,
+      "high": 12.61,
+      "low": 12.14,
+      "open": 12.5,
+      "time": "2026-12-10",
+      "volume": 4794
     }
   ],
   "company_name": "SEYA INDUSTRIES LIMITED",
   "history": {
-    "first_session": "2025-10-16",
+    "first_session": "2025-10-17",
     "has_full_52w_history": true,
-    "last_session": "2026-12-09",
+    "last_session": "2026-12-10",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.57x"
+    "volume_multiplier": "0.87x"
   },
   "price": {
-    "as_of": "2026-12-09",
-    "change": 0.24,
-    "change_pct": 1.98,
-    "close": 12.38,
-    "previous_close": 12.14,
+    "as_of": "2026-12-10",
+    "change": 0.07,
+    "change_pct": 0.57,
+    "close": 12.45,
+    "previous_close": 12.38,
     "type": "EOD_CLOSE",
-    "volume": 3120
+    "volume": 4794
   },
   "range": {
-    "distance_from_high_pct": -48.4,
-    "distance_from_low_pct": 44.96,
+    "distance_from_high_pct": -48.1,
+    "distance_from_low_pct": 45.78,
     "high_52w": 23.99,
     "history_basis": "52_WEEK",
     "low_52w": 8.54,
-    "range_position_pct": 24.85
+    "range_position_pct": 25.31
   },
   "risk_model": {
-    "invalidation_floor": 11.95,
-    "risk_per_share": 0.68,
-    "technical_pivot": 12.63
+    "invalidation_floor": 12.01,
+    "risk_per_share": 0.69,
+    "technical_pivot": 12.7
   },
   "schema_version": "1.0",
   "sector": null,

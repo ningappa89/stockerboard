@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 281.3,
-      "high": 291.7,
-      "low": 280.3,
-      "open": 288.0,
-      "time": "2025-08-07",
-      "volume": 2525940
-    },
-    {
       "close": 273.4,
       "high": 291.25,
       "low": 270.0,
@@ -2017,13 +2009,21 @@
       "open": 66.92,
       "time": "2026-12-09",
       "volume": 138527
+    },
+    {
+      "close": 65.59,
+      "high": 65.59,
+      "low": 65.59,
+      "open": 65.59,
+      "time": "2026-12-10",
+      "volume": 24516
     }
   ],
   "company_name": "RELIANCE INFRASTRUCTU LTD",
   "history": {
-    "first_session": "2025-08-07",
+    "first_session": "2025-08-08",
     "has_full_52w_history": true,
-    "last_session": "2026-12-09",
+    "last_session": "2026-12-10",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.39x"
+    "volume_multiplier": "0.07x"
   },
   "price": {
-    "as_of": "2026-12-09",
-    "change": -1.36,
+    "as_of": "2026-12-10",
+    "change": -1.33,
     "change_pct": -1.99,
-    "close": 66.92,
-    "previous_close": 68.28,
+    "close": 65.59,
+    "previous_close": 66.92,
     "type": "EOD_CLOSE",
-    "volume": 138527
+    "volume": 24516
   },
   "range": {
-    "distance_from_high_pct": -77.91,
-    "distance_from_low_pct": 57.24,
+    "distance_from_high_pct": -78.35,
+    "distance_from_low_pct": 54.11,
     "high_52w": 303.0,
     "history_basis": "52_WEEK",
     "low_52w": 42.56,
-    "range_position_pct": 9.35
+    "range_position_pct": 8.84
   },
   "risk_model": {
-    "invalidation_floor": 64.58,
-    "risk_per_share": 3.68,
-    "technical_pivot": 68.26
+    "invalidation_floor": 63.29,
+    "risk_per_share": 3.61,
+    "technical_pivot": 66.9
   },
   "schema_version": "1.0",
   "sector": null,

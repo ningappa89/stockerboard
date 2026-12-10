@@ -71,6 +71,49 @@
             && capital > 0;
     }
 
+    function cashPosition(capital, riskPercent, entry, stop) {
+        if (!validSimulation(entry, stop, capital) || !Number.isFinite(riskPercent) || riskPercent <= 0 || riskPercent > 100) return null;
+        const riskPerShare = Number((entry - stop).toFixed(8));
+        if (riskPerShare <= 0) return null;
+        const budget = capital * (riskPercent / 100);
+        const quantity = Math.min(Math.floor(budget / riskPerShare), Math.floor(capital / entry));
+        return { quantity, riskPerShare, budget, allocation: quantity * entry, plannedRisk: quantity * riskPerShare };
+    }
+
+    function journalEvidence(entries) {
+        const groups = new Map();
+        let assessed = 0;
+        let followed = 0;
+        for (const entry of entries || []) {
+            if (!['target', 'stopped', 'closed', 'hit target', 'stopped out'].includes(String(entry.status).toLowerCase())) continue;
+            const price = parseMetricNumber(entry.entry);
+            const stop = parseMetricNumber(entry.stop_loss ?? entry.sl);
+            const exit = parseMetricNumber(entry.exitPrice);
+            if (!validSimulation(price, stop, 1) || exit === null || exit <= 0) continue;
+            const name = entry.setup || entry.strategy || 'Untagged';
+            const group = groups.get(name) || { name, count: 0, wins: 0, sumR: 0, gains: 0, losses: 0, assessed: 0, followed: 0 };
+            const realized = (exit - price) / (price - stop);
+            group.count++;
+            group.sumR += realized;
+            if (realized > 0) {
+                group.wins++;
+                group.gains += realized;
+            } else {
+                group.losses -= realized;
+            }
+            if (typeof entry.followedRules === 'boolean') {
+                group.assessed++;
+                assessed++;
+                if (entry.followedRules) {
+                    group.followed++;
+                    followed++;
+                }
+            }
+            groups.set(name, group);
+        }
+        return { groups: [...groups.values()], assessed, discipline: assessed ? 100 * followed / assessed : null };
+    }
+
     function readPrefs() {
         const defaults = { version: PREFS_VERSION, columnPreset: 'balanced', overviewExpanded: false };
         if (typeof localStorage === 'undefined') return defaults;
@@ -303,14 +346,17 @@
             .filter(Boolean);
     }
 
-    function quote(sym) {
-        if (typeof APP_DATA === 'undefined') return null;
+    function quoteRecord(data, sym) {
         const clean = String(sym || '').trim().toUpperCase();
-        for (const list of [APP_DATA.market_screener || [], APP_DATA.breakouts || [], APP_DATA.consolidations || [], APP_DATA.fundamental_leaders || []]) {
-            const hit = list.find(s => s && s.symbol === clean);
-            if (hit) return hit;
-        }
-        return null;
+        const row = (data?.universe || []).find(record => record[0] === clean);
+        if (!row || typeof row[2] !== 'number' || !Number.isFinite(row[2]) || row[2] <= 0) return null;
+        const date = row[6] || data.universe_as_of;
+        if (!date) return null;
+        return { symbol: row[0], company_name: row[1], cmp: row[2], sector: row[5], price_as_of: date };
+    }
+
+    function quote(sym) {
+        return quoteRecord(typeof APP_DATA !== 'undefined' ? APP_DATA : root.APP_DATA, sym);
     }
 
     function validateSandbox(entry, sl, capital) {
@@ -318,10 +364,55 @@
     }
 
     function validatePlaybook(entry, sl, capital) {
+        if (arguments.length === 0 && typeof document !== 'undefined') {
+            const value = id => parseMetricNumber(document.getElementById(id)?.value);
+            return cashPosition(value('calcEquity'), value('calcRiskPct'), value('calcEntry'), value('calcSL')) !== null;
+        }
         return validSimulation(Number(entry), Number(sl), Number(capital));
     }
 
-    function renderRadar() {}
+    function renderRadar(entries) {
+        const { groups, assessed, discipline } = journalEvidence(entries);
+        const body = document.getElementById('radarSetupTableBody');
+        const hero = document.getElementById('radarHeroCards');
+        if (!body || !hero) return;
+        body.replaceChildren();
+        hero.replaceChildren();
+        const empty = document.getElementById('radarNoData');
+        if (empty) {
+            empty.style.display = groups.length ? 'none' : 'block';
+            empty.textContent = 'Record the actual exit price of a completed setup to see results.';
+        }
+        const score = document.getElementById('disciplineScoreVal');
+        if (score) score.textContent = discipline === null ? 'Not enough data' : discipline.toFixed(1) + '%';
+        const badge = document.getElementById('disciplineBadgeText');
+        if (badge) badge.textContent = `${assessed} completed setups with recorded rule adherence`;
+        const fill = document.getElementById('disciplineProgressFill');
+        if (fill) fill.style.width = `${discipline ?? 0}%`;
+        for (const id of ['leakTotalAmount', 'leakStopWideningVal', 'leakPrematureVal', 'leakOffPlaybookVal']) {
+            const field = document.getElementById(id);
+            if (field) field.textContent = 'Not assessed';
+        }
+        const head = body.closest('table')?.tHead;
+        if (head) {
+            head.replaceChildren();
+            const row = head.insertRow();
+            for (const label of ['Setup', 'Completed', 'Wins', 'Win rate', 'Average R per trade', 'Gain / loss R', 'Rule adherence']) {
+                const cell = document.createElement('th');
+                cell.scope = 'col';
+                cell.textContent = label;
+                row.append(cell);
+            }
+        }
+        for (const group of groups) {
+            const row = body.insertRow();
+            for (const value of [group.name, group.count, group.wins, (100 * group.wins / group.count).toFixed(1) + '%',
+                (group.sumR / group.count).toFixed(2), group.losses ? (group.gains / group.losses).toFixed(2) : 'No observed losses',
+                group.assessed ? (100 * group.followed / group.assessed).toFixed(1) + '%' : 'Not enough data']) {
+                row.insertCell().textContent = String(value);
+            }
+        }
+    }
     function refreshQuoteOptions() {}
 
     function getActiveTabId() {
@@ -788,6 +879,9 @@
         exportHeatmapCSV,
         symbols,
         quote,
+        quoteRecord,
+        cashPosition,
+        journalEvidence,
         validateSandbox,
         validatePlaybook,
         renderRadar,

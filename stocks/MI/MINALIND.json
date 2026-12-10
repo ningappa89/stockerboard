@@ -633,14 +633,22 @@
       "open": 2.97,
       "time": "2026-12-09",
       "volume": 18593
+    },
+    {
+      "close": 2.75,
+      "high": 3.06,
+      "low": 2.6,
+      "open": 2.85,
+      "time": "2026-12-10",
+      "volume": 84209
     }
   ],
   "company_name": "MINAL INDUSTRIES LIMITED",
   "history": {
     "first_session": "2026-08-17",
     "has_full_52w_history": false,
-    "last_session": "2026-12-09",
-    "sessions_available": 79
+    "last_session": "2026-12-10",
+    "sessions_available": 80
   },
   "industry": null,
   "isin": "INE097E01028",
@@ -649,30 +657,30 @@
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Liquid Active",
-    "volume_multiplier": "0.53x"
+    "setup_type": "Volume Expansion",
+    "volume_multiplier": "2.35x"
   },
   "price": {
-    "as_of": "2026-12-09",
-    "change": -0.12,
-    "change_pct": -4.04,
-    "close": 2.85,
-    "previous_close": 2.97,
+    "as_of": "2026-12-10",
+    "change": -0.1,
+    "change_pct": -3.51,
+    "close": 2.75,
+    "previous_close": 2.85,
     "type": "EOD_CLOSE",
-    "volume": 18593
+    "volume": 84209
   },
   "range": {
-    "distance_from_high_pct": -51.61,
-    "distance_from_low_pct": 66.67,
+    "distance_from_high_pct": -53.31,
+    "distance_from_low_pct": 60.82,
     "high_52w": 5.89,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 1.71,
-    "range_position_pct": 27.27
+    "range_position_pct": 24.88
   },
   "risk_model": {
-    "invalidation_floor": 2.75,
+    "invalidation_floor": 2.65,
     "risk_per_share": 0.5,
-    "technical_pivot": 2.91
+    "technical_pivot": 2.81
   },
   "schema_version": "1.0",
   "sector": null,
