@@ -20,7 +20,7 @@
     "preview": false,
     "requested_mode": "preview",
     "session": "2026-12-10",
-    "runtime_seconds": 47.99,
+    "runtime_seconds": 45.33,
     "coverage": {
       "cohort": 2630,
       "excluded": 1227,
@@ -177,22 +177,24 @@
       "scripts/patterns.js": "d429d53723596ce7827e0cd6196144861a4c179eb5368b641cbe7273b5b964e9",
       "scripts/patterns.css": "1b4f3be6e1019a842569494ef1811b8fb9406e06bdff251a65673a1e86a9ca60"
     },
-    "runtime_seconds": 313.656
+    "runtime_seconds": 2305.625
   },
   "growth_leaders": {
     "status": "AVAILABLE",
     "feature_mode": "preview",
     "session": "2026-12-10",
-    "release_id": "GLV1_9452613b3b806de3ce9cb380",
+    "release_id": "GLV1_58d237d85b3a588d83d766f9",
     "policy_version": "STOCKME_GROWTH_LEADERS_V1",
     "policy_sha256": "a17afa463ac722278ce8555c4069798e8262027e53ac32363af8e9bee0b015d4",
-    "input_sha256": "74f405b939e533abda4a6133d1ee11005cc64c60866898f01550d5f9fa453a78",
-    "index_sha256": "78d591a25e0a19756ae0dd3dfec3b2cd90967bfc42f292f58e3a968d23dc999c",
+    "input_sha256": "d63a90f1b830fe7eee8835e621efa30b3e76fcd1a2b2f01e84fac63c16404c51",
+    "index_sha256": "2c793fec50dacd4bb44f1d4a265264760081be013eeaa5b4cd38ed7de015fb10",
     "canonical_assessed_count": 2630,
     "near_high_candidate_count": 127,
     "qualified_count": 0,
-    "incomplete_count": 419
+    "incomplete_count": 419,
+    "evidence_gap_count": 2630,
+    "data_readiness": "REVIEW_REQUIRED"
   },
-  "html_sha256": "9eecf9be719012b8b3302284296d2a602c363c253247ca20d1160428e50c7533",
-  "certified_at_utc": "2026-12-10T13:05:58.530901+00:00"
+  "html_sha256": "3dbea88bc5c2dc29fe791f567fd1b6fd3986d74e3da1df79570c118ea23b710f",
+  "certified_at_utc": "2026-12-10T16:03:29.482897+00:00"
 }
