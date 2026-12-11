@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 21.66,
-      "high": 21.66,
-      "low": 21.6,
-      "open": 21.6,
-      "time": "2025-12-04",
-      "volume": 17806
-    },
-    {
       "close": 21.84,
       "high": 22.09,
       "low": 21.69,
@@ -2017,13 +2009,21 @@
       "open": 20.73,
       "time": "2026-12-10",
       "volume": 23627
+    },
+    {
+      "close": 20.27,
+      "high": 20.7,
+      "low": 20.08,
+      "open": 20.68,
+      "time": "2026-12-11",
+      "volume": 7640
     }
   ],
   "company_name": "RAJ RAYON INDUSTRIES LIMITED",
   "history": {
-    "first_session": "2025-12-04",
+    "first_session": "2025-12-05",
     "has_full_52w_history": true,
-    "last_session": "2026-12-10",
+    "last_session": "2026-12-11",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 62,
+    "momentum_score": 61,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.94x"
+    "volume_multiplier": "0.34x"
   },
   "price": {
-    "as_of": "2026-12-10",
-    "change": 0.15,
-    "change_pct": 0.74,
-    "close": 20.48,
-    "previous_close": 20.33,
+    "as_of": "2026-12-11",
+    "change": -0.21,
+    "change_pct": -1.03,
+    "close": 20.27,
+    "previous_close": 20.48,
     "type": "EOD_CLOSE",
-    "volume": 23627
+    "volume": 7640
   },
   "range": {
-    "distance_from_high_pct": -18.31,
-    "distance_from_low_pct": 7.06,
+    "distance_from_high_pct": -19.15,
+    "distance_from_low_pct": 5.96,
     "high_52w": 25.07,
     "history_basis": "52_WEEK",
     "low_52w": 19.13,
-    "range_position_pct": 22.73
+    "range_position_pct": 19.19
   },
   "risk_model": {
-    "invalidation_floor": 19.76,
-    "risk_per_share": 1.13,
-    "technical_pivot": 20.89
+    "invalidation_floor": 19.56,
+    "risk_per_share": 1.12,
+    "technical_pivot": 20.68
   },
   "schema_version": "1.0",
   "sector": null,

@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 0.39,
-      "high": 0.4,
-      "low": 0.39,
-      "open": 0.4,
-      "time": "2025-07-29",
-      "volume": 7975828
-    },
-    {
       "close": 0.4,
       "high": 0.4,
       "low": 0.39,
@@ -2017,13 +2009,21 @@
       "open": 0.1,
       "time": "2026-12-10",
       "volume": 98072735
+    },
+    {
+      "close": 0.08,
+      "high": 0.09,
+      "low": 0.08,
+      "open": 0.09,
+      "time": "2026-12-11",
+      "volume": 105377109
     }
   ],
   "company_name": "DHARAN INFRA-EPC LIMITED",
   "history": {
-    "first_session": "2025-07-29",
+    "first_session": "2025-07-30",
     "has_full_52w_history": true,
-    "last_session": "2026-12-10",
+    "last_session": "2026-12-11",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Volume Expansion",
-    "volume_multiplier": "3.94x"
+    "volume_multiplier": "3.53x"
   },
   "price": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "change": -0.01,
-    "change_pct": -10.0,
-    "close": 0.09,
-    "previous_close": 0.1,
+    "change_pct": -11.11,
+    "close": 0.08,
+    "previous_close": 0.09,
     "type": "EOD_CLOSE",
-    "volume": 98072735
+    "volume": 105377109
   },
   "range": {
-    "distance_from_high_pct": -85.25,
+    "distance_from_high_pct": -86.89,
     "distance_from_low_pct": 0.0,
     "high_52w": 0.61,
     "history_basis": "52_WEEK",
-    "low_52w": 0.09,
+    "low_52w": 0.08,
     "range_position_pct": 0.0
   },
   "risk_model": {
-    "invalidation_floor": 0.09,
+    "invalidation_floor": 0.08,
     "risk_per_share": 0.5,
-    "technical_pivot": 0.09
+    "technical_pivot": 0.08
   },
   "schema_version": "1.0",
   "sector": null,

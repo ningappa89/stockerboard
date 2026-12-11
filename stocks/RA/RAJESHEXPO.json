@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 186.53,
-      "high": 187.5,
-      "low": 185.11,
-      "open": 187.5,
-      "time": "2025-11-28",
-      "volume": 120852
-    },
-    {
       "close": 187.62,
       "high": 191.7,
       "low": 186.58,
@@ -2017,13 +2009,21 @@
       "open": 39.88,
       "time": "2026-12-10",
       "volume": 284604
+    },
+    {
+      "close": 39.18,
+      "high": 40.4,
+      "low": 39.0,
+      "open": 40.4,
+      "time": "2026-12-11",
+      "volume": 282082
     }
   ],
   "company_name": "RAJESH EXPORTS LTD.",
   "history": {
-    "first_session": "2025-11-28",
+    "first_session": "2025-12-01",
     "has_full_52w_history": true,
-    "last_session": "2026-12-10",
+    "last_session": "2026-12-11",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.4x"
+    "volume_multiplier": "1.34x"
   },
   "price": {
-    "as_of": "2026-12-10",
-    "change": 0.05,
-    "change_pct": 0.13,
-    "close": 39.94,
-    "previous_close": 39.89,
+    "as_of": "2026-12-11",
+    "change": -0.76,
+    "change_pct": -1.9,
+    "close": 39.18,
+    "previous_close": 39.94,
     "type": "EOD_CLOSE",
-    "volume": 284604
+    "volume": 282082
   },
   "range": {
-    "distance_from_high_pct": -83.21,
-    "distance_from_low_pct": 1.73,
+    "distance_from_high_pct": -83.53,
+    "distance_from_low_pct": 0.46,
     "high_52w": 237.88,
     "history_basis": "52_WEEK",
-    "low_52w": 39.26,
-    "range_position_pct": 0.34
+    "low_52w": 39.0,
+    "range_position_pct": 0.09
   },
   "risk_model": {
-    "invalidation_floor": 38.54,
-    "risk_per_share": 2.2,
-    "technical_pivot": 40.74
+    "invalidation_floor": 37.81,
+    "risk_per_share": 2.15,
+    "technical_pivot": 39.96
   },
   "schema_version": "1.0",
   "sector": null,

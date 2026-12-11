@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 147.38,
-      "high": 147.38,
-      "low": 147.38,
-      "open": 147.38,
-      "time": "2025-05-09",
-      "volume": 213
-    },
-    {
       "close": 154.74,
       "high": 154.74,
       "low": 154.74,
@@ -2017,13 +2009,21 @@
       "open": 2599.0,
       "time": "2026-12-10",
       "volume": 3657
+    },
+    {
+      "close": 2533.4,
+      "high": 2571.9,
+      "low": 2516.0,
+      "open": 2531.7,
+      "time": "2026-12-11",
+      "volume": 3294
     }
   ],
   "company_name": "SWAN DEFENCE N HEVY IND L",
   "history": {
-    "first_session": "2025-05-09",
+    "first_session": "2025-05-19",
     "has_full_52w_history": true,
-    "last_session": "2026-12-10",
+    "last_session": "2026-12-11",
     "sessions_available": 252
   },
   "industry": null,
@@ -2032,31 +2032,31 @@
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 67,
+    "momentum_score": 65,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "0.49x"
+    "volume_multiplier": "0.45x"
   },
   "price": {
-    "as_of": "2026-12-10",
-    "change": -33.9,
-    "change_pct": -1.3,
-    "close": 2573.6,
-    "previous_close": 2607.5,
+    "as_of": "2026-12-11",
+    "change": -40.2,
+    "change_pct": -1.56,
+    "close": 2533.4,
+    "previous_close": 2573.6,
     "type": "EOD_CLOSE",
-    "volume": 3657
+    "volume": 3294
   },
   "range": {
-    "distance_from_high_pct": -14.78,
-    "distance_from_low_pct": 1646.23,
+    "distance_from_high_pct": -16.11,
+    "distance_from_low_pct": 1537.2,
     "high_52w": 3020.0,
     "history_basis": "52_WEEK",
-    "low_52w": 147.38,
-    "range_position_pct": 84.46
+    "low_52w": 154.74,
+    "range_position_pct": 83.02
   },
   "risk_model": {
-    "invalidation_floor": 2483.52,
-    "risk_per_share": 141.55,
-    "technical_pivot": 2625.07
+    "invalidation_floor": 2444.73,
+    "risk_per_share": 139.34,
+    "technical_pivot": 2584.07
   },
   "schema_version": "1.0",
   "sector": null,

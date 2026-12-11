@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 3.47,
-      "high": 3.61,
-      "low": 3.47,
-      "open": 3.61,
-      "time": "2025-12-04",
-      "volume": 1242769
-    },
-    {
       "close": 3.4,
       "high": 3.4,
       "low": 3.4,
@@ -2017,13 +2009,21 @@
       "open": 2.01,
       "time": "2026-12-10",
       "volume": 689566
+    },
+    {
+      "close": 1.99,
+      "high": 2.0,
+      "low": 1.95,
+      "open": 1.98,
+      "time": "2026-12-11",
+      "volume": 513622
     }
   ],
   "company_name": "GVK POW. & INFRA LTD.",
   "history": {
-    "first_session": "2025-12-04",
+    "first_session": "2025-12-05",
     "has_full_52w_history": true,
-    "last_session": "2026-12-10",
+    "last_session": "2026-12-11",
     "sessions_available": 252
   },
   "industry": null,
@@ -2034,29 +2034,29 @@
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.28x"
+    "volume_multiplier": "1.0x"
   },
   "price": {
-    "as_of": "2026-12-10",
-    "change": -0.02,
-    "change_pct": -1.0,
-    "close": 1.98,
-    "previous_close": 2.0,
+    "as_of": "2026-12-11",
+    "change": 0.01,
+    "change_pct": 0.51,
+    "close": 1.99,
+    "previous_close": 1.98,
     "type": "EOD_CLOSE",
-    "volume": 689566
+    "volume": 513622
   },
   "range": {
-    "distance_from_high_pct": -45.75,
-    "distance_from_low_pct": 1.54,
+    "distance_from_high_pct": -45.48,
+    "distance_from_low_pct": 2.05,
     "high_52w": 3.65,
     "history_basis": "52_WEEK",
     "low_52w": 1.95,
-    "range_position_pct": 1.76
+    "range_position_pct": 2.35
   },
   "risk_model": {
-    "invalidation_floor": 1.91,
+    "invalidation_floor": 1.92,
     "risk_per_share": 0.5,
-    "technical_pivot": 2.02
+    "technical_pivot": 2.03
   },
   "schema_version": "1.0",
   "sector": null,
