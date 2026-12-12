@@ -67,25 +67,33 @@
             return button;
         });
 
-        function activate(index, updateUrl = false) {
+        function activate(index, updateUrl = false, selectView = null) {
             panelEntries.forEach((entry, i) => {
                 entry.el.hidden = i !== index;
                 buttons[i].setAttribute('aria-selected', String(i === index));
                 buttons[i].tabIndex = i === index ? 0 : -1;
             });
             const activeEntry = panelEntries[index];
-            if (updateUrl && window.history && window.history.replaceState) {
+            if (updateUrl && window.history?.pushState) {
                 const url = new URL(window.location.href);
                 if (activeEntry.name === 'overview') {
                     url.searchParams.delete('tab');
                 } else {
                     url.searchParams.set('tab', activeEntry.name);
                 }
-                window.history.replaceState(null, '', url.toString());
+                if (url.href !== window.location.href) window.history.pushState(null, '', url.href);
             }
 
             // Lazy initialization triggers for peers and filings
             const sym = main.getAttribute('data-symbol') || (document.getElementById('companyFinancialStatements')?.getAttribute('data-symbol')) || '';
+            if (activeEntry.name === 'financials' && sym) {
+                const host = activeEntry.el.querySelector('[data-financial-statements]');
+                if (host?._selectView && selectView) host._selectView(selectView);
+                else if (host && window.StockerboardStatements?.load) {
+                    if (selectView) host._pendingView = selectView;
+                    if (!host._request) window.StockerboardStatements.load(host, sym);
+                }
+            }
             if (activeEntry.name === 'peers' && typeof window.StockerboardPeers !== 'undefined' && !window.__PEERS_HYDRATED__) {
                 if (sym) {
                     window.__PEERS_HYDRATED__ = true;
@@ -100,13 +108,26 @@
             }
         }
 
+        window.StockerboardCompanyTabs = {
+            openTab(tabName, options = null) {
+                const targetIndex = panelEntries.findIndex(e => e.name === tabName);
+                if (targetIndex < 0) return false;
+                activate(targetIndex, true, options);
+                return true;
+            }
+        };
+
         panelEntries[0].el.before(tabs);
 
         // Check initial URL ?tab parameter
-        const p = new URLSearchParams(window.location.search);
-        const reqTab = (p.get('tab') || 'overview').toLowerCase();
-        const initIndex = panelEntries.findIndex(e => e.name === reqTab);
-        activate(initIndex >= 0 ? initIndex : 0, false);
+        function activateFromAddress() {
+            const p = new URLSearchParams(window.location.search);
+            const reqTab = (p.get('tab') || 'overview').toLowerCase();
+            const currentIndex = panelEntries.findIndex(e => e.name === reqTab);
+            activate(currentIndex >= 0 ? currentIndex : 0);
+        }
+        window.addEventListener('popstate', activateFromAddress);
+        activateFromAddress();
 
         // Wire Watchlist button through the shared personal-research facade
         const btnWatchlist = document.getElementById('btnWatchlist');

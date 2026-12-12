@@ -694,8 +694,8 @@
       .id-right { width: 100%; justify-content: space-between; }
     }
   </style>
-<script src="/scripts/research-data.js?v=bb746942e3c4"></script>
-<script defer src="/scripts/company-routes.js?v=company-v1"></script>
+<script src="/scripts/research-data.js?v=99c25cec6ec4"></script>
+<script defer src="/scripts/company-routes.js?v=9ffaefb7f571"></script>
 <link rel="stylesheet" href="/scripts/personal-research.css?v=55c6a53cbd5c"><script defer src="/scripts/personal-research-contract.js?v=92d0974ac089"></script><script defer src="/scripts/personal-research-storage.js?v=b3f0b73b8b3c"></script><script defer src="/scripts/personal-research-firebase.js?v=20d5eaa80431"></script><script defer src="/scripts/personal-research.js?v=7f28b2ab43b3"></script><script defer src="/scripts/personal-research-ui.js?v=8f1deb30b4e1"></script><script defer src="/scripts/personal-research-bootstrap.js?v=fa9bd0228f3a"></script><script defer src="/scripts/analytics.js?v=71177ad86897" data-config-sha256="78dccc89f20ecae6ef1387a33a0f851184dfb6af41125d9f941d5fd8d1363b35"></script></head>
 <body>
 
@@ -1145,14 +1145,21 @@
           if (stockData.range && stockData.range.high_52w != null && stockData.range.low_52w != null) {
             const low = Number(stockData.range.low_52w);
             const high = Number(stockData.range.high_52w);
-            let pos = stockData.range.range_position_pct != null 
-              ? Number(stockData.range.range_position_pct) 
-              : ((stockData.price?.close - low) / (high - low)) * 100;
-            pos = Math.max(0, Math.min(100, pos));
-
+            const close = Number(stockData.price?.close);
+            const compatible = stockData.range_compatible !== false && Number.isFinite(close) && low > 0 && low <= close && close <= high;
             document.getElementById('range52wLow').innerText = `₹${Math.round(low).toLocaleString('en-IN')}`;
             document.getElementById('range52wHigh').innerText = `₹${Math.round(high).toLocaleString('en-IN')}`;
-            document.getElementById('range52wMarker').style.left = `${pos.toFixed(1)}%`;
+            const markerEl = document.getElementById('range52wMarker');
+            if (compatible) {
+              let pos = stockData.range.range_position_pct != null
+                ? Number(stockData.range.range_position_pct)
+                : ((close - low) / (high - low)) * 100;
+              pos = Math.max(0, Math.min(100, pos));
+              markerEl.style.display = '';
+              markerEl.style.left = `${pos.toFixed(1)}%`;
+            } else {
+              markerEl.style.display = 'none';
+            }
             document.getElementById('range52wBox').style.display = 'flex';
           }
 

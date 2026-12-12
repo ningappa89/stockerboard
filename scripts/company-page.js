@@ -32,7 +32,15 @@ async function loadCompanyValuation(symbol) {
         statuses.forEach(node => { node.textContent = `Valuation release · ${company.valuation_date}`; });
         window.StockerboardAnalytics?.track('company_opened', { symbol, entry_route: 'company' });
     } catch (error) {
-        statuses.forEach(node => { node.textContent = 'Certified valuation data is unavailable. Reload to retry.'; });
+        statuses.forEach(node => {
+            node.replaceChildren(document.createTextNode('Certified valuation data is unavailable. '));
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = 'Retry Valuation';
+            btn.className = 'fs-download';
+            btn.onclick = () => loadCompanyValuation(symbol);
+            node.appendChild(btn);
+        });
     }
 }
 
@@ -41,51 +49,125 @@ function formattedFilingAmount(cell) {
         ? `₹${Math.round(cell.value / 1e7).toLocaleString('en-IN')}` : '—';
 }
 
-window.loadFilingsTable = async function(symbol) {
+function groupFilings(doc) {
+    if (typeof StockerboardData !== 'undefined' && StockerboardData.groupFilings) {
+        return StockerboardData.groupFilings(doc);
+    }
+    if (typeof require !== 'undefined') return require('./research-data.js').groupFilings(doc);
+    throw new Error('The filing reader is unavailable');
+}
+
+let filingsRequestToken = 0;
+let filingsAbortController = null;
+
+if (typeof window !== 'undefined') window.loadFilingsTable = async function(symbol, { refresh = false } = {}) {
     const status = document.getElementById('filingsTotalCount');
+    const tbody = document.getElementById('filingsTableBody');
+    const annualEl = document.getElementById('filingsAnnualPeriods');
+    if (!tbody || !status) return;
+    const token = ++filingsRequestToken;
+    if (filingsAbortController) { try { filingsAbortController.abort(); } catch (_) {} }
+    filingsAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    status.textContent = 'Loading verified filings…';
     try {
-        const data = await (await StockerboardData.statements(symbol)).json();
-        const tbody = document.getElementById('filingsTableBody');
+        const company = tbody.closest?.('[data-research-company]');
+        const data = await (await StockerboardData.statements(symbol, {
+            signal: filingsAbortController?.signal, refresh, expectedRelease: company?.dataset.statementRelease,
+        })).json();
+        if (token !== filingsRequestToken) return;
         tbody.replaceChildren();
         const st = data.statements || {};
-        const annual = st.annual_pnl || [];
-        const annualDates = [...new Set(annual.map(period => period.period_end))].sort().reverse();
-        document.getElementById('filingsAnnualPeriods').textContent = annualDates.join(', ') || '—';
-        const periods = [
-            ...annual.map(period => ({ period, type: 'Annual results' })),
-            ...(st.quarterly || []).map(period => ({ period, type: 'Quarterly results' }))
-        ].filter(({ period }) => period.filing_id || period.artifact_sha256)
-            .sort((a, b) => b.period.period_end.localeCompare(a.period.period_end));
-        status.textContent = periods.length ? String(periods.length) : 'No filing evidence available';
-        for (const { period, type } of periods) {
+        const annualDates = [...new Set((st.annual_pnl || []).map(period => period.period_end))].sort().reverse();
+        if (annualEl) annualEl.textContent = annualDates.join(', ') || '—';
+
+        const groups = groupFilings(data);
+        const scoped = groups.filter(group => group.keyType !== 'unscoped_reference').length;
+        status.textContent = groups.length
+            ? `${scoped} verified filing documents${scoped < groups.length ? ` · ${groups.length - scoped} unconfirmed references` : ''}`
+            : 'No filing evidence available';
+
+        for (const group of groups) {
             const row = tbody.insertRow();
-            const audit = { AUDITED: 'Audited', UNAUDITED: 'Unaudited', LIMITED_REVIEW: 'Limited review' }[period.audit_status] || 'Not stated';
-            for (const value of [period.period_end, type, period.scope || '—', audit,
-                formattedFilingAmount(period.metrics?.REVENUE_FROM_OPERATIONS),
-                formattedFilingAmount(period.metrics?.PROFIT_AFTER_TAX)]) {
-                row.insertCell().textContent = value;
+            const periodCell = row.insertCell();
+            periodCell.textContent = group.latestPeriodEnd || '—';
+            if (group.isAmendmentCandidate) {
+                const badge = document.createElement('span');
+                badge.textContent = 'Revision / distinct hash';
+                badge.style.cssText = 'display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;font-size:0.72rem;background:#fef3c7;color:#92400e;';
+                periodCell.appendChild(badge);
             }
+
+            const coveredCell = row.insertCell();
+            const summaryLine = document.createElement('div');
+            const labels = [...new Set(group.periodsCovered.map(p => `${p.typeLabel} (${p.period_end})`))];
+            summaryLine.textContent = labels.slice(0, 3).join(' · ') + (labels.length > 3 ? ` +${labels.length - 3} more` : '');
+            coveredCell.appendChild(summaryLine);
+            if (typeof window.StockerboardCompanyTabs?.openTab === 'function') {
+                const jump = document.createElement('button');
+                jump.type = 'button';
+                jump.textContent = 'View in Financials →';
+                jump.style.cssText = 'margin-top:4px;background:none;border:none;padding:0;color:var(--accent);font-size:0.78rem;cursor:pointer;font-weight:600;';
+                jump.onclick = () => window.StockerboardCompanyTabs.openTab('financials', {
+                    statement: group.primarySection,
+                    scope: group.primaryScope
+                });
+                coveredCell.appendChild(jump);
+            }
+
+            row.insertCell().textContent = group.scopes.join(', ') || '—';
+            row.insertCell().textContent = { AUDITED: 'Audited', UNAUDITED: 'Unaudited', LIMITED_REVIEW: 'Limited review' }[group.auditStatus] || 'Not stated';
+
             const evidence = row.insertCell();
-            if (/^[a-f0-9]{64}$/i.test(period.artifact_sha256 || '')) {
-                evidence.title = period.artifact_sha256;
-                evidence.textContent = `${period.artifact_sha256.slice(0, 12)}…`;
+            if (group.artifactSha256) {
+                const code = document.createElement('code');
+                code.title = group.artifactSha256;
+                code.textContent = `${group.artifactSha256.slice(0, 12)}…`;
+                evidence.appendChild(code);
             } else {
-                evidence.textContent = '—';
+                const code = document.createElement('code');
+                code.textContent = group.filingIds[0] || group.key;
+                evidence.appendChild(code);
             }
-            if (typeof period.source_url === 'string' && URL.canParse(period.source_url)) {
-                const source = new URL(period.source_url);
-                if (source.protocol === 'https:') {
-                    const link = document.createElement('a');
-                    link.href = source.href;
-                    link.rel = 'noopener noreferrer';
-                    link.target = '_blank';
-                    link.textContent = 'Open source';
-                    evidence.append(' ', link);
-                }
+            if (group.sourceUrls.length) {
+                const link = document.createElement('a');
+                link.href = group.sourceUrls[0];
+                link.rel = 'noopener noreferrer';
+                link.target = '_blank';
+                link.textContent = 'Open source';
+                evidence.append(' ', link);
             }
+
+            const details = document.createElement('details');
+            details.style.marginTop = '4px';
+            const sum = document.createElement('summary');
+            sum.textContent = `Provenance (${group.periodsCovered.length} covered periods` + (group.duplicateMirrorCount ? `, ${group.duplicateMirrorCount} mirror entries` : '') + ')';
+            sum.style.cssText = 'cursor:pointer;font-size:0.75rem;color:var(--text-muted);';
+            details.appendChild(sum);
+            const meta = document.createElement('div');
+            meta.style.cssText = 'font-size:0.75rem;color:var(--text-muted);margin-top:4px;';
+            meta.textContent = [
+                `Key basis: ${group.keyType}`,
+                group.filingIds.length && `Filing IDs: ${group.filingIds.join(', ')}`,
+                group.sources.length && `Sources: ${group.sources.join(', ')}`,
+                group.latestKnownAt && `Known at: ${group.latestKnownAt}`,
+                `Periods: ${group.periodsCovered.map(p => `${p.period_end} [${p.section}/${p.scope}]`).join('; ')}`
+            ].filter(Boolean).join(' · ');
+            details.appendChild(meta);
+            evidence.appendChild(details);
         }
     } catch (error) {
-        status.textContent = 'Filing evidence is unavailable. Reload to retry.';
+        if (error?.name === 'AbortError' || token !== filingsRequestToken) return;
+        status.textContent = 'Filing evidence is unavailable.';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'Retry Filings';
+        retry.className = 'fs-download';
+        retry.onclick = () => window.loadFilingsTable(symbol, { refresh: true });
+        tbody.replaceChildren();
+        const rRow = tbody.insertRow();
+        const rCell = rRow.insertCell();
+        rCell.colSpan = 5;
+        rCell.appendChild(retry);
     }
 };
 
@@ -93,13 +175,17 @@ window.loadFilingsTable = async function(symbol) {
 let allCandles = [];
 let currentTimeframe = '1Y';
 let currentPlotCoords = [];
+let chartAbortController = null;
 
 async function loadPriceHistory(symbol) {
+    if (chartAbortController) { try { chartAbortController.abort(); } catch (_) {} }
+    chartAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
     try {
         const expectedDate = document.getElementById('companyMarketDate').dataset.asOf;
-        const data = await StockerboardData.priceHistory(symbol, expectedDate);
+        const data = await StockerboardData.priceHistory(symbol, expectedDate, { signal: chartAbortController?.signal });
         if (data.candles && data.candles.length > 1) {
             allCandles = data.candles;
+            document.querySelectorAll('.time-btn').forEach(b => b.disabled = false);
             renderChart(currentTimeframe);
         } else {
             const note = document.getElementById('chartFootnote');
@@ -107,10 +193,22 @@ async function loadPriceHistory(symbol) {
             document.querySelectorAll('.time-btn').forEach(b => b.disabled = true);
         }
     } catch (error) {
-        document.getElementById('chartFootnote').textContent = 'Certified price history is unavailable. Reload to retry.';
+        if (error?.name === 'AbortError') return;
+        const note = document.getElementById('chartFootnote');
+        if (note) {
+            note.replaceChildren(document.createTextNode('Certified price history is unavailable. '));
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = 'Retry Chart';
+            btn.className = 'fs-download';
+            btn.onclick = () => loadPriceHistory(symbol);
+            note.appendChild(btn);
+        }
         document.querySelectorAll('.time-btn').forEach(button => { button.disabled = true; });
     }
 }
+
+if (typeof module !== 'undefined') module.exports = { groupFilings, formattedFilingAmount };
 
 function setTimeframe(tf) {
     currentTimeframe = tf;
@@ -263,17 +361,22 @@ function initChartHover(svg, minX, maxX) {
     };
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const symbol = document.querySelector('[data-research-company]').dataset.symbol;
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
+    const companyEl = document.querySelector('[data-research-company]');
+    const symbol = companyEl?.dataset?.symbol;
+    if (!symbol) return;
     let priceHistoryRequested = false;
-    new ResizeObserver(([entry]) => {
-        if (!entry.contentRect.width) return;
-        if (!priceHistoryRequested) {
-            priceHistoryRequested = true;
-            loadPriceHistory(symbol);
-        } else {
-            renderChart(currentTimeframe);
-        }
-    }).observe(document.getElementById('chartBox'));
+    const chartBox = document.getElementById('chartBox');
+    if (chartBox && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(([entry]) => {
+            if (!entry.contentRect.width) return;
+            if (!priceHistoryRequested) {
+                priceHistoryRequested = true;
+                loadPriceHistory(symbol);
+            } else {
+                renderChart(currentTimeframe);
+            }
+        }).observe(chartBox);
+    }
     loadCompanyValuation(symbol);
 });

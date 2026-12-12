@@ -31,6 +31,8 @@
    if(!ur.ok||!gr.ok)throw Error('Peer classification is not available in this release');
    const universe=await ur.json(),groups=await gr.json(),active=universe.find(c=>c.symbol===symbol);
    if(!active||groups.contract!=='PEER_GROUPS_V1')throw Error('No published peer classification for this company');
+   const expectedRelease=body.closest?.('[data-research-company]')?.dataset.statementRelease;
+   if(expectedRelease&&groups.statement_release!==expectedRelease)throw Error('Company and peer data use different releases. Reload the company page.');
    const ir=await fetch('/financial-statements/index.json',{cache:'no-cache'});if(!ir.ok||(await ir.json()).release_id!==groups.statement_release)throw Error('Peer classification does not match the financial release');
    const mr=await fetch('/stocks/market_universe_index_v1.json',{cache:'no-cache'});if(!mr.ok||(await mr.json()).as_of!==groups.market_as_of)throw Error('Peer classification does not match the market release');
    if(Object.keys(groups.companies).length!==universe.length)throw Error('Peer universe does not reconcile');
@@ -44,7 +46,7 @@
    let selected=rows.slice(0,8);if(!selected.some(c=>c.symbol===symbol))selected=[...rows.slice(0,7),rows.find(c=>c.symbol===symbol)];
    const details=await Promise.all(selected.map(async c=>{
     let doc;
-    try{const response=await root.StockerboardData.statements(c.symbol);doc=await response.json();}catch(e){
+    try{const response=await root.StockerboardData.statements(c.symbol,{expectedRelease:groups.statement_release});doc=await response.json();}catch(e){
      return {...c,pe:null,pb:null,roe:null,financialStatus:'No verified financial statements'};
     }
     const scope=doc.default_scope;
@@ -72,7 +74,14 @@
     const a=document.createElement('a');a.className='peer-company-link';a.href=companyLinks[index]||'/stockerboard_company_overview.html?symbol='+encodeURIComponent(c.symbol);a.textContent=tr.firstChild.textContent;tr.firstChild.replaceChildren(a);body.append(tr);
    }
    const note=document.querySelector('.peers-card-footer');if(note)note.textContent=`Comparisons use up to 7 other companies, excluding the selected company from benchmark statistics. Prices use the quote dates shown; valuation basis ${valuation.valuation_date}. ROE uses the latest period in each company's default reporting scope. Missing values are excluded from medians; no data is inferred.`;
-  }catch(e){body.replaceChildren();put('peersCount','Peer comparison unavailable');root.StockerboardData.error(e.message);}
+  }catch(e){
+   body.replaceChildren();put('peersCount','Peer comparison unavailable');
+   const tr=document.createElement('tr'),td=document.createElement('td');
+   td.colSpan=7;td.textContent=(e?.message||'Peer comparison unavailable')+' ';
+   const retry=document.createElement('button');retry.type='button';retry.className='fs-download';retry.textContent='Retry Peers';
+   retry.onclick=()=>load(symbol);
+   td.append(retry);tr.append(td);body.append(tr);
+  }
  }
  root.StockerboardPeers={load};
 })(typeof window!=='undefined'?window:globalThis);

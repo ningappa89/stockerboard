@@ -2,7 +2,8 @@
   "dates": {
     "fundamentals_source_as_of": "2026-10-16",
     "pro_market_session": "2026-12-11",
-    "universe_as_of": "2026-12-11"
+    "universe_as_of": "2026-12-11",
+    "valuation_date": "2026-12-11"
   },
   "dossier_coverage": {
     "current_certified_count": 2524,
@@ -118,32 +119,32 @@
   },
   "metrics": {
     "debt_to_equity": {
-      "covered": 2050,
+      "covered": 2041,
       "definition": "Published Dossier V2 debt/equity where applicable; not a beginner filter.",
       "enabled": false,
       "population": 2630,
       "source": "certified_public_dossier_v2"
     },
     "market_cap": {
-      "covered": 2524,
+      "covered": 2206,
       "definition": "Published Dossier V2 market capitalization in crore; shown on the company page.",
       "enabled": false,
       "population": 2630,
-      "source": "certified_public_dossier_v2"
+      "source": "certified_valuation_gold"
     },
     "pb": {
-      "covered": 2132,
+      "covered": 2027,
       "definition": "Published Dossier V2 price to book.",
       "enabled": true,
       "population": 2630,
-      "source": "certified_public_dossier_v2"
+      "source": "certified_valuation_gold"
     },
     "pe": {
-      "covered": 1635,
+      "covered": 1584,
       "definition": "Published Dossier V2 P/E; its valuation price date can differ from the list quote date.",
       "enabled": true,
       "population": 2630,
-      "source": "certified_public_dossier_v2"
+      "source": "certified_valuation_gold"
     },
     "price": {
       "covered": 2630,
@@ -174,7 +175,7 @@
       "source": "certified_public_dossier_v2"
     },
     "roe": {
-      "covered": 1174,
+      "covered": 1169,
       "definition": "Published Dossier V2 return on equity; period end varies by company.",
       "enabled": true,
       "population": 2630,
@@ -188,7 +189,7 @@
       "source": "unavailable"
     },
     "sector": {
-      "covered": 750,
+      "covered": 752,
       "definition": "Published sector label; unavailable when absent.",
       "enabled": true,
       "population": 2630,
@@ -250,5 +251,6 @@
     "universe_price_date_present": true
   },
   "schema_version": 1,
-  "source_dossier_release_id": "DOSSIER_V2_ROE_e26a97588f62d271_de8e1f270ab69421"
+  "source_dossier_release_id": "DOSSIER_V2_ROE_eeb50ccadb049c46_7a6dcc817ba0e2cf",
+  "valuation_release_id": "VAL_GOLD_EXPORT_20261212144828"
 }

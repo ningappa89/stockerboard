@@ -1,8 +1,124 @@
 (function(root){
  'use strict';
  const requests=new Map();
+ const statementCache=new Map();
+ const inflightStatements=new Map();
+ let currentStatementRelease=null;
  const valid=s=>typeof s==='string'&&/^[A-Z0-9&_.-]{1,40}$/.test(s);
  const sha=async raw=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ function abortError(){const e=Error('Request aborted');e.name='AbortError';return e;}
+ function withAbortSignal(promise,signal){
+  if(!signal)return promise;
+  if(signal.aborted)return Promise.reject(abortError());
+  return new Promise((resolve,reject)=>{
+   const onAbort=()=>{signal.removeEventListener('abort',onAbort);reject(abortError());};
+   signal.addEventListener('abort',onAbort,{once:true});
+   promise.then(v=>{signal.removeEventListener('abort',onAbort);resolve(v);},err=>{signal.removeEventListener('abort',onAbort);reject(err);});
+  });
+ }
+ function clearCache(){
+  requests.clear();
+  statementCache.clear();
+  inflightStatements.clear();
+  currentStatementRelease=null;
+ }
+ function isRangeCompatible(range,price,sessionDate){
+  if(!range||!price)return false;
+  const lo=Number(range.low_52w),hi=Number(range.high_52w),close=Number(price.close);
+  if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo<=0||hi<lo||!Number.isFinite(close))return false;
+  if(close<lo||close>hi)return false;
+  if(range.price_as_of&&price.as_of&&range.price_as_of!==price.as_of)return false;
+  if(sessionDate&&price.as_of&&price.as_of!==sessionDate&&range.price_as_of!==price.as_of)return false;
+  return true;
+ }
+ function normalizeSha256(val){
+  if(typeof val!=='string')return '';
+  const cleaned=val.trim().toLowerCase();
+  return /^[a-f0-9]{64}$/.test(cleaned)?cleaned:'';
+ }
+ function safeHttpsUrl(rawUrl){
+  if(typeof rawUrl!=='string'||!rawUrl.trim())return null;
+  try{const parsed=new URL(rawUrl.trim());return parsed.protocol==='https:'&&!parsed.username&&!parsed.password?parsed.href:null;}catch(_){return null;}
+ }
+ function groupFilings(doc){
+  const st=doc?.statements||{};
+  const sectionSpecs=[
+   ['annual_pnl','annual_pnl','Annual results'],
+   ['quarterly','quarterly','Quarterly results'],
+   ['balance_sheet','balance_sheet','Balance sheet'],
+   ['cash_flow','cash_flow','Cash flow']
+  ];
+  const groupsMap=new Map();
+  const auditRank={AUDITED:3,LIMITED_REVIEW:2,UNAUDITED:1,NOT_ASSERTED:0};
+  for(const [key,sectionName,typeLabel] of sectionSpecs){
+   const list=Array.isArray(st[key])?st[key]:[];
+   for(const period of list){
+    const shaHex=normalizeSha256(period?.artifact_sha256);
+    const filingId=typeof period?.filing_id==='string'?period.filing_id.trim():'';
+    if(!shaHex&&!filingId)continue;
+    const sourceTag=String(period.source||period.exchange||'').trim().toUpperCase();
+    const groupKey=shaHex?`sha256:${shaHex}`:sourceTag?
+     `filing:${sourceTag}:${filingId}`:`unscoped:${key}:${groupsMap.size}`;
+    const keyType=shaHex?'artifact_sha256':sourceTag?'scoped_filing_id':'unscoped_reference';
+    let group=groupsMap.get(groupKey);
+    if(!group){
+     group={key:groupKey,keyType,artifactSha256:shaHex||null,filingIds:[],sources:[],sourceUrls:[],scopes:[],
+      auditStatus:period.audit_status||'NOT_ASSERTED',latestPeriodEnd:period.period_end||'',
+      latestKnownAt:period.known_at||period.published_at||'',primarySection:sectionName,
+      primaryScope:period.scope||doc?.default_scope||'CONSOLIDATED',rawOccurrenceCount:0,
+      periodsCovered:[],_seenPeriodSlots:new Set()};
+     groupsMap.set(groupKey,group);
+    }
+    group.rawOccurrenceCount+=1;
+    const slotKey=JSON.stringify([sectionName,period.scope,period.period_start,period.period_end,
+     period.duration_kind,period.basis,period.revision_number]);
+    if(!group._seenPeriodSlots.has(slotKey)){
+     group._seenPeriodSlots.add(slotKey);
+     group.periodsCovered.push({section:sectionName,typeLabel,period_end:period.period_end||'',
+      period_start:period.period_start||null,scope:period.scope||'—',basis:period.basis||'REPORTED',
+      duration_kind:period.duration_kind||null,audit_status:period.audit_status||'NOT_ASSERTED',
+      revision_number:period.revision_number??null});
+    }
+    if(filingId&&!group.filingIds.includes(filingId))group.filingIds.push(filingId);
+    if(sourceTag&&!group.sources.includes(sourceTag))group.sources.push(sourceTag);
+    const verifiedUrl=safeHttpsUrl(period.source_url);
+    if(verifiedUrl&&!group.sourceUrls.includes(verifiedUrl))group.sourceUrls.push(verifiedUrl);
+    if(period.scope&&!group.scopes.includes(period.scope))group.scopes.push(period.scope);
+    const candAudit=period.audit_status||'NOT_ASSERTED';
+    if((auditRank[candAudit]||0)>(auditRank[group.auditStatus]||0))group.auditStatus=candAudit;
+    if((period.period_end||'')>group.latestPeriodEnd){
+     group.latestPeriodEnd=period.period_end||'';
+     group.primarySection=sectionName;
+     if(period.scope)group.primaryScope=period.scope;
+    }
+    const knownAt=period.known_at||period.published_at||'';
+    if(knownAt>group.latestKnownAt)group.latestKnownAt=knownAt;
+   }
+  }
+  const groups=[...groupsMap.values()].map(g=>{
+   g.periodsCovered.sort((a,b)=>(b.period_end||'').localeCompare(a.period_end||'')||a.section.localeCompare(b.section));
+   g.scopes.sort();
+   g.duplicateMirrorCount=Math.max(0,g.rawOccurrenceCount-g.periodsCovered.length);
+   g.distinctPeriods=[...new Set(g.periodsCovered.map(p=>p.period_end).filter(Boolean))];
+   delete g._seenPeriodSlots;
+   return g;
+  });
+  const slotHashes=new Map();
+  for(const g of groups){
+   for(const p of g.periodsCovered){
+    const slot=JSON.stringify([p.section,p.scope,p.period_start,p.period_end,p.duration_kind,p.basis]);
+    if(!slotHashes.has(slot))slotHashes.set(slot,new Set());
+    slotHashes.get(slot).add(g.key);
+   }
+  }
+  for(const g of groups){
+   g.isAmendmentCandidate=g.periodsCovered.some(p=>(slotHashes.get(
+    JSON.stringify([p.section,p.scope,p.period_start,p.period_end,p.duration_kind,p.basis]))?.size||0)>1);
+  }
+  groups.sort((a,b)=>(b.latestKnownAt||b.latestPeriodEnd||'').localeCompare(a.latestKnownAt||a.latestPeriodEnd||'')||
+   (b.latestPeriodEnd||'').localeCompare(a.latestPeriodEnd||'')||a.key.localeCompare(b.key));
+  return groups;
+ }
  const messages={MISSING_CERTIFIED_INPUT:'The required inputs have not been verified yet.',
   UNSUPPORTED_INPUT_CONTRACT:'This measure is awaiting verified calculation inputs.',
   UNSUPPORTED_DOMAIN_SEMANTICS:'A verified calculation for this type of business is not available yet.',
@@ -42,20 +158,38 @@
   if(!requests.has('market'))requests.set('market',fetch('/stocks/market_universe_index_v1.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('Market universe unavailable');const m=await r.json();if(m.count!==m.stocks?.length||new Set(m.stocks.map(x=>x[0])).size!==m.count)throw Error('Invalid market population');return m;}).catch(e=>{requests.delete('market');throw e;}));
   return requests.get('market');
  }
- async function index(){
-  if(!requests.has('index'))requests.set('index',fetch('/financial-statements/index.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('Statement index unavailable');const d=await r.json();if(d.schema_version!=='1.0')throw Error('Unsupported statement release');return d;}).catch(e=>{requests.delete('index');throw e;}));
+ async function index({refresh=false}={}){
+  if(refresh)requests.delete('index');
+  if(!requests.has('index'))requests.set('index',fetch('/financial-statements/index.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('Statement index unavailable');const d=await r.json();if(d.schema_version!=='1.0')throw Error('Unsupported statement release');if(currentStatementRelease&&currentStatementRelease!==d.release_id){statementCache.clear();inflightStatements.clear();requests.delete('valuations');}currentStatementRelease=d.release_id;return d;}).catch(e=>{requests.delete('index');throw e;}));
   return requests.get('index');
  }
- async function statements(symbol){
+ async function statements(symbol,{signal,refresh=false,expectedRelease}={}){
   if(!valid(symbol))throw Error('Invalid company symbol');
-  const i=await index(),entry=i.companies?.[symbol];
+  if(signal?.aborted)throw abortError();
+  const i=await withAbortSignal(index({refresh}),signal);
+  if(expectedRelease&&i.release_id!==expectedRelease)throw Error('Company and statements use different releases. Reload the company page.');
+  const entry=i.companies?.[symbol];
   if(!entry||entry.identity_status!=='RESOLVED'||!/^releases\/FSV1_[a-f0-9]+\/[A-Z0-9&_.-]+\.json$/.test(entry.path))throw Error('No verified company statements');
-  const r=await fetch('/financial-statements/'+entry.path,{cache:'no-cache'});if(!r.ok)throw Error('Statement payload unavailable');
-  const raw=await r.arrayBuffer();if(await sha(raw)!==entry.sha256)throw Error('Statement integrity check failed');
-  const d=JSON.parse(new TextDecoder().decode(raw));
-  if(d.symbol!==symbol||d.release_id!==i.release_id||d.schema_version!=='1.0'||d.identity?.status!=='RESOLVED')throw Error('Statement identity mismatch');
+  const cacheKey=`${i.release_id}:${symbol}`;
+  if(!refresh&&statementCache.has(cacheKey)){
+   const cachedDoc=statementCache.get(cacheKey);
+   if(!cachedDoc.default_scope)notice('financialAvailability','Verified financial statements are not available for this company yet. Current prices remain available.');
+   return {ok:true,cached:true,release_id:i.release_id,json:async()=>cachedDoc};
+  }
+  if(refresh||!inflightStatements.has(cacheKey)){
+   const loader=(async()=>{
+    const r=await fetch('/financial-statements/'+entry.path,{cache:'no-cache'});if(!r.ok)throw Error('Statement payload unavailable');
+    const raw=await r.arrayBuffer();if(await sha(raw)!==entry.sha256)throw Error('Statement integrity check failed');
+    const d=JSON.parse(new TextDecoder().decode(raw));
+    if(d.symbol!==symbol||d.release_id!==i.release_id||d.schema_version!=='1.0'||d.identity?.status!=='RESOLVED')throw Error('Statement identity mismatch');
+    statementCache.set(cacheKey,d);
+    return d;
+   })().finally(()=>{inflightStatements.delete(cacheKey);});
+   inflightStatements.set(cacheKey,loader);
+  }
+  const d=await withAbortSignal(inflightStatements.get(cacheKey),signal);
   if(!d.default_scope)notice('financialAvailability','Verified financial statements are not available for this company yet. Current prices remain available.');
-  return {ok:true,json:async()=>d};
+  return {ok:true,cached:false,release_id:i.release_id,json:async()=>d};
  }
  async function readValuations(){
   let file='/financial-statements/valuation_public_index_v1.json',r=await fetch(file,{cache:'no-cache'});
@@ -141,6 +275,7 @@
    }
   }
   catch(e){if(e.name==='AbortError')throw e;d.candles=[];d.history=null;d.range={};d.metrics={};d.risk_model={};d.history_error=e.message;}
+  d.range_compatible=isRangeCompatible(d.range,d.price,market.as_of);
   try{
    const valuation=await(await valuations()).json(),company=valuation.companies[symbol];
    if(company&&valuation.valuation_date===market.as_of){
@@ -163,6 +298,6 @@
  function error(message){
   let box=document.getElementById('researchDataError');if(!box){box=document.createElement('p');box.id='researchDataError';box.setAttribute('role','alert');box.style.cssText='padding:16px;border:1px solid #a04b24;background:#fff4e7;color:#623314';(document.querySelector('main')||document.body).prepend(box);}box.textContent=message+' — retry by reloading this page. No example values should be used as company data.';
  }
- root.StockerboardData={statements,valuations,stock,priceHistory,error,notice,reasonText,annotateMetrics,initialFinancialView,overlayCurrentFinancials};
- if(typeof module!=='undefined')module.exports={valid,reasonText,initialFinancialView,overlayCurrentFinancials};
+ root.StockerboardData={statements,valuations,stock,priceHistory,error,notice,reasonText,annotateMetrics,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,clearCache};
+ if(typeof module!=='undefined')module.exports={valid,reasonText,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,clearCache};
 })(typeof window!=='undefined'?window:globalThis);

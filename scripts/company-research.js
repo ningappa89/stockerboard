@@ -44,7 +44,8 @@
 
  function card(label,metric,explanation){
   const box=el('article','research-card');box.append(el('h3','',label),el('strong','research-metric',format(metric)));
-  box.append(el('small','research-muted',metric?.period_end?`${metric.period_end} · ${(metric.scope||'').toLowerCase()}`:metric?'Certified Snapshot 2026-10-09':'No certified value in this release'));
+  const snapDate=metric?.price_as_of||metric?.valuation_date||null;
+  box.append(el('small','research-muted',metric?.period_end?`${metric.period_end} · ${(metric.scope||'').toLowerCase()}`:snapDate?`Valuation snapshot ${snapDate}`:'No certified value in this release'));
   if(!available(metric))box.append(el('p','research-muted',metric?.reason?.replaceAll('_',' ').toLowerCase()||'Not reported or not yet certified.'));
   if(explanation){const details=el('details');details.append(el('summary','','How to read this'),el('p','',explanation));box.append(details);}
   return box;
@@ -263,62 +264,33 @@
    el('p','research-muted','Complete lineage of quarterly, TTM and annual audited financial statements included in this verified release.')
   );
 
-  const periods=[];
-  const st=doc.statements||{};
-
-  (st.quarterly_pnl||[]).forEach(p=>{
-   periods.push({
-    date:p.period_end,
-    type:'Quarterly Financial Results',
-    scope:p.scope,
-    basis:p.basis,
-    revenue:p.metrics?.REVENUE_FROM_OPERATIONS?.value,
-    pat:p.metrics?.PROFIT_AFTER_TAX?.value,
-    eps:p.metrics?.EPS_DILUTED?.value||p.metrics?.EPS_BASIC?.value
-   });
-  });
-
-  (st.annual_pnl||[]).forEach(p=>{
-   periods.push({
-    date:p.period_end,
-    type:'Annual Audited Financial Statements',
-    scope:p.scope,
-    basis:p.basis,
-    revenue:p.metrics?.REVENUE_FROM_OPERATIONS?.value,
-    pat:p.metrics?.PROFIT_AFTER_TAX?.value,
-    eps:p.metrics?.EPS_DILUTED?.value||p.metrics?.EPS_BASIC?.value
-   });
-  });
-
-  periods.sort((a,b)=>b.date.localeCompare(a.date));
-
-  const seen=new Set();
-  const deduped=periods.filter(p=>{
-   const key=`${p.date}_${p.type}_${p.scope}`;
-   if(seen.has(key))return false;
-   seen.add(key);
-   return true;
-  });
-
+  const grouped=typeof root.StockerboardData?.groupFilings==='function'?root.StockerboardData.groupFilings(doc):[];
   const tableWrap=el('div','peer-table-responsive');
   const table=el('table','peer-comparison-table filings-table');
   const thead=el('thead');
   const trh=el('tr');
-  ['Filing Period','Statement / Filing Type','Scope','Basis','Revenue (TTM/Qtr)','PAT','Diluted EPS'].forEach(c=>trh.append(el('th','',c)));
+  ['Latest Period','Covered Statements & Periods','Scopes','Audit Status','Provenance & Evidence'].forEach(c=>trh.append(el('th','',c)));
   thead.append(trh);
   table.append(thead);
 
   const tbody=el('tbody');
-  deduped.slice(0,16).forEach(p=>{
+  grouped.forEach(g=>{
    const tr=el('tr');
+   const labels=[...new Set(g.periodsCovered.map(p=>`${p.typeLabel} (${p.period_end})`))];
+   const coveredTd=el('td','',labels.slice(0,3).join(' · ')+(labels.length>3?` +${labels.length-3} more`:''));
+   const link=document.createElement('a');
+   link.href=`/${pages.financials}?symbol=${encodeURIComponent(symbol)}`;
+   link.textContent=' View in Financials →';
+   coveredTd.append(link);
+   const prov=el('td','');
+   prov.append(el('code','',g.artifactSha256?`${g.artifactSha256.slice(0,12)}…`:(g.filingIds[0]||g.key)));
+   if(g.sourceUrls.length){const a=el('a','',' Open source');a.href=g.sourceUrls[0];a.target='_blank';a.rel='noopener noreferrer';prov.append(a);}
    tr.append(
-    el('td','filing-td-date',p.date),
-    el('td','filing-td-type',p.type),
-    el('td','',p.scope?p.scope.toLowerCase():'—'),
-    el('td','',el('span','filing-basis-pill',p.basis||'REPORTED')),
-    el('td','peer-td-num',Number.isFinite(p.revenue)?`₹${(p.revenue/1e7).toLocaleString('en-IN',{maximumFractionDigits:1})} Cr`:'—'),
-    el('td','peer-td-num',Number.isFinite(p.pat)?`₹${(p.pat/1e7).toLocaleString('en-IN',{maximumFractionDigits:1})} Cr`:'—'),
-    el('td','peer-td-num',Number.isFinite(p.eps)?`₹${p.eps.toFixed(2)}`:'—')
+    el('td','filing-td-date',g.latestPeriodEnd+(g.isAmendmentCandidate?' (Revision)':'')),
+    coveredTd,
+    el('td','',g.scopes.join(', ')||'—'),
+    el('td','',{AUDITED:'Audited',UNAUDITED:'Unaudited',LIMITED_REVIEW:'Limited review'}[g.auditStatus]||'Not stated'),
+    prov
    );
    tbody.append(tr);
   });
@@ -727,16 +699,25 @@
 
    setupWatchlist(symbol);
 
-   const doc=await readStatements(symbol,fetch,async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join(''));
+   const doc=typeof root.StockerboardData?.statements==='function'
+    ? await (await root.StockerboardData.statements(symbol)).json()
+    : await readStatements(symbol,fetch,async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join(''));
 
    hydrateHeroAndDossier(symbol,row,doc);
 
-   let valDoc=null,valUniverse=null;
+   let valDoc=null,valUniverse=null,valSession=null;
    try{
-    const vr=await fetch('/financial-statements/valuation_gold_export.json');
-    if(vr.ok){
-     const vd=await vr.json();
+    let vd=null;
+    if(typeof root.StockerboardData?.valuations==='function'){
+     const vr=await root.StockerboardData.valuations();
+     vd=await vr.json();
+    }else{
+     const vr=await fetch('/financial-statements/valuation_public_index_v1.json',{cache:'no-cache'});
+     if(vr.ok)vd=await vr.json();
+    }
+    if(vd?.companies){
      valUniverse=vd.companies||{};
+     valSession=vd.valuation_date||null;
      valDoc=valUniverse[symbol]||null;
     }
    }catch(_){}
@@ -744,10 +725,15 @@
    let finUniverse=null;
    if(view==='peers'){
     try{
-     const fr=await fetch('/stocks/financial_index_v1.json');
+     const fr=await fetch('/stocks/financial_index_v1.json',{cache:'no-cache'});
      if(fr.ok){
       const fd=await fr.json();
-      finUniverse=fd.stocks||{};
+      const rawFin=fd.stocks||{};
+      if(valUniverse&&typeof root.StockerboardData?.overlayCurrentFinancials==='function'&&valSession){
+       finUniverse=root.StockerboardData.overlayCurrentFinancials(rawFin,{valuation_date:valSession,coverage_complete:true,companies:valUniverse},valSession);
+      }else{
+       finUniverse=rawFin;
+      }
      }
     }catch(_){}
    }

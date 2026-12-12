@@ -59,19 +59,42 @@
   const visibleFamilies=Object.entries(families).filter(([key])=>key==='shareholding'?(doc.statements[key]||[]).some(p=>Object.values(p.metrics).some(c=>c.status==='AVAILABLE')):key==='banking'?String(doc.financial_domain||'').startsWith('BANK')||(doc.statements[key]||[]).some(p=>Object.values(p.metrics).some(c=>c.status==='AVAILABLE')):true);
   visibleFamilies.forEach(([key,label],i)=>{const b=node('button','',label);b.type='button';b.id=host.id+'-fs-tab-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls',host.id+'-fs-panel');b.onclick=()=>{selected=key;draw();};b.onkeydown=e=>{let target;if(e.key==='ArrowRight')target=(i+1)%buttons.length;if(e.key==='ArrowLeft')target=(i-1+buttons.length)%buttons.length;if(e.key==='Home')target=0;if(e.key==='End')target=buttons.length-1;if(target!==undefined){e.preventDefault();buttons[target][1].click();buttons[target][1].focus();}};buttons.push([key,b]);tabs.append(b);});
   panel.id=host.id+'-fs-panel';scope.onchange=draw;download.onclick=()=>{const blob=new Blob([csvFor(doc,selected,scope.value)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=doc.symbol+'-'+selected+'-'+scope.value+'.csv';a.click();URL.revokeObjectURL(url);};
+  host._selectView=({statement,scope:targetScope}={})=>{
+   if(targetScope&&scopes.includes(targetScope))scope.value=targetScope;
+   if(statement&&visibleFamilies.some(([k])=>k===statement))selected=statement;
+   draw();
+  };
   host.append(title,intro,controls,growth,tabs,panel);draw();
  }
- async function load(host,symbol){
-  const request=(host._request||0)+1;host._request=request;host.dataset.symbol=symbol;host.replaceChildren(node('p','fs-empty','Loading financial statements…'));
-  try{const index=await getIndex();if(index.schema_version!=='1.0')throw Error('This financial statement format is unsupported.');const item=index.companies[symbol];if(!item)throw Error('No verified statements are available for this company.');
-   if(!/^releases\/FSV1_[a-f0-9]+\/[A-Z0-9&_.-]+\.json$/.test(item.path))throw Error('Invalid statement path.');
-   const response=await fetch('/financial-statements/'+item.path);if(!response.ok)throw Error('The financial statement file could not load.');const raw=await response.arrayBuffer();
-   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==item.sha256)throw Error('Financial statement integrity check failed.');
-   const doc=JSON.parse(new TextDecoder().decode(raw));if(doc.schema_version!=='1.0')throw Error('This financial statement format is unsupported.');if(doc.symbol!==symbol||doc.release_id!==index.release_id)throw Error('Financial statement identity check failed.');if(host._request!==request)return;render(host,doc);
-  }catch(error){if(host._request!==request)return;host.replaceChildren(node('p','fs-empty',error.message));const retry=node('button','fs-download','Retry');retry.onclick=()=>load(host,symbol);host.append(retry);}
+ async function load(host,symbol,{refresh=false,selectView=null}={}){
+  const request=(host._request||0)+1;host._request=request;host.dataset.symbol=symbol;
+  if(host._abortController){try{host._abortController.abort();}catch(_){}}
+  const controller=typeof AbortController!=='undefined'?new AbortController():null;
+  host._abortController=controller;
+  host.replaceChildren(node('p','fs-empty','Loading financial statements…'));
+  try{
+   let doc;
+   if(typeof root.StockerboardData?.statements==='function'){
+    const company=host.closest?.('[data-research-company]');
+    doc=await(await root.StockerboardData.statements(symbol,{
+     signal:controller?.signal,refresh,expectedRelease:company?.dataset.statementRelease,
+    })).json();
+   }else{
+    const index=await getIndex();if(index.schema_version!=='1.0')throw Error('This financial statement format is unsupported.');const item=index.companies[symbol];if(!item)throw Error('No verified statements are available for this company.');
+    if(!/^releases\/FSV1_[a-f0-9]+\/[A-Z0-9&_.-]+\.json$/.test(item.path))throw Error('Invalid statement path.');
+    const response=await fetch('/financial-statements/'+item.path);if(!response.ok)throw Error('The financial statement file could not load.');const raw=await response.arrayBuffer();
+    const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(x=>x.toString(16).padStart(2,'0')).join('');if(hash!==item.sha256)throw Error('Financial statement integrity check failed.');
+    doc=JSON.parse(new TextDecoder().decode(raw));if(doc.schema_version!=='1.0')throw Error('This financial statement format is unsupported.');if(doc.symbol!==symbol||doc.release_id!==index.release_id)throw Error('Financial statement identity check failed.');
+   }
+   if(host._request!==request||host.dataset.symbol!==symbol)return;
+   render(host,doc);
+   const view=host._pendingView||selectView;
+   delete host._pendingView;
+   if(view&&typeof host._selectView==='function')host._selectView(view);
+  }catch(error){if(error?.name==='AbortError'||host._request!==request||host.dataset.symbol!==symbol)return;host.replaceChildren(node('p','fs-empty',error.message));const retry=node('button','fs-download','Retry financials');retry.type='button';retry.onclick=()=>load(host,symbol,{refresh:true,selectView});host.append(retry);}
  }
- root.StockerboardStatements={render};
+ root.StockerboardStatements={render,load};
  root.loadFinancialStatements=(symbol)=>{const host=document.getElementById('dossierFinancialStatements');if(host)load(host,symbol);};
- function init(){const initial=location.hash.match(/^#stock\/([^/]+)$/);if(initial)root.loadFinancialStatements(decodeURIComponent(initial[1]));document.querySelectorAll('[data-financial-statements]').forEach((host,i)=>{if(!host.id)host.id='companyFinancialStatements'+i;if(host.dataset.symbol)load(host,host.dataset.symbol);});}
+ function init(){const initial=location.hash.match(/^#stock\/([^/]+)$/);if(initial)root.loadFinancialStatements(decodeURIComponent(initial[1]));document.querySelectorAll('[data-financial-statements]').forEach((host,i)=>{if(!host.id)host.id='companyFinancialStatements'+i;if(host.dataset.symbol&&!host.closest?.('[data-research-panel="financials"]'))load(host,host.dataset.symbol);});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })(typeof window!=='undefined'?window:globalThis);

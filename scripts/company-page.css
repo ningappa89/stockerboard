@@ -185,6 +185,7 @@ h1 {
 .hero-range-track { height: 8px; border-radius: 10px; background: var(--surface-elevated); margin: 14px 7px 10px; position: relative; }
 .hero-range-pin { position: absolute; top: 50%; width: 15px; height: 15px; border-radius: 50%; background: var(--accent);
     border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--accent); transform: translate(-50%, -50%); }
+.hero-range-pin.is-suppressed { display: none; }
 .hero-range-bounds { font-size: .82rem; color: var(--text-muted); }
 .hero-range-bounds strong { color: var(--text-primary); font-weight: 600; }
 .hero-range-note { margin-top: 9px; font-size: .76rem; color: var(--text-muted); }
