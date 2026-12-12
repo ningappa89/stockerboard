@@ -43,8 +43,8 @@
   border: 1px solid var(--border-subtle, #cbd5e1);
   color: inherit;
   border-radius: 6px;
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 4px 10px;
   cursor: pointer;
 }
@@ -140,7 +140,7 @@
 .sb-pr-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .sb-pr-btn-primary, .sb-pr-btn-secondary, .sb-pr-btn-danger, .sb-pr-menu-btn {
   border-radius: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 7px 12px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -220,3 +220,21 @@
   .sb-pr-list-item { flex-direction: column; align-items: flex-start; }
 }
 .sb-pr-btn-secondary[hidden], .sb-pr-menu-btn[hidden], #userDropdown [hidden] { display: none !important; }
+.sb-pr-inline-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  color: #9f1239;
+  font-size: 0.82rem;
+}
+[data-theme="dark"] .sb-pr-inline-feedback {
+  background: rgba(190, 18, 60, 0.22);
+  border-color: rgba(244, 63, 94, 0.45);
+  color: #fecdd3;
+}

@@ -238,16 +238,17 @@
   }
   return result;
  }
- async function priceHistory(symbol,expectedDate,{signal}={}){
+ async function priceHistory(symbol,expectedDate,{signal,refresh=false}={}){
   if(!valid(symbol))throw Error('Invalid company symbol');
+  if(refresh){requests.delete('market');requests.delete('history');}
   const market=await marketIndex(),row=market.stocks.find(x=>x[0]===symbol);
   if(!row||(expectedDate&&expectedDate!==row[6]))throw Error('Price history does not match this page’s quote');
   if(!requests.has('history'))requests.set('history',fetch('/price-history/index.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('Price history is not published');return r.json();}).catch(e=>{requests.delete('history');throw e;}));
   const i=await requests.get('history'),entry=i.companies?.[symbol];
-  if(i.contract!=='PRICE_HISTORY_V1'||i.as_of!==market.as_of||entry?.status!=='AVAILABLE')throw Error('No matching published price history');
+  if(i.contract!=='PRICE_HISTORY_V1'||i.as_of!==market.as_of||entry?.status!=='AVAILABLE'){requests.delete('history');throw Error('No matching published price history');}
   if(entry.path!==`price-history/releases/${i.release_id}/${symbol}.json`||!/^PHV1_[a-f0-9]{24}$/.test(i.release_id))throw Error('Invalid price history path');
-  const r=await fetch('/'+entry.path,{cache:'no-cache',signal});if(!r.ok)throw Error('Price series unavailable');const raw=await r.arrayBuffer();
-  if(await sha(raw)!==entry.sha256)throw Error('Price history integrity check failed');
+  const r=await fetch('/'+entry.path,{cache:'no-cache',signal});if(!r.ok){requests.delete('history');throw Error('Price series unavailable');}const raw=await r.arrayBuffer();
+  if(await sha(raw)!==entry.sha256){requests.delete('history');throw Error('Price history integrity check failed');}
   const h=JSON.parse(new TextDecoder().decode(raw));
   if(h.contract!=='PRICE_HISTORY_V1'||!Array.isArray(h.candles)||h.symbol!==symbol||h.release_id!==i.release_id||h.candles.length!==entry.count||h.candles.length<2)throw Error('Price series identity mismatch');
   let previous='';for(const c of h.candles){if(!/^\d{4}-\d{2}-\d{2}$/.test(c.time)||c.time<=previous||!Number.isFinite(c.close)||c.close<=0)throw Error('Invalid price series');previous=c.time;}

@@ -113,7 +113,7 @@ if (typeof window !== 'undefined') window.loadFilingsTable = async function(symb
                 const jump = document.createElement('button');
                 jump.type = 'button';
                 jump.textContent = 'View in Financials →';
-                jump.style.cssText = 'margin-top:4px;background:none;border:none;padding:0;color:var(--accent);font-size:0.78rem;cursor:pointer;font-weight:600;';
+                jump.style.cssText = 'margin-top:4px;background:none;border:none;padding:8px 0;min-height:44px;display:inline-flex;align-items:center;color:var(--accent);font-size:0.78rem;cursor:pointer;font-weight:600;';
                 jump.onclick = () => window.StockerboardCompanyTabs.openTab('financials', {
                     statement: group.primarySection,
                     scope: group.primaryScope
@@ -148,7 +148,7 @@ if (typeof window !== 'undefined') window.loadFilingsTable = async function(symb
             details.style.marginTop = '4px';
             const sum = document.createElement('summary');
             sum.textContent = `Provenance (${group.periodsCovered.length} covered periods` + (group.duplicateMirrorCount ? `, ${group.duplicateMirrorCount} mirror entries` : '') + ')';
-            sum.style.cssText = 'cursor:pointer;font-size:0.75rem;color:var(--text-muted);';
+            sum.style.cssText = 'cursor:pointer;font-size:0.75rem;color:var(--text-muted);min-height:44px;display:inline-flex;align-items:center;';
             details.appendChild(sum);
             const meta = document.createElement('div');
             meta.style.cssText = 'font-size:0.75rem;color:var(--text-muted);margin-top:4px;';
@@ -164,12 +164,13 @@ if (typeof window !== 'undefined') window.loadFilingsTable = async function(symb
         }
     } catch (error) {
         if (error?.name === 'AbortError' || token !== filingsRequestToken) return;
-        status.textContent = 'Filing evidence is unavailable.';
+        const releaseMismatch = /different releases|reload/i.test(error?.message || '');
+        status.textContent = releaseMismatch ? error.message : 'Filing evidence is unavailable.';
         const retry = document.createElement('button');
         retry.type = 'button';
-        retry.textContent = 'Retry Filings';
+        retry.textContent = releaseMismatch ? 'Reload page' : 'Retry Filings';
         retry.className = 'fs-download';
-        retry.onclick = () => window.loadFilingsTable(symbol, { refresh: true });
+        retry.onclick = () => releaseMismatch ? window.location.reload() : window.loadFilingsTable(symbol, { refresh: true });
         tbody.replaceChildren();
         const rRow = tbody.insertRow();
         const rCell = rRow.insertCell();
@@ -184,12 +185,12 @@ let currentTimeframe = '1Y';
 let currentPlotCoords = [];
 let chartAbortController = null;
 
-async function loadPriceHistory(symbol) {
+async function loadPriceHistory(symbol, { refresh = false } = {}) {
     if (chartAbortController) { try { chartAbortController.abort(); } catch (_) {} }
     chartAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
     try {
         const expectedDate = document.getElementById('companyMarketDate').dataset.asOf;
-        const data = await StockerboardData.priceHistory(symbol, expectedDate, { signal: chartAbortController?.signal });
+        const data = await StockerboardData.priceHistory(symbol, expectedDate, { signal: chartAbortController?.signal, refresh });
         if (data.candles && data.candles.length > 1) {
             const quote = document.getElementById('companyMarketPrice')?.textContent?.replace(/[₹,\s]/g, '');
             if (quote && Number.isFinite(Number(quote)) && Math.abs(data.candles.at(-1).close - Number(quote)) > 0.011) {
@@ -209,15 +210,15 @@ async function loadPriceHistory(symbol) {
         if (error?.name === 'AbortError') return;
         const note = document.getElementById('chartFootnote');
         if (note) {
+            const mismatch = error?.code === 'QUOTE_MISMATCH' || /does not match/i.test(error?.message || '');
             note.replaceChildren(document.createTextNode(
-                error?.code === 'QUOTE_MISMATCH'
-                    ? error.message + ' ' : 'Certified price history is unavailable. ',
+                mismatch ? error.message + ' ' : 'Certified price history is unavailable. ',
             ));
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.textContent = 'Retry Chart';
+            btn.textContent = mismatch ? 'Reload page' : 'Retry Chart';
             btn.className = 'fs-download';
-            btn.onclick = () => loadPriceHistory(symbol);
+            btn.onclick = () => mismatch ? window.location.reload() : loadPriceHistory(symbol, { refresh: true });
             note.appendChild(btn);
         }
         document.querySelectorAll('.time-btn').forEach(button => { button.disabled = true; });
@@ -336,6 +337,7 @@ function initChartHover(svg, minX, maxX) {
     box.tabIndex = 0;
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', 'Price chart. Tap a point or use the arrow keys to inspect closes. Home and End jump to the first and last close.');
+    if (document.getElementById('chartFootnote')) box.setAttribute('aria-describedby', 'chartFootnote');
     let live = document.getElementById('chartKeyboardStatus');
     if (!live) {
         live = document.createElement('span');
@@ -383,7 +385,7 @@ function initChartHover(svg, minX, maxX) {
         }
         showPoint(best, announce);
     };
-    box.onpointermove = inspectPointer;
+    box.onpointermove = event => inspectPointer(event, false);
     box.onpointerdown = event => inspectPointer(event, event.pointerType === 'touch');
     box.onpointerleave = event => {
         if (event.pointerType !== 'touch') hidePoint();
@@ -392,6 +394,7 @@ function initChartHover(svg, minX, maxX) {
     box.onblur = hidePoint;
     box.onkeydown = (event) => {
         const last = currentPlotCoords.length - 1;
+        if (last < 0) return;
         const next = {ArrowLeft: pointIndex - 1, ArrowRight: pointIndex + 1, Home: 0, End: last}[event.key];
         if (next === undefined) return;
         event.preventDefault();
@@ -416,6 +419,15 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
                 renderChart(currentTimeframe);
             }
         }).observe(chartBox);
+    }
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('orientationchange', () => {
+            if (typeof requestAnimationFrame === 'function') {
+                requestAnimationFrame(() => renderChart(currentTimeframe));
+            } else {
+                renderChart(currentTimeframe);
+            }
+        });
     }
     loadCompanyValuation(symbol);
 });

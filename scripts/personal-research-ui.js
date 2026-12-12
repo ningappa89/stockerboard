@@ -261,7 +261,17 @@
                 className: 'sb-pr-btn-secondary',
                 'aria-label': `Remove ${item.symbol} from watchlist`,
                 onClick: async () => {
-                    if (Account) await Account.toggleWatchlistSymbol(item.symbol);
+                    if (!Account) return;
+                    const res = await Account.toggleWatchlistSymbol(item.symbol);
+                    if (res && !res.ok) {
+                        renderWatchlistFailure(body, res, async () => {
+                            const retryRes = await Account.toggleWatchlistSymbol(item.symbol);
+                            if (retryRes && !retryRes.ok) renderWatchlistFailure(body, retryRes, null, 'sbDrawerWatchlistFeedback');
+                            else clearWatchlistFeedback('sbDrawerWatchlistFeedback');
+                        }, 'sbDrawerWatchlistFeedback');
+                    } else {
+                        clearWatchlistFeedback('sbDrawerWatchlistFeedback');
+                    }
                 },
             }, 'Remove');
             li.append(info, removeBtn);
@@ -983,6 +993,8 @@
                 _editingNote = null;
                 _formMessage = '';
                 _noticeChecked = false;
+                clearWatchlistFeedback();
+                clearWatchlistFeedback('sbDrawerWatchlistFeedback');
             }
             syncCompanyButtons(snap);
             syncHeaderControls(snap);
@@ -1000,10 +1012,16 @@
             btnWl.onclick = async () => {
                 const sym = getCurrentCompanySymbol();
                 if (!sym) return;
+                clearWatchlistFeedback();
                 const res = await Account.toggleWatchlistSymbol(sym);
-                if (!res.ok && res.code === 'GUEST_LIMIT_REACHED') {
-                    if (typeof root.openWatchlistLimitModal === 'function') root.openWatchlistLimitModal(sym);
-                    else openDrawer('watchlist');
+                if (res && !res.ok) {
+                    if (res.code === 'GUEST_LIMIT_REACHED') {
+                        if (typeof root.openWatchlistLimitModal === 'function') root.openWatchlistLimitModal(sym);
+                        else openDrawer('watchlist');
+                    } else {
+                        const host = btnWl.closest?.('.hero-action-buttons') || btnWl.parentElement;
+                        renderWatchlistFailure(host, res, () => btnWl.onclick(), 'sbWatchlistFeedback');
+                    }
                 }
             };
         }
@@ -1044,6 +1062,36 @@
             dropdown.insertBefore(makeItem('sbMenuWatchlistBtn', 'Watchlist', 'watchlist'), signoutBtn);
             dropdown.insertBefore(makeItem('sbMenuNotesBtn', 'Private notes', 'notes'), signoutBtn);
             dropdown.insertBefore(makeItem('sbMenuSettingsBtn', 'Settings / Export / Delete', 'settings'), signoutBtn);
+        }
+    }
+
+    function clearWatchlistFeedback(feedbackId = 'sbWatchlistFeedback') {
+        if (typeof document === 'undefined') return;
+        document.getElementById(feedbackId)?.remove();
+    }
+
+    function renderWatchlistFailure(container, res, retryFn, feedbackId = 'sbWatchlistFeedback') {
+        if (!container || typeof document === 'undefined') return;
+        clearWatchlistFeedback(feedbackId);
+        const detail = res?.message || res?.code || 'OFFLINE_OR_UNAVAILABLE';
+        const retryBtn = el('button', {
+            type: 'button',
+            className: 'sb-pr-btn-secondary',
+            onClick: async () => {
+                clearWatchlistFeedback(feedbackId);
+                if (typeof retryFn === 'function') return await retryFn();
+            },
+        }, 'Retry');
+        const box = el('div', {
+            id: feedbackId,
+            className: 'sb-pr-inline-feedback',
+            role: 'alert',
+        }, `Watchlist update failed (${detail}). Saved state unchanged. `);
+        box.append(retryBtn);
+        if (container.classList?.contains('hero-action-buttons') && typeof container.after === 'function') {
+            container.after(box);
+        } else {
+            container.prepend(box);
         }
     }
 

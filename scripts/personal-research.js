@@ -2018,8 +2018,25 @@
         }
     }
 
+    function deduplicateCanonicalSymbols(symbols) {
+        const deduped = [];
+        const seenCompanies = new Set();
+        const seenSymbols = new Set();
+        for (const raw of Array.isArray(symbols) ? symbols : []) {
+            const sym = Contract.normalizeSymbol(raw);
+            if (!Contract.isValidSymbol(sym) || seenSymbols.has(sym)) continue;
+            const resolved = resolveSymbolIdentity(sym);
+            const canonicalKey = resolved.companyId ? `C:${resolved.companyId}` : null;
+            if (canonicalKey && seenCompanies.has(canonicalKey)) continue;
+            seenSymbols.add(sym);
+            if (canonicalKey) seenCompanies.add(canonicalKey);
+            deduped.push(sym);
+        }
+        return deduped;
+    }
+
     function saveBrowserWatchlist(symbols) {
-        const result = Storage.writeOwnerBrowserWatchlist(_state.user.uid, symbols, _localStorageRef);
+        const result = Storage.writeOwnerBrowserWatchlist(_state.user.uid, deduplicateCanonicalSymbols(symbols), _localStorageRef);
         if (result.ok) {
             _state.watchlist = result.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) }));
             _state.lastError = null;
