@@ -26,7 +26,7 @@
  }
  function render(host,doc){
   host.replaceChildren();const title=node('h2','','Financial statements'),intro=node('p','fs-intro','Reported financials and promoted metrics. Money in ₹ crore; EPS in ₹ per share. Each section retains its own reporting dates.');
-  const controls=node('div','fs-controls'),scopeLabel=node('label','','Reporting scope '),scope=node('select');scope.setAttribute('aria-label','Financial statement reporting scope');
+  const controls=node('div','fs-controls'),scopeLabel=node('label','','Reporting scope '),scope=node('select');scope.id=host.id+'-scope';scope.name='scope';scope.setAttribute('aria-label','Financial statement reporting scope');
   const scopes=[...new Set(Object.values(doc.statements).flat().map(p=>p.scope))];
   for(const value of scopes){const option=node('option','',value==='CONSOLIDATED'?'Consolidated':'Standalone');option.value=value;scope.append(option);}scope.value=doc.default_scope||scopes[0]||'';
   if(!scopes.length){const option=node('option','','No verified reporting scope');option.value='';scope.append(option);scope.disabled=true;}
