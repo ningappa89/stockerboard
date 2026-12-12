@@ -5,6 +5,13 @@ function toggleTheme() {
     html.setAttribute('data-theme', next);
     localStorage.setItem('stockerboard_theme', next);
 }
+function formatMarketDate(date) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(date)
+        ? new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+        })
+        : date;
+}
 async function loadCompanyValuation(symbol) {
     const statuses = document.querySelectorAll('[data-valuation-release]');
     try {
@@ -24,12 +31,12 @@ async function loadCompanyValuation(symbol) {
                 node.textContent = StockerboardData.reasonText(metric);
                 continue;
             }
-            node.textContent = [metric.price_as_of && `Price ${metric.price_as_of}`,
-                metric.financial_period_end && `Period ended ${metric.financial_period_end}`,
+            node.textContent = [metric.price_as_of && `Price ${formatMarketDate(metric.price_as_of)}`,
+                metric.financial_period_end && `Period ended ${formatMarketDate(metric.financial_period_end)}`,
                 metric.period_basis && (metric.period_basis === 'TTM' ? 'TTM' : metric.period_basis === 'ANNUAL' ? 'Annual' : metric.period_basis === 'POINT_IN_TIME' ? 'Point-in-time' : metric.period_basis.toLowerCase()),
                 metric.scope && metric.scope.toLowerCase()].filter(Boolean).join(' · ');
         }
-        statuses.forEach(node => { node.textContent = `Valuation release · ${company.valuation_date}`; });
+        statuses.forEach(node => { node.textContent = `Valuation release · ${formatMarketDate(company.valuation_date)}`; });
         window.StockerboardAnalytics?.track('company_opened', { symbol, entry_route: 'company' });
     } catch (error) {
         statuses.forEach(node => {
@@ -184,6 +191,12 @@ async function loadPriceHistory(symbol) {
         const expectedDate = document.getElementById('companyMarketDate').dataset.asOf;
         const data = await StockerboardData.priceHistory(symbol, expectedDate, { signal: chartAbortController?.signal });
         if (data.candles && data.candles.length > 1) {
+            const quote = document.getElementById('companyMarketPrice')?.textContent?.replace(/[₹,\s]/g, '');
+            if (quote && Number.isFinite(Number(quote)) && Math.abs(data.candles.at(-1).close - Number(quote)) > 0.011) {
+                const error = new Error('The chart and the selected company quote differ. Reload the company page.');
+                error.code = 'QUOTE_MISMATCH';
+                throw error;
+            }
             allCandles = data.candles;
             document.querySelectorAll('.time-btn').forEach(b => b.disabled = false);
             renderChart(currentTimeframe);
@@ -196,7 +209,10 @@ async function loadPriceHistory(symbol) {
         if (error?.name === 'AbortError') return;
         const note = document.getElementById('chartFootnote');
         if (note) {
-            note.replaceChildren(document.createTextNode('Certified price history is unavailable. '));
+            note.replaceChildren(document.createTextNode(
+                error?.code === 'QUOTE_MISMATCH'
+                    ? error.message + ' ' : 'Certified price history is unavailable. ',
+            ));
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.textContent = 'Retry Chart';
@@ -317,26 +333,28 @@ function initChartHover(svg, minX, maxX) {
     const hoverLine = document.getElementById('hoverLine');
     const hoverPin = document.getElementById('hoverPin');
     if (!box || !tooltip || !hoverLine || !hoverPin) return;
+    box.tabIndex = 0;
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Price chart. Tap a point or use the arrow keys to inspect closes. Home and End jump to the first and last close.');
+    let live = document.getElementById('chartKeyboardStatus');
+    if (!live) {
+        live = document.createElement('span');
+        live.id = 'chartKeyboardStatus';
+        live.className = 'chart-keyboard-status';
+        live.setAttribute('role', 'status');
+        box.after(live);
+    }
+    let pointIndex = currentPlotCoords.length - 1;
 
-    const showPoint = (e) => {
-        if (!currentPlotCoords || currentPlotCoords.length === 0) return;
-        const rect = svg.getBoundingClientRect();
-        const mouseX = ((e.clientX - rect.left) / rect.width) * svg.viewBox.baseVal.width;
-        if (mouseX < minX || mouseX > maxX) {
-            tooltip.style.display = 'none';
-            hoverLine.setAttribute('opacity', '0');
-            hoverPin.setAttribute('opacity', '0');
-            return;
-        }
-        let closest = currentPlotCoords[0];
-        let minDist = Math.abs(currentPlotCoords[0].x - mouseX);
-        for (let i = 1; i < currentPlotCoords.length; i++) {
-            const dist = Math.abs(currentPlotCoords[i].x - mouseX);
-            if (dist < minDist) {
-                minDist = dist;
-                closest = currentPlotCoords[i];
-            }
-        }
+    const hidePoint = () => {
+        tooltip.style.display = 'none';
+        hoverLine.setAttribute('opacity', '0');
+        hoverPin.setAttribute('opacity', '0');
+    };
+    const showPoint = (index, announce = false) => {
+        const closest = currentPlotCoords[index];
+        if (!closest) return;
+        pointIndex = index;
         hoverLine.setAttribute('x1', closest.x);
         hoverLine.setAttribute('x2', closest.x);
         hoverLine.setAttribute('opacity', '1');
@@ -345,20 +363,41 @@ function initChartHover(svg, minX, maxX) {
         hoverPin.setAttribute('opacity', '1');
 
         const dObj = new Date(closest.time);
-        const dateStr = dObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-        tooltip.innerText = `₹${closest.price.toFixed(2)} · ${dateStr}`;
+        const dateStr = dObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
+        const price = closest.price.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        tooltip.textContent = `₹${price} · ${dateStr}`;
+        if (announce) live.textContent = `Closing price ₹${price} on ${dateStr}`;
         tooltip.style.display = 'block';
-        const boxX = (closest.x / svg.viewBox.baseVal.width) * rect.width;
-        tooltip.style.left = Math.max(4, Math.min(boxX + 10, rect.width - tooltip.offsetWidth - 4)) + 'px';
+        const width = svg.getBoundingClientRect().width;
+        const boxX = (closest.x / svg.viewBox.baseVal.width) * width;
+        tooltip.style.left = Math.max(4, Math.min(boxX + 10, width - tooltip.offsetWidth - 4)) + 'px';
         tooltip.style.top = '12px';
     };
-    box.onpointermove = showPoint;
-    box.onpointerdown = showPoint;
-    box.onpointerleave = () => {
-        tooltip.style.display = 'none';
-        hoverLine.setAttribute('opacity', '0');
-        hoverPin.setAttribute('opacity', '0');
+    const inspectPointer = (event, announce = false) => {
+        const rect = svg.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * svg.viewBox.baseVal.width;
+        if (x < minX || x > maxX) return hidePoint();
+        let best = 0;
+        for (let i = 1; i < currentPlotCoords.length; i++) {
+            if (Math.abs(currentPlotCoords[i].x - x) < Math.abs(currentPlotCoords[best].x - x)) best = i;
+        }
+        showPoint(best, announce);
     };
+    box.onpointermove = inspectPointer;
+    box.onpointerdown = event => inspectPointer(event, event.pointerType === 'touch');
+    box.onpointerleave = event => {
+        if (event.pointerType !== 'touch') hidePoint();
+    };
+    box.onpointercancel = hidePoint;
+    box.onblur = hidePoint;
+    box.onkeydown = (event) => {
+        const last = currentPlotCoords.length - 1;
+        const next = {ArrowLeft: pointIndex - 1, ArrowRight: pointIndex + 1, Home: 0, End: last}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        showPoint(Math.max(0, Math.min(next, last)), true);
+    };
+    hidePoint();
 }
 
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {

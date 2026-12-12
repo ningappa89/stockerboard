@@ -893,6 +893,7 @@
             btnWl.classList.toggle('active', watched);
             btnWl.classList.toggle('in-watchlist', watched);
             btnWl.setAttribute('aria-pressed', String(watched));
+            btnWl.setAttribute('aria-label', watched ? 'Saved — remove from watchlist' : 'Watchlist — add company');
         }
     }
 

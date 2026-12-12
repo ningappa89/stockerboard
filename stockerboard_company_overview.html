@@ -694,9 +694,9 @@
       .id-right { width: 100%; justify-content: space-between; }
     }
   </style>
-<script src="/scripts/research-data.js?v=99c25cec6ec4"></script>
+<script src="/scripts/research-data.js?v=336b99ecc8b0"></script>
 <script defer src="/scripts/company-routes.js?v=9ffaefb7f571"></script>
-<link rel="stylesheet" href="/scripts/personal-research.css?v=55c6a53cbd5c"><script defer src="/scripts/personal-research-contract.js?v=92d0974ac089"></script><script defer src="/scripts/personal-research-storage.js?v=b3f0b73b8b3c"></script><script defer src="/scripts/personal-research-firebase.js?v=20d5eaa80431"></script><script defer src="/scripts/personal-research.js?v=7f28b2ab43b3"></script><script defer src="/scripts/personal-research-ui.js?v=8f1deb30b4e1"></script><script defer src="/scripts/personal-research-bootstrap.js?v=fa9bd0228f3a"></script><script defer src="/scripts/analytics.js?v=71177ad86897" data-config-sha256="78dccc89f20ecae6ef1387a33a0f851184dfb6af41125d9f941d5fd8d1363b35"></script></head>
+<link rel="stylesheet" href="/scripts/personal-research.css?v=55c6a53cbd5c"><script defer src="/scripts/personal-research-contract.js?v=92d0974ac089"></script><script defer src="/scripts/personal-research-storage.js?v=b3f0b73b8b3c"></script><script defer src="/scripts/personal-research-firebase.js?v=20d5eaa80431"></script><script defer src="/scripts/personal-research.js?v=7f28b2ab43b3"></script><script defer src="/scripts/personal-research-ui.js?v=8b5337acfc1f"></script><script defer src="/scripts/personal-research-bootstrap.js?v=fa9bd0228f3a"></script><script defer src="/scripts/analytics.js?v=71177ad86897" data-config-sha256="78dccc89f20ecae6ef1387a33a0f851184dfb6af41125d9f941d5fd8d1363b35"></script></head>
 <body>
 
   <!-- Topbar -->
@@ -732,7 +732,7 @@
       <div class="breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
-        <a href="stockerboard_company_overview.html?symbol=TCS" id="crumbStocks">Stocks</a>
+        <a href="/stocks/" id="crumbStocks">Stocks</a>
         <span>/</span>
         <span class="active" id="crumbSymbol">TCS</span>
       </div>
@@ -788,17 +788,17 @@
               }
             });
             const crumb = document.getElementById('crumbStocks');
-            if (crumb) crumb.href = `stockerboard_company_overview.html?symbol=${encodeURIComponent(s)}`;
+            if (crumb) crumb.href = '/stocks/';
             const navStk = document.getElementById('navStocks');
-            if (navStk) navStk.href = `stockerboard_company_overview.html?symbol=${encodeURIComponent(s)}`;
+            if (navStk) navStk.href = '/stocks/';
           } catch(e) {}
         })();
       </script>
 
       <div class="id-right">
         <div class="price-box">
-          <div class="main-price" id="priceDisplay">₹2,530.00</div>
-          <div class="price-sub" id="priceDateSub">Price snapshot · 23 Oct 2026</div>
+          <div class="main-price" id="priceDisplay">—</div>
+          <div class="price-sub" id="priceDateSub">Loading price snapshot…</div>
           <div class="range-52w-container" id="range52wBox" style="display:none;">
             <div class="range-52w-labels">
               <span>52W L: <strong id="range52wLow">—</strong></span>
@@ -1058,7 +1058,7 @@
           a.setAttribute('href', `${base}?symbol=${encodeURIComponent(symbol)}`);
         }
       });
-      document.getElementById('crumbStocks').href = `stockerboard_company_overview.html?symbol=${encodeURIComponent(symbol)}`;
+      document.getElementById('crumbStocks').href = '/stocks/';
       document.getElementById('navStocks').href = '/stocks/';
       document.getElementById('linkFullFin').href = `stockerboard_financials_tab.html?symbol=${encodeURIComponent(symbol)}`;
       document.getElementById('bizLink').href = `stockerboard_financials_tab.html?symbol=${encodeURIComponent(symbol)}`;
@@ -1067,11 +1067,18 @@
     async function hydrateOverview(symbol) {
       document.getElementById('companyName').textContent=symbol;
       document.getElementById('sectorTag').textContent='Sector awaiting verification';
+      const priceDateEl=document.getElementById('priceDateSub');
+      if(priceDateEl)priceDateEl.textContent='Loading price snapshot…';
       for (const id of ['kpiMcap','kpiPe','kpiRoe','kpiRev','kpiMargin','kpiDiv','heroCard1Val','heroCard2Val','heroCard3Val','valPe','valPb','valMcap','priceDisplay']) {
         const node=document.getElementById(id);if(node)node.textContent='—';
       }
       for (const id of ['overviewPlTable','fsTableBody','filingsTableBody']) document.getElementById(id)?.replaceChildren();
-      if(!/^[A-Z0-9&_.-]{1,40}$/.test(symbol)){StockerboardData.error('Invalid company symbol');return;}
+      if(!/^[A-Z0-9&_.-]{1,40}$/.test(symbol)){
+        if(priceDateEl)priceDateEl.textContent='Price snapshot unavailable';
+        const cf=document.querySelector('.chart-footnote');if(cf)cf.textContent='Invalid company symbol';
+        const bd=document.getElementById('bizDescription');if(bd)bd.textContent='Verified company profile unavailable.';
+        StockerboardData.error('Invalid company symbol');return;
+      }
 
       updateSubnav(symbol);
       document.getElementById('crumbSymbol').innerText = symbol;
@@ -1225,6 +1232,12 @@
           }
         }
       } catch (e) {
+        const priceDateEl=document.getElementById('priceDateSub');
+        if(priceDateEl)priceDateEl.textContent='Price snapshot unavailable';
+        const cf=document.querySelector('.chart-footnote');
+        if(cf)cf.textContent='Published price history is unavailable for this symbol.';
+        const bd=document.getElementById('bizDescription');
+        if(bd)bd.textContent='Verified company profile unavailable.';
         StockerboardData.error(e.message);
       }
 
@@ -1315,6 +1328,12 @@
           }
         }
       } catch (e) {
+        const priceDateEl=document.getElementById('priceDateSub');
+        if(priceDateEl)priceDateEl.textContent='Price snapshot unavailable';
+        const cf=document.querySelector('.chart-footnote');
+        if(cf)cf.textContent='Published price history is unavailable for this symbol.';
+        const bd=document.getElementById('bizDescription');
+        if(bd)bd.textContent='Verified company profile unavailable.';
         StockerboardData.error(e.message);
       }
       if(stockData)StockerboardData.annotateMetrics(stockData);

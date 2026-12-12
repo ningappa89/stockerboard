@@ -146,7 +146,7 @@
                 btnWatchlist.textContent = isSaved ? '✓ Saved' : '+ Watchlist';
                 btnWatchlist.classList.toggle('active', isSaved);
                 btnWatchlist.setAttribute('aria-pressed', String(isSaved));
-                btnWatchlist.setAttribute('aria-label', `${isSaved ? 'Remove from' : 'Add to'} watchlist`);
+                btnWatchlist.setAttribute('aria-label', isSaved ? 'Saved — remove from watchlist' : 'Watchlist — add company');
             };
             if (acct) acct.subscribe(updateBtn);
             else updateBtn();
@@ -179,18 +179,29 @@
                 try {
                     await navigator.clipboard.writeText(url);
                     showToast('Research link copied to clipboard!');
-                } catch(e) {
+                } catch (_) {
+                    const previousFocus = document.activeElement;
                     const inp = document.createElement('input');
                     inp.value = url;
+                    inp.readOnly = true;
+                    inp.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
                     document.body.appendChild(inp);
-                    inp.select();
-                    document.execCommand('copy');
-                    inp.remove();
-                    showToast('Research link copied to clipboard!');
+                    let copied = false;
+                    try {
+                        inp.select();
+                        copied = document.execCommand('copy');
+                    } catch (_) {
+                        copied = false;
+                    } finally {
+                        inp.remove();
+                        previousFocus?.focus({ preventScroll: true });
+                    }
+                    showToast(copied ? 'Research link copied to clipboard!' : 'Copy unavailable. Copy the link from your address bar.');
                 }
             };
         }
 
+        let toastTimer;
         function showToast(msg) {
             let toast = document.getElementById('researchToast');
             if (!toast) {
@@ -202,8 +213,9 @@
             }
             toast.textContent = msg;
             toast.classList.add('visible');
-            setTimeout(() => toast.classList.remove('visible'), 2800);
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('visible'), 2800);
         }
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    if (document.readyState === 'complete') init(); else document.addEventListener('DOMContentLoaded', init);
 })();

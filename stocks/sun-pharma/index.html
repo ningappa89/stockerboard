@@ -73,24 +73,24 @@
     }
     </script>
     
-    <link rel="stylesheet" href="/scripts/company-page.css?v=4984f2b75262">
+    <link rel="stylesheet" href="/scripts/company-page.css?v=c297e57e58f0">
 <link rel="stylesheet" href="/scripts/site-shell.css?v=51326218069c">
 <script defer src="/scripts/site-shell.js?v=7a8f10b282dd"></script>
-<script defer src="/scripts/research-data.js?v=99c25cec6ec4"></script>
+<script defer src="/scripts/research-data.js?v=336b99ecc8b0"></script>
 <link rel="stylesheet" href="/scripts/financial-statements.css?v=FS_UI_V1_6">
 <script defer src="/scripts/financial-statements.js?v=3d216c4922f6"></script>
 <link rel="stylesheet" href="/scripts/research-layout.css?v=40133ed27f92">
-<script defer src="/scripts/research-layout.js?v=386afea0e4a7"></script>
-<script defer src="/scripts/company-page.js?v=13483cef6ec2"></script>
+<script defer src="/scripts/company-page.js?v=a29032910856"></script>
 <script defer src="/scripts/company-routes.js?v=9ffaefb7f571"></script>
 <link rel="stylesheet" href="/scripts/peer-comparison.css?v=9604357b04ea">
-<script defer src="/scripts/peer-comparison.js?v=ed53f1a61d9e"></script>
+<script defer src="/scripts/peer-comparison.js?v=e053b4bb8b5a"></script>
+<script defer src="/scripts/research-layout.js?v=3474e5ca26fa"></script>
 <link rel="stylesheet" href="/scripts/personal-research.css?v=55c6a53cbd5c">
 <script defer src="/scripts/personal-research-contract.js?v=92d0974ac089"></script>
 <script defer src="/scripts/personal-research-storage.js?v=b3f0b73b8b3c"></script>
 <script defer src="/scripts/personal-research-firebase.js?v=20d5eaa80431"></script>
 <script defer src="/scripts/personal-research.js?v=7f28b2ab43b3"></script>
-<script defer src="/scripts/personal-research-ui.js?v=8f1deb30b4e1"></script>
+<script defer src="/scripts/personal-research-ui.js?v=8b5337acfc1f"></script>
 <script defer src="/scripts/personal-research-bootstrap.js?v=fa9bd0228f3a"></script>
 <script type="application/json" id="publicationHealth">{"version": 1, "session": "2026-12-11", "years": [2026], "cutoff": "17:30", "holidays": ["2026-01-15", "2026-01-26", "2026-02-15", "2026-03-03", "2026-03-21", "2026-03-26", "2026-03-31", "2026-04-03", "2026-04-14", "2026-05-01", "2026-05-28", "2026-06-26", "2026-08-15", "2026-09-14", "2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24", "2026-12-25"], "unverifiedDates": ["2026-11-08"], "source": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf"}</script><script defer src="/scripts/analytics.js?v=71177ad86897" data-config-sha256="78dccc89f20ecae6ef1387a33a0f851184dfb6af41125d9f941d5fd8d1363b35"></script></head>
 <body>
@@ -136,8 +136,8 @@
                     </div>
                 </div>
                 <div class="hero-action-buttons">
-                    <button type="button" class="btn-watchlist" id="btnWatchlist" aria-label="Add to Watchlist">+ Watchlist</button>
-                    <button type="button" class="btn-copy-link" id="btnCopyLink" aria-label="Copy direct research link">Copy link</button>
+                    <button type="button" class="btn-watchlist" id="btnWatchlist" aria-label="Watchlist — add company">+ Watchlist</button>
+                    <button type="button" class="btn-copy-link" id="btnCopyLink" aria-label="Copy link">Copy link</button>
                 </div>
             </div>
             <div class="price-section">
@@ -154,7 +154,7 @@
         <!-- ========================================== -->
         <div id="research-overview" data-research-panel="overview">
         <!-- Key Snapshot (Applies across all workstation tabs) -->
-        <p class="card-sub" id="companyValuationStatus" data-valuation-release role="status">Valuation release · 2026-12-11</p>
+        <p class="card-sub" id="companyValuationStatus" data-valuation-release role="status">Valuation release · 11 Dec 2026</p>
         <section class="grid-cards company-snapshot" aria-label="Key metrics">
             <div class="card">
                 <div class="card-label">Market cap (₹ cr)</div>
@@ -174,7 +174,7 @@
             <div class="card">
                 <div class="card-label">ROE</div>
                 <div class="card-val">14.7%</div>
-                <div class="card-sub">Available</div>
+                <div class="card-sub">Period ended 31 Mar 2026</div>
             </div>
         </section>
 
@@ -242,7 +242,7 @@
                     </p>
                 </div>
 
-                <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:.85rem;"><a href="https://sunpharma.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">Company website ↗</a> <a href="https://sunpharma.com/about-us" target="_blank" rel="noopener noreferrer">Business profile source</a></div>
+                <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:.85rem;"><a href="https://sunpharma.com" target="_blank" rel="noopener noreferrer" style="color:var(--link-accent, var(--accent));font-weight:600;">Company website ↗</a> <a href="https://sunpharma.com/about-us" target="_blank" rel="noopener noreferrer">Business profile source</a></div>
             </section>
 
             <!-- Business Performance (TTM) -->
@@ -542,7 +542,7 @@
                 </a>
                 <p class="sb-footer-tagline">Understand before you invest.</p>
                 <div class="sb-footer-contact">
-                    <a href="mailto:community@stockerboard.com" class="sb-footer-email" aria-label="Email Stockerboard Community">
+                    <a href="mailto:community@stockerboard.com" class="sb-footer-email" aria-label="community@stockerboard.com — Email Stockerboard Community">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="2" y="4" width="20" height="16" rx="2"/>
                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
@@ -560,7 +560,7 @@
             <div class="sb-footer-nav-grid">
                 <!-- PRODUCT -->
                 <div class="sb-footer-col">
-                    <h4 class="sb-footer-heading">PRODUCT</h4>
+                    <h2 class="sb-footer-heading">PRODUCT</h2>
                     <ul class="sb-footer-links">
                         <li><a href="/">Screener</a></li>
                         <li><a href="/stocks/">Companies</a></li>
@@ -569,7 +569,7 @@
 
                 <!-- LEARN -->
                 <div class="sb-footer-col">
-                    <h4 class="sb-footer-heading">LEARN</h4>
+                    <h2 class="sb-footer-heading">LEARN</h2>
                     <ul class="sb-footer-links">
                         <li><a href="/methodology/">Methodology</a></li>
                         <li><a href="/data-sources/">Data Sources</a></li>
@@ -578,7 +578,7 @@
 
                 <!-- COMPANY -->
                 <div class="sb-footer-col">
-                    <h4 class="sb-footer-heading">COMPANY</h4>
+                    <h2 class="sb-footer-heading">COMPANY</h2>
                     <ul class="sb-footer-links">
                         <li><a href="/about/">About</a></li>
                         <li><a href="/contact/">Contact</a></li>
@@ -587,7 +587,7 @@
 
                 <!-- LEGAL -->
                 <div class="sb-footer-col">
-                    <h4 class="sb-footer-heading">LEGAL</h4>
+                    <h2 class="sb-footer-heading">LEGAL</h2>
                     <ul class="sb-footer-links">
                         <li><a href="/disclaimer/">Disclaimer</a></li>
                         <li><a href="/privacy/">Privacy</a></li>

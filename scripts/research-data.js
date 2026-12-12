@@ -154,10 +154,16 @@
    node.title=text;if(cell.status!=='AVAILABLE'&&node.nextElementSibling)node.nextElementSibling.textContent=text;
   }
  }
- async function marketIndex(){
-  if(!requests.has('market'))requests.set('market',fetch('/stocks/market_universe_index_v1.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('Market universe unavailable');const m=await r.json();if(m.count!==m.stocks?.length||new Set(m.stocks.map(x=>x[0])).size!==m.count)throw Error('Invalid market population');return m;}).catch(e=>{requests.delete('market');throw e;}));
+ async function marketSnapshot(){
+  if(!requests.has('market'))requests.set('market',fetch('/stocks/market_universe_index_v1.json',{cache:'no-cache'}).then(async r=>{
+   if(!r.ok)throw Error('Market universe unavailable');
+   const raw=await r.arrayBuffer(),data=JSON.parse(new TextDecoder().decode(raw));
+   if(!Array.isArray(data.stocks)||data.count!==data.stocks.length||new Set(data.stocks.map(row=>row[0])).size!==data.count)throw Error('Invalid market population');
+   return {data,digest:await sha(raw)};
+  }).catch(e=>{requests.delete('market');throw e;}));
   return requests.get('market');
  }
+ async function marketIndex(){return (await marketSnapshot()).data;}
  async function index({refresh=false}={}){
   if(refresh)requests.delete('index');
   if(!requests.has('index'))requests.set('index',fetch('/financial-statements/index.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('Statement index unavailable');const d=await r.json();if(d.schema_version!=='1.0')throw Error('Unsupported statement release');if(currentStatementRelease&&currentStatementRelease!==d.release_id){statementCache.clear();inflightStatements.clear();requests.delete('valuations');}currentStatementRelease=d.release_id;return d;}).catch(e=>{requests.delete('index');throw e;}));
@@ -199,7 +205,10 @@
   const d=JSON.parse(new TextDecoder().decode(raw));
   if(d.contract_version!=='VALUATION_GOLD_V1.1.0'||!d.companies)throw Error('Unsupported valuation release');
   if(d.statement_release&&d.statement_release!==(await index()).release_id)throw Error('Valuation and financial releases do not match');
-  if(d.market_sha256){const m=await marketIndex();if(d.market_as_of!==m.as_of)throw Error('Valuation and price sessions do not match');}
+  if(d.market_sha256){
+   const market=await marketSnapshot();
+   if(d.market_as_of!==market.data.as_of||d.market_sha256!==market.digest)throw Error('Valuation and market snapshots do not match. Reload the company page.');
+  }
   for(const [symbol,c] of Object.entries(d.companies)){
    if(c.symbol!==symbol)throw Error('Valuation identity mismatch');
    for(const cell of Object.values(c.metrics||{}))if(cell.status==='AVAILABLE'&&(!Number.isFinite(cell.value)||typeof cell.value!=='number'))throw Error('Invalid certified valuation value');

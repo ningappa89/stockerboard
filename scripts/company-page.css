@@ -8,10 +8,11 @@
     --text-secondary: #94A3B8;
     --text-muted: #A8B8CD;
     --focus-ring: #78D9B1;
-    --brand-green: #15803D;
-    --brand-green-light: #16A34A;
-    --accent: #16A34A;
-    --accent-hover: #15803D;
+    --brand-green: #06543F;
+    --brand-green-light: #047857;
+    --accent: #06543F;
+    --accent-hover: #054231;
+    --link-accent: #4ADE80;
     --emerald: #10B981;
     --coral: #F43F5E;
     --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -28,10 +29,11 @@
     --text-secondary: #475569;
     --text-muted: #64748B;
     --focus-ring: #06543F;
-    --brand-green: #15803D;
-    --brand-green-light: #16A34A;
-    --accent: #16A34A;
-    --accent-hover: #15803D;
+    --brand-green: #06543F;
+    --brand-green-light: #047857;
+    --accent: #06543F;
+    --accent-hover: #054231;
+    --link-accent: #06543F;
     --emerald: #08734C;
     --coral: #F43F5E;
     --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 10px 25px -5px rgba(15, 23, 42, 0.05);
@@ -180,6 +182,15 @@ h1 {
     outline-offset:2px;
 }
 .hero-range { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.chart-keyboard-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
 .hero-range-heading, .hero-range-bounds { display: flex; justify-content: space-between; gap: 12px; }
 .hero-range-heading { font-size: .82rem; color: var(--text-secondary); font-weight: 600; }
 .hero-range-track { height: 8px; border-radius: 10px; background: var(--surface-elevated); margin: 14px 7px 10px; position: relative; }
@@ -447,9 +458,19 @@ footer {
     font-weight: 600;
 }
 .peer-company-link {
-    color: var(--accent);
+    color: var(--link-accent);
     text-decoration: none;
     font-weight: 600;
+}
+.section-box a:not(.cta-btn), .filings-table a, .filings-card-footer a, #business-profile-section a {
+    color: var(--link-accent);
+    font-weight: 600;
+    text-underline-offset: 2px;
+}
+.filings-table th, .filings-table td {
+    padding: 11px 16px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
 }
 .peer-company-link:hover {
     text-decoration: underline;
