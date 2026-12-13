@@ -165,24 +165,47 @@
         return { groups: [...groups.values()], assessed, discipline: assessed ? 100 * followed / assessed : null };
     }
 
+    const CASH_TWO_DECIMAL_PATTERN = /^\d+(?:\.\d{1,2})?$/;
+    const MAX_SAVED_CASH = 1e11;
+
     function sanitizeRiskPreset(value) {
         const parsed = Number(value);
         return RISK_PRESETS.includes(parsed) ? parsed : 1;
     }
 
+    function sanitizeSavedCash(value) {
+        if (value === null || value === undefined || typeof value === 'boolean') return null;
+        const cleaned = String(value).trim().replace(/[₹,\s]/g, '');
+        if (!cleaned || !CASH_TWO_DECIMAL_PATTERN.test(cleaned)) return null;
+        const num = Number(cleaned);
+        if (!Number.isFinite(num) || num <= 0 || num > MAX_SAVED_CASH) return null;
+        return cleaned;
+    }
+
     function readPrefs() {
-        const defaults = { version: PREFS_VERSION, columnPreset: 'balanced', overviewExpanded: false, riskPreset: 1 };
-        if (typeof localStorage === 'undefined') return defaults;
+        const defaults = {
+            version: PREFS_VERSION,
+            columnPreset: 'balanced',
+            overviewExpanded: false,
+            riskPreset: 1,
+            rememberCash: false,
+            savedCash: null,
+        };
         try {
+            if (typeof localStorage === 'undefined') return defaults;
             const raw = localStorage.getItem(PREFS_KEY);
             if (!raw) return defaults;
             const parsed = JSON.parse(raw);
             if (!parsed || parsed.version !== PREFS_VERSION) return defaults;
+            const rememberCash = parsed.rememberCash === true;
+            const savedCash = rememberCash ? sanitizeSavedCash(parsed.savedCash) : null;
             return {
                 version: PREFS_VERSION,
                 columnPreset: parsed.columnPreset === 'technical' ? 'technical' : 'balanced',
                 overviewExpanded: Boolean(parsed.overviewExpanded),
                 riskPreset: sanitizeRiskPreset(parsed.riskPreset),
+                rememberCash,
+                savedCash,
             };
         } catch (_) {
             return defaults;
@@ -192,9 +215,11 @@
     function writePrefs(patch) {
         const next = Object.assign(readPrefs(), patch || {}, { version: PREFS_VERSION });
         next.riskPreset = sanitizeRiskPreset(next.riskPreset);
-        if (typeof localStorage !== 'undefined') {
-            try { localStorage.setItem(PREFS_KEY, JSON.stringify(next)); } catch (_) {}
-        }
+        next.rememberCash = next.rememberCash === true;
+        next.savedCash = next.rememberCash ? sanitizeSavedCash(next.savedCash) : null;
+        try {
+            if (typeof localStorage !== 'undefined') localStorage.setItem(PREFS_KEY, JSON.stringify(next));
+        } catch (_) {}
         return next;
     }
 
@@ -935,6 +960,7 @@
         readPrefs,
         writePrefs,
         sanitizeRiskPreset,
+        sanitizeSavedCash,
         RISK_PRESETS,
         setSectorView,
         setMetric,

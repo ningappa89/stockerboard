@@ -321,8 +321,71 @@
     box-sizing: border-box;
 }
 
+.sb-sim-input::placeholder {
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--tr-muted);
+    opacity: 0.9;
+}
+
 .sb-sim-input[aria-invalid="true"] {
     border-color: var(--tr-negative);
+}
+
+.sb-sim-chips-row {
+    display: grid;
+    gap: 8px;
+    padding-top: 2px;
+}
+
+.sb-sim-chips-caption {
+    font-size: 0.74rem;
+    color: var(--tr-muted);
+    font-weight: 600;
+}
+
+.sb-sim-chips-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+}
+
+.sb-sim-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.sb-sim-chip-group-lbl {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tr-muted);
+    font-weight: 700;
+    margin-right: 2px;
+}
+
+.sb-sim-chip-btn {
+    min-height: 36px;
+    padding: 6px 11px;
+    border-radius: 9999px;
+    border: 1px solid var(--tr-border);
+    background: var(--tr-surface);
+    color: var(--tr-accent-ink);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.76rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sb-sim-chip-btn:hover {
+    background: var(--tr-accent-soft);
+    border-color: var(--tr-accent);
 }
 
 .sb-sim-presets {
@@ -362,7 +425,46 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    gap: 10px 14px;
+}
+
+.sb-sim-remember-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+}
+
+.sb-sim-remember-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--tr-text);
+    cursor: pointer;
+}
+
+.sb-sim-remember-input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--tr-accent);
+    cursor: pointer;
+    margin: 0;
+}
+
+.sb-sim-remember-note {
+    font-size: 0.73rem;
+    color: var(--tr-muted);
+}
+
+.sb-sim-action-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
+    margin-left: auto;
 }
 
 .sb-sim-error {
@@ -430,6 +532,59 @@
     gap: 10px;
 }
 
+.sb-sim-rmultiples {
+    background: var(--tr-surface);
+    border: 1px solid var(--tr-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: grid;
+    gap: 8px;
+}
+
+.sb-sim-rmultiples-hdr {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 650;
+    color: var(--tr-muted);
+}
+
+.sb-sim-rmultiples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.sb-sim-rmultiple-pill {
+    background: var(--tr-surface-sub);
+    border: 1px solid var(--tr-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.sb-sim-rmultiple-lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--tr-accent-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.sb-sim-rmultiple-price {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.92rem;
+    font-weight: 750;
+    color: var(--tr-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.sb-sim-rmultiple-gain {
+    font-size: 0.73rem;
+    color: var(--tr-muted);
+    font-variant-numeric: tabular-nums;
+}
+
 .sb-tr-workbench :is(button, input, summary, a):focus-visible,
 .fresher-edu-card :is(button, input, summary, a):focus-visible,
 .sb-val-details summary:focus-visible {
@@ -486,7 +641,17 @@
     .sb-tr-strip,
     .sb-tr-context-grid,
     .sb-sim-grid,
-    .sb-sim-results-grid {
+    .sb-sim-results-grid,
+    .sb-sim-rmultiples-grid {
         grid-template-columns: 1fr;
+    }
+    .sb-sim-chip-btn,
+    .sb-sim-remember-label {
+        min-height: 44px;
+    }
+    .sb-sim-action-controls {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
     }
 }
