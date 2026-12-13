@@ -83,7 +83,7 @@
         const pro = root?.StockerboardPro;
         if (pro && typeof pro.readPrefs === 'function') {
             const prefs = pro.readPrefs();
-            const rememberCash = prefs?.rememberCash === true;
+            const rememberCash = Boolean(prefs?.rememberCash);
             if (!rememberCash) return { rememberCash: false, savedCash: null };
             const check = validatePositiveInrInput(prefs?.savedCash ?? '', 'Saved cash');
             return {
@@ -95,7 +95,7 @@
     }
 
     function writeCashPrefs(rememberCash, cashText) {
-        const remember = rememberCash === true;
+        const remember = Boolean(rememberCash);
         let savedCash = null;
         if (remember && cashText !== null && cashText !== undefined) {
             const check = validatePositiveInrInput(cashText, 'Saved cash');
@@ -196,7 +196,9 @@
             ? validatePositiveInrInput(enteredEntryText, 'Entry price')
             : { ok: false, value: null };
         const hasValidEntered = Boolean(parsedEntered.ok && parsedEntered.value > 0);
-        const basePrice = hasValidEntered ? parsedEntered.value : null;
+        const basePrice = hasValidEntered ? parsedEntered.value : validClose;
+        const baseSource = hasValidEntered ? 'entered_entry' : (validClose !== null ? 'eod_close' : null);
+        const baseFillEntryText = (!hasValidEntered && closeText !== null) ? closeText : null;
 
         const stopChips = [];
         if (basePrice !== null && basePrice > 0) {
@@ -207,6 +209,7 @@
                     label: '−5%',
                     text: pct5.text,
                     value: pct5.value,
+                    baseFillEntryText,
                 });
             }
             const atr14 = analysis?.atr14;
@@ -223,6 +226,7 @@
                             label: `−${mult}× ATR`,
                             text: derived.text,
                             value: derived.value,
+                            baseFillEntryText,
                         });
                     }
                 }
@@ -231,6 +235,7 @@
 
         return {
             entryPlaceholder,
+            baseSource,
             entryChips,
             stopChips,
         };
@@ -456,7 +461,7 @@
         }
         switch (code) {
             case 'ADJUSTMENT_BASIS_UNVERIFIED':
-                return 'These indicators need a verified adjustment basis for the published daily history.';
+                return 'Detailed metrics await certified per-bar price and volume adjustment records in the published snapshot.';
             case 'ANALYTICS_WITHHELD_IN_RELEASE':
                 return 'Detailed technical indicators are withheld in this release pending verification.';
             case 'ANALYTICS_BLOCKED':
@@ -484,9 +489,7 @@
                 return 'NIFTY 50 benchmark series is not published for this session yet.';
             case 'BENCHMARK_STALE_OR_GAPPED':
             case 'BENCHMARK_NOT_CURRENT_FOR_STOCK':
-                return 'Comparison needs complete NIFTY 50 history through the current session.';
-            case 'BENCHMARK_SOURCE_UNVERIFIED':
-                return 'The NIFTY 50 source could not be verified for this release.';
+                return 'NIFTY 50 index history is awaiting recovery through the latest market session.';
             case 'INCOMPATIBLE_RETURN_BASIS':
                 return 'Stock and benchmark return bases are not directly comparable for this window.';
             case 'PATTERN_SYMBOL_INDEX_NOT_PUBLISHED':
@@ -1007,7 +1010,7 @@
         }
         state.chipsHost.hidden = false;
 
-        const hint = el('span', 'sb-sim-chips-caption', 'Optional scenario inputs');
+        const hint = el('span', 'sb-sim-chips-caption', 'Math reference fills (user-triggered · non-advisory):');
         state.chipsHost.append(hint);
 
         const groupsWrap = el('div', 'sb-sim-chips-groups');
@@ -1035,16 +1038,22 @@
         if (levels.stopChips.length) {
             const stopGroup = el('div', 'sb-sim-chip-group');
             stopGroup.setAttribute('role', 'group');
-            stopGroup.setAttribute('aria-label', 'Stop reference offsets from your entry');
-            stopGroup.append(el('span', 'sb-sim-chip-group-lbl', 'Stop vs your entry'));
+            const basisWord = levels.baseSource === 'entered_entry' ? 'entered entry' : 'EOD close';
+            stopGroup.setAttribute('aria-label', `Stop reference offsets from ${basisWord}`);
+            stopGroup.append(el('span', 'sb-sim-chip-group-lbl', `Stop vs ${basisWord}`));
             levels.stopChips.forEach(chip => {
                 const btn = el('button', 'sb-sim-chip-btn', `${chip.label} · ${formatInr(chip.value, 2)}`);
                 btn.type = 'button';
                 btn.dataset.chipKind = 'stop';
                 btn.dataset.chipKey = chip.key;
-                btn.setAttribute('aria-label', `Fill scenario stop price at ${formatInr(chip.value, 2)} (${chip.label} from entry)`);
+                const extra = chip.baseFillEntryText ? ` and set entry to EOD close ${formatInr(Number(chip.baseFillEntryText), 2)}` : '';
+                btn.setAttribute('aria-label', `Fill scenario stop price ${chip.label} below ${basisWord} at ${formatInr(chip.value, 2)}${extra}`);
                 btn.addEventListener('click', () => {
+                    if (chip.baseFillEntryText && validatePositiveInrInput(state.entryInput.value, 'Entry price').empty) {
+                        state.entryInput.value = chip.baseFillEntryText;
+                    }
                     state.stopInput.value = chip.text;
+                    renderReferenceChips(surface);
                     renderCalculatorResult(surface);
                 });
                 stopGroup.append(btn);
@@ -1264,16 +1273,18 @@
         }
         notes.append(el('span', '', 'Overnight price gaps, brokerage fees, taxes, and slippage can make realized losses exceed modeled stop-fill estimates. Educational scenario only.'));
 
-        const rMultiples = r.shares > 0 ? computeRMultipleTargets(r.entry, r.lossPerShare, r.shares) : [];
+        const rMultiples = computeRMultipleTargets(r.entry, r.lossPerShare, r.shares);
         if (rMultiples.length > 0) {
-            const rWrap = el('details', 'sb-sim-rmultiples');
+            const rWrap = el('div', 'sb-sim-rmultiples');
             rWrap.append(
-                el('summary', 'sb-sim-rmultiples-hdr', 'Hypothetical exits at +1R, +2R and +3R')
+                el('p', 'sb-sim-rmultiples-hdr', 'Arithmetic R-multiples of your scenario (not a price forecast or target)')
             );
             const rGrid = el('div', 'sb-sim-rmultiples-grid');
             rMultiples.forEach(item => {
                 const pill = el('div', 'sb-sim-rmultiple-pill');
-                const gainText = `Gross gain if filled: ${formatInr(item.scenarioGain, 2)}`;
+                const gainText = r.shares > 0
+                    ? `Modeled +${formatInr(item.scenarioGain, 2)}`
+                    : '0 shares modeled';
                 pill.append(
                     el('span', 'sb-sim-rmultiple-lbl', `${item.label} (+${item.multiple}× risk/sh)`),
                     el('strong', 'sb-sim-rmultiple-price', formatInr(item.price, 2)),
@@ -1403,8 +1414,8 @@
         const rawEntries = Array.isArray(patternDoc.symbols?.[symbol]) ? patternDoc.symbols[symbol] : [];
         const visibleEntries = rawEntries.filter(item => item && enabledSet.has(item.family));
         if (!visibleEntries.length) {
-            addDlRow(dl, 'Published matches', 'No published match');
-            panel.append(dl, el('p', 'sb-tr-meta-date', `Snapshot ${patternDoc.session} · ${enabledSet.size} published families. Per-company scan coverage is unconfirmed here.`));
+            addDlRow(dl, 'Published matches', 'No active match');
+            panel.append(dl, el('p', 'sb-tr-meta-date', `Snapshot ${patternDoc.session} · checked across ${enabledSet.size} active pattern families.`));
             return;
         }
         visibleEntries.forEach(item => {
@@ -1506,32 +1517,27 @@
         colVol.append(el('h3', 'sb-tr-panel-title', 'Volume & traded value'));
         const dlVol = el('dl', 'sb-tr-dl');
         const v = analysis.volume;
-        if (v.status === 'AVAILABLE') {
-            addDlRow(dlVol, '20-session ratio', v.ratioFormatted);
-            addDlRow(dlVol, '20-session average', `${formatShares(v.avgVolume20)} sh`);
-            addDlRow(dlVol, 'Minimum shares for >1.5×', `${formatShares(v.threshold15xShares)} sh`);
-        }
-        if (analysis.tradedValue20.status === 'AVAILABLE') {
-            addDlRow(dlVol, '20D estimated traded value', `₹${analysis.tradedValue20.avgTurnoverCr.toFixed(2)} Cr`);
-        }
+        const volUnavailable = v.status !== 'AVAILABLE' ? (v.reason?.startsWith('REQUIRES_') ? `Needs ≥ 20 bars (${analysis.validBarsCount})` : 'Withheld') : null;
+        addDlRow(dlVol, '20-session ratio', v.status === 'AVAILABLE' ? v.ratioFormatted : volUnavailable);
+        addDlRow(dlVol, '20-session avg vol', v.status === 'AVAILABLE' ? `${formatShares(v.avgVolume20)} sh` : volUnavailable);
+        addDlRow(dlVol, 'Strict >1.5× shares', v.status === 'AVAILABLE' ? `${formatShares(v.threshold15xShares)} sh` : volUnavailable);
+        addDlRow(dlVol, '20D estimated traded value', analysis.tradedValue20.status === 'AVAILABLE' ? `₹${analysis.tradedValue20.avgTurnoverCr.toFixed(2)} Cr` : (analysis.validBarsCount < 20 ? `Needs ≥ 20 bars` : 'Unavailable'));
         const ud = analysis.upDownVolume20;
-        if (ud.status === 'AVAILABLE') addDlRow(dlVol, '20D up/down volume', `${ud.ratio.toFixed(2)}×`);
-        if (dlVol.children.length) colVol.append(dlVol);
-        if (v.status !== 'AVAILABLE') colVol.append(el('p', 'sb-tr-meta-date', formatWithheldReason(v.reason, stock)));
+        addDlRow(dlVol, '20D up/down vol', ud.status === 'AVAILABLE' ? `${ud.ratio.toFixed(2)}×` : (analysis.validBarsCount < 21 ? `Needs ≥ 21 bars` : 'Unavailable'));
+        colVol.append(dlVol);
 
         // Col 2: Volatility & Range Contraction
         const colAtr = el('div', 'sb-tr-panel');
         colAtr.append(el('h3', 'sb-tr-panel-title', 'Volatility & range'));
         const dlAtr = el('dl', 'sb-tr-dl');
-        if (analysis.atr14.status === 'AVAILABLE') addDlRow(dlAtr, 'Wilder ATR (14)', `${formatInr(analysis.atr14.atr)} (${analysis.atr14.atrPct.toFixed(2)}%)`);
-        if (analysis.adr20.status === 'AVAILABLE') addDlRow(dlAtr, '20-session ADR', `${analysis.adr20.adrPct.toFixed(2)}%`);
-        if (analysis.contraction10v30.status === 'AVAILABLE') addDlRow(dlAtr, '10/30D contraction', `${analysis.contraction10v30.ratio.toFixed(2)}×`);
+        addDlRow(dlAtr, 'Wilder ATR (14)', analysis.atr14.status === 'AVAILABLE' ? `${formatInr(analysis.atr14.atr)} (${analysis.atr14.atrPct.toFixed(2)}%)` : `Needs ≥ 15 bars (${analysis.validBarsCount})`);
+        addDlRow(dlAtr, '20-session ADR', analysis.adr20.status === 'AVAILABLE' ? `${analysis.adr20.adrPct.toFixed(2)}%` : `Needs ≥ 20 bars`);
+        addDlRow(dlAtr, '10/30D contraction', analysis.contraction10v30.status === 'AVAILABLE' ? `${analysis.contraction10v30.ratio.toFixed(2)}×` : `Needs ≥ 30 bars`);
         const hasRange = stock.low_52w > 0 && stock.high_52w >= stock.low_52w;
         const rangeLabel = stock.price_range_meta?.coverage === 'FULL_YEAR' ? '52-week range' : 'Observed range';
-        if (hasRange) addDlRow(dlAtr, rangeLabel, `${formatInr(stock.low_52w)} – ${formatInr(stock.high_52w)}`);
-        if (hasRange && parseFiniteNumber(stock.dist_52w_pct) !== null) addDlRow(dlAtr, 'From period high', formatSignedPct(stock.dist_52w_pct));
-        if (dlAtr.children.length) colAtr.append(dlAtr);
-        if (analysis.atr14.status !== 'AVAILABLE') colAtr.append(el('p', 'sb-tr-meta-date', formatWithheldReason(analysis.atr14.reason, stock)));
+        addDlRow(dlAtr, rangeLabel, hasRange ? `${formatInr(stock.low_52w)} – ${formatInr(stock.high_52w)}` : 'Unavailable');
+        addDlRow(dlAtr, 'From period high', hasRange && parseFiniteNumber(stock.dist_52w_pct) !== null ? formatSignedPct(stock.dist_52w_pct) : 'Unavailable');
+        colAtr.append(dlAtr);
 
         // Col 3: Moving Averages & Checklist
         const colMa = el('div', 'sb-tr-panel');
@@ -1539,13 +1545,13 @@
         const dlMa = el('dl', 'sb-tr-dl');
         for (const p of [20, 50, 150, 200]) {
             const item = analysis.sma.values[p];
-            if (item?.status === 'AVAILABLE') addDlRow(dlMa, `${p}D SMA`, `${formatInr(item.value)} (${formatSignedPct(item.distPct, 1)})`,
-                item.distPct >= 0 ? 'positive' : 'negative');
+            addDlRow(dlMa, `${p}D SMA`, item?.status === 'AVAILABLE' ? `${formatInr(item.value)} (${formatSignedPct(item.distPct, 1)})` : `Needs ≥ ${p} bars`,
+                item?.status === 'AVAILABLE' ? (item.distPct >= 0 ? 'positive' : 'negative') : null);
         }
         const slope = analysis.sma.sma200Slope;
-        if (slope?.status === 'AVAILABLE') addDlRow(dlMa, '200D SMA 20-session trend', slope.direction.toLowerCase(),
-            slope.direction === 'RISING' ? 'positive' : (slope.direction === 'FALLING' ? 'negative' : null));
-        colMa.append(dlMa.children.length ? dlMa : el('p', 'sb-tr-meta-date', formatWithheldReason(analysis.sma.reason || analysis.sma.values[20]?.reason, stock)));
+        addDlRow(dlMa, '200D SMA 20-bar trend', slope?.status === 'AVAILABLE' ? slope.direction.toLowerCase() : 'Needs ≥ 220 bars',
+            slope?.status === 'AVAILABLE' ? (slope.direction === 'RISING' ? 'positive' : (slope.direction === 'FALLING' ? 'negative' : null)) : null);
+        colMa.append(dlMa);
 
         grid.append(colVol, colAtr, colMa);
         stripWrap.append(grid);

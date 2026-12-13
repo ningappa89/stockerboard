@@ -8,7 +8,7 @@
   "screened_count": 339,
   "stockme_policy": "STOCKME_52W_SCORE_V1",
   "stockme_candidate_count": 100,
-  "stockme_qualified_count": 12,
+  "stockme_qualified_count": 10,
   "stockme_session": "2026-12-11",
   "home_market_session": "2026-12-11",
   "home_universe_count": 2630,
@@ -20,7 +20,7 @@
     "preview": false,
     "requested_mode": "preview",
     "session": "2026-12-11",
-    "runtime_seconds": 48.58,
+    "runtime_seconds": 37.64,
     "coverage": {
       "cohort": 2630,
       "excluded": 1228,
@@ -49,7 +49,7 @@
     "status": "PARTIAL",
     "session": "2026-12-11",
     "gold_run_id": "gold_run_3c0f65ed5405",
-    "index_sha256": "8274fe37438b29137729e633849f87cacb27d3a27f38142bbc7c17f62a719202",
+    "index_sha256": "6d90ce4e07f51503b018b25ef6a1a28df8ed160c7817ebfd99bfba39a8b251b9",
     "families": {
       "cup-with-handle": {
         "title": "Cup with Handle",
@@ -177,17 +177,21 @@
       "scripts/patterns.js": "d429d53723596ce7827e0cd6196144861a4c179eb5368b641cbe7273b5b964e9",
       "scripts/patterns.css": "1b4f3be6e1019a842569494ef1811b8fb9406e06bdff251a65673a1e86a9ca60"
     },
-    "runtime_seconds": 83.406
+    "symbol_index": {
+      "path": "pro-research/patterns/by_symbol_v1.json",
+      "sha256": "225a2a1b08af3a18e0e231f0099d94c332107a59e2c425eb1f6a63fc0188d5ee"
+    },
+    "runtime_seconds": 95.031
   },
   "growth_leaders": {
     "status": "AVAILABLE",
     "feature_mode": "preview",
     "session": "2026-12-11",
-    "release_id": "GLV1_81804dd2f8f4e17d543fb638",
+    "release_id": "GLV1_c928beaf2958e530097a3be3",
     "policy_version": "STOCKME_GROWTH_LEADERS_V1",
     "policy_sha256": "a17afa463ac722278ce8555c4069798e8262027e53ac32363af8e9bee0b015d4",
-    "input_sha256": "1678d31c926e5215976b2632c8d0f2a41711c8e78f167bd81e9acdc91e145021",
-    "index_sha256": "15ea94a35937f59633bfae311d4c4dddcad14e635da53b2501fb82c80597df30",
+    "input_sha256": "f4e6fd78af17e0e5f7621c280a5572bb1c49e1cb4b9525d0a81831fb07b85ea8",
+    "index_sha256": "89e01492109fbc249e124f00ca05d9f8e70d74e48f705fe2420e428d2b3c94b2",
     "canonical_assessed_count": 2630,
     "near_high_candidate_count": 122,
     "qualified_count": 0,
@@ -195,7 +199,6 @@
     "evidence_gap_count": 2630,
     "data_readiness": "REVIEW_REQUIRED"
   },
-  "html_sha256": "5646026f8af7652018ce8eac0cf353cd1f4002bf41cd71b8be09d40130e807cb",
-  "certified_at_utc": "2026-12-13T14:07:42.360909+00:00",
-  "ui_runtime_only": false
+  "html_sha256": "986af97be9654f44ca1a40474f3c9af97aea76baa7c4632593d46f9fce786549",
+  "certified_at_utc": "2026-12-13T14:11:04.554975+00:00"
 }

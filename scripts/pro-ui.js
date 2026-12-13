@@ -191,13 +191,13 @@
             rememberCash: false,
             savedCash: null,
         };
+        if (typeof localStorage === 'undefined') return defaults;
         try {
-            if (typeof localStorage === 'undefined') return defaults;
             const raw = localStorage.getItem(PREFS_KEY);
             if (!raw) return defaults;
             const parsed = JSON.parse(raw);
             if (!parsed || parsed.version !== PREFS_VERSION) return defaults;
-            const rememberCash = parsed.rememberCash === true;
+            const rememberCash = Boolean(parsed.rememberCash);
             const savedCash = rememberCash ? sanitizeSavedCash(parsed.savedCash) : null;
             return {
                 version: PREFS_VERSION,
@@ -215,11 +215,11 @@
     function writePrefs(patch) {
         const next = Object.assign(readPrefs(), patch || {}, { version: PREFS_VERSION });
         next.riskPreset = sanitizeRiskPreset(next.riskPreset);
-        next.rememberCash = next.rememberCash === true;
+        next.rememberCash = Boolean(next.rememberCash);
         next.savedCash = next.rememberCash ? sanitizeSavedCash(next.savedCash) : null;
-        try {
-            if (typeof localStorage !== 'undefined') localStorage.setItem(PREFS_KEY, JSON.stringify(next));
-        } catch (_) {}
+        if (typeof localStorage !== 'undefined') {
+            try { localStorage.setItem(PREFS_KEY, JSON.stringify(next)); } catch (_) {}
+        }
         return next;
     }
 

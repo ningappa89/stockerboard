@@ -428,6 +428,22 @@
     }
   ],
   "company_name": "PARIN ENTERPRISES LIMITED",
+  "data_provenance": {
+    "analytics_reason": null,
+    "analytics_status": "AVAILABLE",
+    "certification_status": "NO_ADJUSTMENT_REQUIRED",
+    "expected_sessions_in_window": 53,
+    "first_session": "2026-09-25",
+    "gold_run_id": "gold_run_3c0f65ed5405",
+    "last_session": "2026-12-11",
+    "methodology_version": "TECH_RISK_CORPUS_V1",
+    "missing_sessions_in_window": 0,
+    "price_basis": "NO_ADJUSTMENT_REQUIRED",
+    "sessions_count": 53,
+    "silver_mode": "ADJUSTED_CERTIFIED",
+    "silver_series_policy": "CANONICAL_CONTINUITY_V1",
+    "volume_basis": "NO_ADJUSTMENT_REQUIRED"
+  },
   "history": {
     "first_session": "2026-09-25",
     "has_full_52w_history": false,
@@ -437,12 +453,17 @@
   "industry": null,
   "isin": "INE00U801010",
   "metrics": {
+    "avg_volume_20": 4815.45,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 63,
     "setup_type": "Volume Expansion",
-    "volume_multiplier": "2.12x"
+    "volume_baseline_end": "2026-12-11",
+    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_verified": true,
+    "volume_multiplier": "2.12x",
+    "volume_sessions_in_average": 20
   },
   "price": {
     "as_of": "2026-12-11",

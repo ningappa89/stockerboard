@@ -612,6 +612,22 @@
     }
   ],
   "company_name": "CLC Industries Limited",
+  "data_provenance": {
+    "analytics_reason": null,
+    "analytics_status": "AVAILABLE",
+    "certification_status": "NO_ADJUSTMENT_REQUIRED",
+    "expected_sessions_in_window": 215,
+    "first_session": "2026-01-30",
+    "gold_run_id": "gold_run_3c0f65ed5405",
+    "last_session": "2026-12-11",
+    "methodology_version": "TECH_RISK_CORPUS_V1",
+    "missing_sessions_in_window": 139,
+    "price_basis": "NO_ADJUSTMENT_REQUIRED",
+    "sessions_count": 76,
+    "silver_mode": "ADJUSTED_CERTIFIED",
+    "silver_series_policy": "CANONICAL_CONTINUITY_V1",
+    "volume_basis": "NO_ADJUSTMENT_REQUIRED"
+  },
   "history": {
     "first_session": "2026-01-30",
     "has_full_52w_history": false,
@@ -621,12 +637,17 @@
   "industry": null,
   "isin": "INE376C01038",
   "metrics": {
+    "avg_volume_20": 6070.65,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 65,
     "setup_type": "Volume Expansion",
-    "volume_multiplier": "7.64x"
+    "volume_baseline_end": "2026-12-11",
+    "volume_baseline_start": "2026-08-27",
+    "volume_baseline_verified": true,
+    "volume_multiplier": "7.64x",
+    "volume_sessions_in_average": 20
   },
   "price": {
     "as_of": "2026-12-11",

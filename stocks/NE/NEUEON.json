@@ -1164,6 +1164,22 @@
     }
   ],
   "company_name": "Neueon Corporation Limited",
+  "data_provenance": {
+    "analytics_reason": null,
+    "analytics_status": "AVAILABLE",
+    "certification_status": "NO_ADJUSTMENT_REQUIRED",
+    "expected_sessions_in_window": 240,
+    "first_session": "2025-12-23",
+    "gold_run_id": "gold_run_3c0f65ed5405",
+    "last_session": "2026-12-11",
+    "methodology_version": "TECH_RISK_CORPUS_V1",
+    "missing_sessions_in_window": 95,
+    "price_basis": "NO_ADJUSTMENT_REQUIRED",
+    "sessions_count": 145,
+    "silver_mode": "ADJUSTED_CERTIFIED",
+    "silver_series_policy": "CANONICAL_CONTINUITY_V1",
+    "volume_basis": "NO_ADJUSTMENT_REQUIRED"
+  },
   "history": {
     "first_session": "2025-12-23",
     "has_full_52w_history": false,
@@ -1173,12 +1189,17 @@
   "industry": null,
   "isin": "INE333I01044",
   "metrics": {
+    "avg_volume_20": 19833.7,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_multiplier": "1.04x"
+    "volume_baseline_end": "2026-12-11",
+    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_verified": true,
+    "volume_multiplier": "1.04x",
+    "volume_sessions_in_average": 20
   },
   "price": {
     "as_of": "2026-12-11",
