@@ -271,7 +271,7 @@
   // Price-dependent values must never inherit an older dossier price basis.
   for(const key of ['pe','pb','market_cap','market_cap_crore']){d[key]=null;d.metric_availability[key]={status:'UNAVAILABLE',reason:'CURRENT_VALUATION_UNAVAILABLE'};}
   d.ratios_status={...d.ratios_status,pe:d.metric_availability.pe,pb:d.metric_availability.pb};
-  d.range={};d.metrics={};d.risk_model={};d.history=null;
+  d.range={};d.metrics={};d.risk_model={};d.history=null;d.analytics_status=null;d.analytics_reason=null;d.data_provenance=null;
   if(row&&Number.isFinite(row[2])&&/^\d{4}-\d{2}-\d{2}$/.test(row[6])){
    if(d.price?.as_of!==row[6]){d.range={};d.price={close:row[2],as_of:row[6],type:'EOD_CLOSE'};}
    else d.price={...d.price,close:row[2]};
@@ -282,9 +282,10 @@
    if(history.market_snapshot){
     const snapshot=history.market_snapshot;
     d.price={...snapshot.price};d.range={...snapshot.range};d.metrics={...snapshot.metrics};d.risk_model={...snapshot.risk_model};
+    d.analytics_status=snapshot.analytics_status||null;d.analytics_reason=snapshot.analytics_reason||null;d.data_provenance=snapshot.data_provenance||null;
    }
   }
-  catch(e){if(e.name==='AbortError')throw e;d.candles=[];d.history=null;d.range={};d.metrics={};d.risk_model={};d.history_error=e.message;}
+  catch(e){if(e.name==='AbortError')throw e;d.candles=[];d.history=null;d.range={};d.metrics={};d.risk_model={};d.analytics_status=null;d.analytics_reason=null;d.data_provenance=null;d.history_error=e.message;}
   d.range_compatible=isRangeCompatible(d.range,d.price,market.as_of);
   try{
    const valuation=await(await valuations()).json(),company=valuation.companies[symbol];
@@ -305,9 +306,52 @@
   if(row[6]!==market.as_of)notice('quoteAvailability','Last available quote: '+row[6]+'. No quote is available for this company in the current session.');
   return {ok:true,json:async()=>d};
  }
+ async function readBenchmark(){
+  const unavail=(reason,extra={})=>({contract:'BENCHMARK_INDEX_V1',status:'UNAVAILABLE',reason,series:[],...extra});
+  const idxRes=await fetch('/price-history/benchmark/index.json',{cache:'no-cache'});
+  if(!idxRes.ok)return unavail('BENCHMARK_NOT_PUBLISHED');
+  const meta=await idxRes.json();
+  if(meta?.contract!=='BENCHMARK_INDEX_V1'||meta.index_name!=='NIFTY50'||meta.return_variant!=='PRICE_RETURN'
+     ||meta.path!=='price-history/benchmark/nifty50_v1.json'||!/^[a-f0-9]{64}$/.test(meta.sha256||''))return unavail('INVALID_BENCHMARK_MANIFEST');
+  const market=await marketIndex();
+  if(meta.expected_session!==market.as_of){
+   return unavail('BENCHMARK_SESSION_MISMATCH',{expected_session:meta.expected_session,latest_session:meta.latest_session||null});
+  }
+  if(meta.status!=='AVAILABLE'){
+   return unavail(meta.reason||'BENCHMARK_STALE_OR_GAPPED',{index_name:meta.index_name||'NIFTY50',return_variant:meta.return_variant||'PRICE_RETURN',latest_session:meta.latest_session||null,missing_count:meta.missing_count??null,expected_session:meta.expected_session||null});
+  }
+  const res=await fetch('/'+meta.path,{cache:'no-cache'});
+  if(!res.ok)return unavail('BENCHMARK_PAYLOAD_MISSING');
+  const raw=await res.arrayBuffer();
+  if(await sha(raw)!==String(meta.sha256).toLowerCase())return unavail('BENCHMARK_INTEGRITY_FAILED');
+  const doc=JSON.parse(new TextDecoder().decode(raw));
+  if(doc?.contract!==meta.contract||doc.index_name!==meta.index_name||doc.return_variant!==meta.return_variant
+     ||doc.expected_session!==meta.expected_session||doc.status!=='AVAILABLE'
+     ||!Array.isArray(doc.series)||!doc.series.length||doc.series.length!==meta.count){
+   return unavail(doc?.reason||'BENCHMARK_UNAVAILABLE',{latest_session:doc?.latest_session||null,missing_count:doc?.missing_count??null});
+  }
+  let prev='';
+  for(const row of doc.series){
+   if(!row||!/^\d{4}-\d{2}-\d{2}$/.test(row.time)||row.time<=prev||!Number.isFinite(row.close)||row.close<=0){
+    return unavail('INVALID_BENCHMARK_SERIES');
+   }
+   prev=row.time;
+  }
+  if(market?.as_of&&doc.series.at(-1).time!==market.as_of){
+   return unavail('BENCHMARK_STALE_FOR_MARKET_SESSION',{latest_session:doc.series.at(-1).time,expected_session:market.as_of});
+  }
+  return doc;
+ }
+ async function benchmark({refresh=false}={}){
+  if(refresh)requests.delete('benchmark');
+  if(!requests.has('benchmark')){
+   requests.set('benchmark',readBenchmark().catch(e=>({contract:'BENCHMARK_INDEX_V1',status:'UNAVAILABLE',reason:e?.message||'BENCHMARK_LOAD_FAILED',series:[]})));
+  }
+  return requests.get('benchmark');
+ }
  function error(message){
   let box=document.getElementById('researchDataError');if(!box){box=document.createElement('p');box.id='researchDataError';box.setAttribute('role','alert');box.style.cssText='padding:16px;border:1px solid #a04b24;background:#fff4e7;color:#623314';(document.querySelector('main')||document.body).prepend(box);}box.textContent=message+' — retry by reloading this page. No example values should be used as company data.';
  }
- root.StockerboardData={statements,valuations,stock,priceHistory,error,notice,reasonText,annotateMetrics,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,clearCache};
- if(typeof module!=='undefined')module.exports={valid,reasonText,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,clearCache};
+ root.StockerboardData={statements,valuations,stock,priceHistory,benchmark,error,notice,reasonText,annotateMetrics,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,clearCache};
+ if(typeof module!=='undefined')module.exports={valid,reasonText,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,benchmark,clearCache};
 })(typeof window!=='undefined'?window:globalThis);

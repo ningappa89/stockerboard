@@ -3,6 +3,7 @@
 
     const PREFS_KEY = 'stockerboard_pro_prefs_v1';
     const PREFS_VERSION = 1;
+    const RISK_PRESETS = Object.freeze([0.5, 1, 2]);
 
     const palette = Object.freeze({
         'gain-strong': '#134e38',
@@ -71,13 +72,63 @@
             && capital > 0;
     }
 
+    function isExactTwoDecimals(value) {
+        return Number.isFinite(value) && value > 0 && value <= 1e11 && Math.abs(value * 100 - Math.round(value * 100)) < 1e-6;
+    }
+
     function cashPosition(capital, riskPercent, entry, stop) {
         if (!validSimulation(entry, stop, capital) || !Number.isFinite(riskPercent) || riskPercent <= 0 || riskPercent > 100) return null;
+        if (isExactTwoDecimals(capital) && isExactTwoDecimals(entry) && isExactTwoDecimals(stop)
+                && Math.abs(riskPercent * 100 - Math.round(riskPercent * 100)) < 1e-6 && typeof BigInt === 'function') {
+            const capP = BigInt(Math.round(capital * 100));
+            const entryP = BigInt(Math.round(entry * 100));
+            const stopP = BigInt(Math.round(stop * 100));
+            const lossP = entryP - stopP;
+            const riskBps = BigInt(Math.round(riskPercent * 100));
+            if (lossP <= 0n) return null;
+            const budgetNum = capP * riskBps;
+            const riskSizedQuantity = Number(budgetNum / (10000n * lossP));
+            const cashCappedQuantity = Number(capP / entryP);
+            const quantity = Math.min(riskSizedQuantity, cashCappedQuantity);
+            const qtyB = BigInt(quantity);
+            const riskPerShare = Number(lossP) / 100;
+            const budget = Number(budgetNum) / 1000000;
+            const allocation = Number(qtyB * entryP) / 100;
+            const plannedRisk = Number(qtyB * lossP) / 100;
+            const cashProportionPct = capP > 0n ? Number(((Number(qtyB * entryP) / Number(capP)) * 100).toFixed(2)) : 0;
+            return {
+                quantity,
+                riskPerShare,
+                budget,
+                allocation,
+                plannedRisk,
+                riskSizedQuantity,
+                cashCappedQuantity,
+                cashLimitApplied: riskSizedQuantity > cashCappedQuantity,
+                cashProportionPct,
+            };
+        }
         const riskPerShare = Number((entry - stop).toFixed(8));
         if (riskPerShare <= 0) return null;
         const budget = capital * (riskPercent / 100);
-        const quantity = Math.min(Math.floor(budget / riskPerShare), Math.floor(capital / entry));
-        return { quantity, riskPerShare, budget, allocation: quantity * entry, plannedRisk: quantity * riskPerShare };
+        const riskSizedQuantity = Math.floor(budget / riskPerShare);
+        const cashCappedQuantity = Math.floor(capital / entry);
+        let quantity = Math.min(riskSizedQuantity, cashCappedQuantity);
+        if (!Number.isSafeInteger(quantity)) return null;
+        if (quantity > 0 && (quantity * entry > capital || quantity * riskPerShare > budget)) quantity--;
+        const allocation = quantity * entry;
+        const plannedRisk = quantity * riskPerShare;
+        return {
+            quantity,
+            riskPerShare,
+            budget,
+            allocation,
+            plannedRisk,
+            riskSizedQuantity,
+            cashCappedQuantity,
+            cashLimitApplied: riskSizedQuantity > cashCappedQuantity,
+            cashProportionPct: capital > 0 ? Number(((allocation / capital) * 100).toFixed(2)) : 0,
+        };
     }
 
     function journalEvidence(entries) {
@@ -114,8 +165,13 @@
         return { groups: [...groups.values()], assessed, discipline: assessed ? 100 * followed / assessed : null };
     }
 
+    function sanitizeRiskPreset(value) {
+        const parsed = Number(value);
+        return RISK_PRESETS.includes(parsed) ? parsed : 1;
+    }
+
     function readPrefs() {
-        const defaults = { version: PREFS_VERSION, columnPreset: 'balanced', overviewExpanded: false };
+        const defaults = { version: PREFS_VERSION, columnPreset: 'balanced', overviewExpanded: false, riskPreset: 1 };
         if (typeof localStorage === 'undefined') return defaults;
         try {
             const raw = localStorage.getItem(PREFS_KEY);
@@ -126,6 +182,7 @@
                 version: PREFS_VERSION,
                 columnPreset: parsed.columnPreset === 'technical' ? 'technical' : 'balanced',
                 overviewExpanded: Boolean(parsed.overviewExpanded),
+                riskPreset: sanitizeRiskPreset(parsed.riskPreset),
             };
         } catch (_) {
             return defaults;
@@ -133,7 +190,8 @@
     }
 
     function writePrefs(patch) {
-        const next = Object.assign(readPrefs(), patch, { version: PREFS_VERSION });
+        const next = Object.assign(readPrefs(), patch || {}, { version: PREFS_VERSION });
+        next.riskPreset = sanitizeRiskPreset(next.riskPreset);
         if (typeof localStorage !== 'undefined') {
             try { localStorage.setItem(PREFS_KEY, JSON.stringify(next)); } catch (_) {}
         }
@@ -873,6 +931,11 @@
         palette,
         metricState,
         validSimulation,
+        cashPosition,
+        readPrefs,
+        writePrefs,
+        sanitizeRiskPreset,
+        RISK_PRESETS,
         setSectorView,
         setMetric,
         updateSearchStatus,
@@ -880,7 +943,6 @@
         symbols,
         quote,
         quoteRecord,
-        cashPosition,
         journalEvidence,
         validateSandbox,
         validatePlaybook,

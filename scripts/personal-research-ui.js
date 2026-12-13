@@ -249,6 +249,8 @@
         }
 
         const ul = el('ul', { className: 'sb-pr-list' });
+        const generation = Account.getSessionGeneration();
+        const panel = _activePanel;
         for (const item of snap.watchlist) {
             const li = el('li', { className: 'sb-pr-list-item' });
             const info = el('div', { className: 'sb-pr-item-meta' });
@@ -256,23 +258,25 @@
                 el('a', { href: `/stockerboard_company_overview.html?symbol=${encodeURIComponent(item.symbol)}`, className: 'sb-pr-symbol-link' }, item.symbol),
                 el('small', { className: 'sb-pr-muted' }, item.companyId ? `Issuer ${item.companyId}` : 'Unresolved issuer reference')
             );
+            const remove = async () => {
+                if (generation !== Account.getSessionGeneration() ||
+                    !Account.getSnapshot().watchlistSymbols.includes(item.symbol)) return;
+                clearWatchlistFeedback('sbDrawerWatchlistFeedback');
+                const res = await Account.toggleWatchlistSymbol(item.symbol);
+                if (generation !== Account.getSessionGeneration() || _activePanel !== panel) return;
+                if (res && !res.ok) {
+                    // The account update can rebuild the drawer before the action returns.
+                    const currentBody = document.getElementById('sbPersonalDrawer')?.querySelector('.sb-pr-body');
+                    renderWatchlistFailure(currentBody, res, remove, 'sbDrawerWatchlistFeedback');
+                } else {
+                    clearWatchlistFeedback('sbDrawerWatchlistFeedback');
+                }
+            };
             const removeBtn = el('button', {
                 type: 'button',
                 className: 'sb-pr-btn-secondary',
                 'aria-label': `Remove ${item.symbol} from watchlist`,
-                onClick: async () => {
-                    if (!Account) return;
-                    const res = await Account.toggleWatchlistSymbol(item.symbol);
-                    if (res && !res.ok) {
-                        renderWatchlistFailure(body, res, async () => {
-                            const retryRes = await Account.toggleWatchlistSymbol(item.symbol);
-                            if (retryRes && !retryRes.ok) renderWatchlistFailure(body, retryRes, null, 'sbDrawerWatchlistFeedback');
-                            else clearWatchlistFeedback('sbDrawerWatchlistFeedback');
-                        }, 'sbDrawerWatchlistFeedback');
-                    } else {
-                        clearWatchlistFeedback('sbDrawerWatchlistFeedback');
-                    }
-                },
+                onClick: remove,
             }, 'Remove');
             li.append(info, removeBtn);
             ul.append(li);
@@ -1012,17 +1016,24 @@
             btnWl.onclick = async () => {
                 const sym = getCurrentCompanySymbol();
                 if (!sym) return;
-                clearWatchlistFeedback();
-                const res = await Account.toggleWatchlistSymbol(sym);
-                if (res && !res.ok) {
-                    if (res.code === 'GUEST_LIMIT_REACHED') {
-                        if (typeof root.openWatchlistLimitModal === 'function') root.openWatchlistLimitModal(sym);
-                        else openDrawer('watchlist');
-                    } else {
-                        const host = btnWl.closest?.('.hero-action-buttons') || btnWl.parentElement;
-                        renderWatchlistFailure(host, res, () => btnWl.onclick(), 'sbWatchlistFeedback');
+                const generation = Account.getSessionGeneration();
+                const wasSaved = Account.getSnapshot().watchlistSymbols.includes(sym);
+                const isCurrent = () => generation === Account.getSessionGeneration() && sym === getCurrentCompanySymbol();
+                const change = async () => {
+                    if (!isCurrent() || Account.getSnapshot().watchlistSymbols.includes(sym) !== wasSaved) return;
+                    clearWatchlistFeedback();
+                    const res = await Account.toggleWatchlistSymbol(sym);
+                    if (isCurrent() && res && !res.ok) {
+                        if (res.code === 'GUEST_LIMIT_REACHED') {
+                            if (typeof root.openWatchlistLimitModal === 'function') root.openWatchlistLimitModal(sym);
+                            else openDrawer('watchlist');
+                        } else {
+                            const host = btnWl.closest?.('.hero-action-buttons') || btnWl.parentElement;
+                            renderWatchlistFailure(host, res, change);
+                        }
                     }
-                }
+                };
+                return change();
             };
         }
 
@@ -1077,10 +1088,7 @@
         const retryBtn = el('button', {
             type: 'button',
             className: 'sb-pr-btn-secondary',
-            onClick: async () => {
-                clearWatchlistFeedback(feedbackId);
-                if (typeof retryFn === 'function') return await retryFn();
-            },
+            onClick: retryFn,
         }, 'Retry');
         const box = el('div', {
             id: feedbackId,
