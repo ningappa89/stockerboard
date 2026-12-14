@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE463A01038",
   "canonical_company_id": "CMP_BERGEPAINT",
-  "price": {
-    "as_of": "2026-10-09",
-    "close": 471.9,
-    "type": "EOD_CLOSE",
-    "value": 471.9,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 471.9,
-  "price_as_of": "2026-10-09",
-  "pe": 45.2011,
-  "pb": 7.94,
   "roe": 17.2086,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.0917,
   "current_ratio": 2.1151,
-  "market_cap": 550236726982.7999,
-  "market_cap_crore": 55023.67,
   "revenue": 122632400000.0,
   "revenue_crore": 12263.24,
   "pat": 12179900000.0,
@@ -41,12 +27,12 @@
   "bvps": 59.43296129889608,
   "ratios_status": {
     "pe": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "AVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "BERGER PAINTS (I) LTD",
     "industry": "EQ",
     "isin": "INE463A01038",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 55023.67,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_BERGEPAINT_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 550236726982.7999
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 471.9,
-        "key": "PRICE",
-        "lineage_ref": "BERGEPAINT.NS_2026-10-09",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 471.9
-      },
-      "price_as_of": "2026-10-09"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 471.9,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -412,57 +359,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "BERGEPAINT",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 55023.67,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_BERGEPAINT_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 550236726982.7999
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 7.94,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_BERGEPAINT_2026-10-09_P_B",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 7.94
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 45.2,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_BERGEPAINT_2026-10-09_P_E",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 45.2011
-      }
-    }
+    "symbol": "BERGEPAINT"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

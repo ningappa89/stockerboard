@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE0JPD01013",
   "canonical_company_id": "CMP_SANATHAN",
-  "price": {
-    "as_of": "2026-10-09",
-    "close": 503.2,
-    "type": "EOD_CLOSE",
-    "value": 503.2,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 503.2,
-  "price_as_of": "2026-10-09",
-  "pe": 69.9861,
-  "pb": 2.2687,
   "roe": 4.2037,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.7944,
   "current_ratio": 1.07,
-  "market_cap": 42472122488.8,
-  "market_cap_crore": 4247.21,
   "revenue": 44005800000.0,
   "revenue_crore": 4400.58,
   "pat": 607400000.0,
@@ -41,12 +27,12 @@
   "bvps": 221.7985748765945,
   "ratios_status": {
     "pe": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "AVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "Sanathan Textiles Limited",
     "industry": "EQ",
     "isin": "INE0JPD01013",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 4247.21,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_SANATHAN_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 42472122488.8
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 503.2,
-        "key": "PRICE",
-        "lineage_ref": "SANATHAN.NS_2026-10-09",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 503.2
-      },
-      "price_as_of": "2026-10-09"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 503.2,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -412,57 +359,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "SANATHAN",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 4247.21,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_SANATHAN_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 42472122488.8
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 2.27,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_SANATHAN_2026-10-09_P_B",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 2.2687
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 69.99,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_SANATHAN_2026-10-09_P_E",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 69.9861
-      }
-    }
+    "symbol": "SANATHAN"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

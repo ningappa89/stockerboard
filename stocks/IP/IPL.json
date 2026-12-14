@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE0D6701023",
   "canonical_company_id": "CMP_IPL",
-  "price": {
-    "as_of": "2026-10-09",
-    "close": 128.95,
-    "type": "EOD_CLOSE",
-    "value": 128.95,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 128.95,
-  "price_as_of": "2026-10-09",
-  "pe": 10.4076,
-  "pb": 1.4697,
   "roe": 12.5477,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.1058,
   "current_ratio": 3.192,
-  "market_cap": 14850334356.6,
-  "market_cap_crore": 1485.03,
   "revenue": 13091800000.0,
   "revenue_crore": 1309.18,
   "pat": 1426100000.0,
@@ -41,12 +27,12 @@
   "bvps": 87.74133556265063,
   "ratios_status": {
     "pe": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "AVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "India Pesticides Limited",
     "industry": "EQ",
     "isin": "INE0D6701023",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 1485.03,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_IPL_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 14850334356.6
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 128.95,
-        "key": "PRICE",
-        "lineage_ref": "IPL.NS_2026-10-09",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 128.95
-      },
-      "price_as_of": "2026-10-09"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 128.95,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -412,57 +359,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "IPL",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 1485.03,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_IPL_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 14850334356.6
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 1.47,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_IPL_2026-10-09_P_B",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 1.4697
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 10.41,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_IPL_2026-10-09_P_E",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 10.4076
-      }
-    }
+    "symbol": "IPL"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE419M01027",
   "canonical_company_id": "CMP_TDPOWERSYS",
-  "price": {
-    "as_of": "2026-10-09",
-    "close": 793.75,
-    "type": "EOD_CLOSE",
-    "value": 793.75,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 793.75,
-  "price_as_of": "2026-10-09",
-  "pe": 45.0994,
-  "pb": 23.1406,
   "roe": null,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.0169,
   "current_ratio": 1.9518,
-  "market_cap": 248012632625.0,
-  "market_cap_crore": 24801.26,
   "revenue": 21243892000.0,
   "revenue_crore": 2124.39,
   "pat": 2749943000.0,
@@ -41,12 +27,12 @@
   "bvps": 68.6083581181121,
   "ratios_status": {
     "pe": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "UNAVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "TD POWER SYSTEMS LTD.",
     "industry": "EQ",
     "isin": "INE419M01027",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 24801.26,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_TDPOWERSYS_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 248012632625.0
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 793.75,
-        "key": "PRICE",
-        "lineage_ref": "TDPOWERSYS.NS_2026-10-09",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 793.75
-      },
-      "price_as_of": "2026-10-09"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 793.75,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -410,57 +357,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "TDPOWERSYS",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 24801.26,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_TDPOWERSYS_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 248012632625.0
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 23.14,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_TDPOWERSYS_2026-10-09_P_B",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 23.1406
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 45.1,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_TDPOWERSYS_2026-10-09_P_E",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 45.0994
-      }
-    }
+    "symbol": "TDPOWERSYS"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

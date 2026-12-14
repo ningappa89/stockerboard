@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE179G01029",
   "canonical_company_id": "CMP_DAVANGERE",
-  "price": {
-    "as_of": "2026-10-09",
-    "close": 2.26,
-    "type": "EOD_CLOSE",
-    "value": 2.26,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 2.26,
-  "price_as_of": "2026-10-09",
-  "pe": 10.7619,
-  "pb": 0.6402,
   "roe": 1.9907,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.4953,
   "current_ratio": 1.9647,
-  "market_cap": 3231779203.48,
-  "market_cap_crore": 323.18,
   "revenue": 2494181000.0,
   "revenue_crore": 249.42,
   "pat": 81409000.0,
@@ -41,12 +27,12 @@
   "bvps": 3.530187052294584,
   "ratios_status": {
     "pe": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "AVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "Davangere Sugar Company Limite",
     "industry": "EQ",
     "isin": "INE179G01029",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 323.18,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_DAVANGERE_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 3231779203.48
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 2.26,
-        "key": "PRICE",
-        "lineage_ref": "DAVANGERE.NS_2026-10-09",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 2.26
-      },
-      "price_as_of": "2026-10-09"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 2.26,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -412,57 +359,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "DAVANGERE",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 323.18,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_DAVANGERE_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 3231779203.48
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 0.64,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_DAVANGERE_2026-10-09_P_B",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "STANDALONE",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 0.6402
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 10.76,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_DAVANGERE_2026-10-09_P_E",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "STANDALONE",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 10.7619
-      }
-    }
+    "symbol": "DAVANGERE"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

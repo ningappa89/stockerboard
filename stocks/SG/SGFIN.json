@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE618R01015",
   "canonical_company_id": "CMP_SGFIN",
-  "price": {
-    "as_of": "2026-10-09",
-    "close": 676.05,
-    "type": "EOD_CLOSE",
-    "value": 676.05,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 676.05,
-  "price_as_of": "2026-10-09",
-  "pe": null,
-  "pb": 3.0508,
   "roe": null,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.0347,
   "current_ratio": null,
-  "market_cap": 44548314750.0,
-  "market_cap_crore": 4454.83,
   "revenue": 3853024000.0,
   "revenue_crore": 385.3,
   "pat": 1568187000.0,
@@ -42,11 +28,11 @@
   "ratios_status": {
     "pe": {
       "status": "UNAVAILABLE",
-      "reason": "MISSING_EPS"
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "UNAVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "NO_CERTIFIED_ASOF_RATIO_VALUE"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -266,40 +248,6 @@
     "company_name": "SG FINSERVE LIMITED",
     "industry": "EQ",
     "isin": "INE618R01015",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 4454.83,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_SGFIN_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 44548314750.0
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 676.05,
-        "key": "PRICE",
-        "lineage_ref": "SGFIN.NS_2026-10-09",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 676.05
-      },
-      "price_as_of": "2026-10-09"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -339,7 +287,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 676.05,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -407,57 +354,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "SGFIN",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 4454.83,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_SGFIN_2026-10-09_MARKET_CAP",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 44548314750.0
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 3.05,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_SGFIN_2026-10-09_P_B",
-        "price_as_of": "2026-10-09",
-        "reason": "OK",
-        "scope": "STANDALONE",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 3.0508
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": null,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_SGFIN_2026-10-09_P_E",
-        "price_as_of": "2026-10-09",
-        "reason": "MISSING_EPS",
-        "scope": "STANDALONE",
-        "snapshot_as_of": "2026-10-09",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "UNAVAILABLE",
-        "unit": "RATIO",
-        "value": null
-      }
-    }
+    "symbol": "SGFIN"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

@@ -204,6 +204,7 @@
   if(!sidecar.ok||(await sidecar.text()).trim().split(/\s+/)[0]!==await sha(raw))throw Error('Valuation integrity check failed');
   const d=JSON.parse(new TextDecoder().decode(raw));
   if(d.contract_version!=='VALUATION_GOLD_V1.1.0'||!d.companies)throw Error('Unsupported valuation release');
+  if(d.export_revision&&d.export_revision!=='VALUATION_PROVENANCE_V4')throw Error('Unsupported valuation export revision ('+d.export_revision+'). Reload the page for the current release.');
   if(d.statement_release&&d.statement_release!==(await index()).release_id)throw Error('Valuation and financial releases do not match');
   if(d.market_sha256){
    const market=await marketSnapshot();
@@ -263,18 +264,25 @@
   const shard=symbol.slice(0,2).replace(/[^A-Z0-9]/g,'_').padEnd(2,'_');
   const r=await fetch('/stocks/'+shard+'/'+encodeURIComponent(symbol)+'.json',{cache:'no-cache',signal});
   if(!r.ok)throw Error('Company dossier unavailable');const d=await r.json();if(d.symbol!==symbol)throw Error('Dossier identity mismatch');
+  if(d.shard_contract_version==='PUBLIC_STOCKS_V3'&&d.market_data_owner!=='CANONICAL_MARKET_AND_VALUATION_EXPORTS')throw Error('Mixed shard contract mismatch. Reload the page.');
   const market=await marketIndex(),row=market.stocks.find(x=>x[0]===symbol);
   if(!row)throw Error('Company is outside the current published market universe');
   d.sector=row[5]||'Sector awaiting verification';d.industry=d.industry==='EQ'?'Industry awaiting verification':d.industry;
   d.metric_availability={...d.ratios_status};
   d.market_session_date=market.as_of;
+  // Strip any mutable market-dependent fields even if an un-migrated shard is loaded.
+  if(d.v2_canonical&&typeof d.v2_canonical==='object'){
+   d.v2_canonical={...d.v2_canonical};
+   delete d.v2_canonical.valuation;delete d.v2_canonical.price;delete d.v2_canonical.market;
+   delete d.v2_canonical.candles;delete d.v2_canonical.range;delete d.v2_canonical.metrics;delete d.v2_canonical.risk_model;
+  }
   // Price-dependent values must never inherit an older dossier price basis.
   for(const key of ['pe','pb','market_cap','market_cap_crore']){d[key]=null;d.metric_availability[key]={status:'UNAVAILABLE',reason:'CURRENT_VALUATION_UNAVAILABLE'};}
   d.ratios_status={...d.ratios_status,pe:d.metric_availability.pe,pb:d.metric_availability.pb};
+  d.price={close:null,as_of:null,type:'EOD_CLOSE'};d.cmp=null;d.price_as_of=null;d.candles=[];
   d.range={};d.metrics={};d.risk_model={};d.history=null;d.analytics_status=null;d.analytics_reason=null;d.data_provenance=null;
   if(row&&Number.isFinite(row[2])&&/^\d{4}-\d{2}-\d{2}$/.test(row[6])){
-   if(d.price?.as_of!==row[6]){d.range={};d.price={close:row[2],as_of:row[6],type:'EOD_CLOSE'};}
-   else d.price={...d.price,close:row[2]};
+   d.price={close:row[2],as_of:row[6],type:'EOD_CLOSE'};
    d.cmp=row[2];d.price_as_of=row[6];
   }
   try{
@@ -294,7 +302,7 @@
      const cell=company.metrics[key];d[field]=cell?.status==='AVAILABLE'?cell.value:null;d.metric_availability[field]=cell;
     }
     d.market_cap_crore=Number.isFinite(d.market_cap)?d.market_cap/1e7:null;
-    d.ratios_status.pe=d.metric_availability.pe;d.ratios_status.pb=d.metric_availability.pb;
+    d.ratios_status.pe=d.metric_availability.pe;d.ratios_status.pb=d.metric_availability.pb;d.ratios_status.market_cap=d.metric_availability.market_cap;
     d.valuation_as_of=company.valuation_date;
     if(company.identity_status&&company.identity_status!=='RESOLVED'){
      for(const key of ['roe','roce','revenue','pat','eps','net_margin_pct','bvps','debt_to_equity','current_ratio']){d[key]=null;d.metric_availability[key]={status:'UNAVAILABLE',reason:'UNRESOLVED_CURRENT_IDENTITY'};}

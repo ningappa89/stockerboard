@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE219Y01026",
   "canonical_company_id": "CMP_RMDRIP",
-  "price": {
-    "as_of": "2026-07-28",
-    "close": 18.02,
-    "type": "EOD_CLOSE",
-    "value": 18.02,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 18.02,
-  "price_as_of": "2026-07-28",
-  "pe": 5.2081,
-  "pb": 6.8585,
   "roe": null,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.4765,
   "current_ratio": 3.0666,
-  "market_cap": 7716678849.42,
-  "market_cap_crore": 771.67,
   "revenue": 2072910000.0,
   "revenue_crore": 207.29,
   "pat": 350690000.0,
@@ -41,12 +27,12 @@
   "bvps": 4.504091273018415,
   "ratios_status": {
     "pe": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "UNAVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "R M DRIP AND SPRINKLERS SYSTEM",
     "industry": "EQ",
     "isin": "INE219Y01026",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 771.67,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_RMDRIP_2026-07-28_MARKET_CAP",
-        "price_as_of": "2026-07-28",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-07-28",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 7716678849.42
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 18.02,
-        "key": "PRICE",
-        "lineage_ref": "RMDRIP.NS_2026-07-28",
-        "price_as_of": "2026-07-28",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 18.02
-      },
-      "price_as_of": "2026-07-28"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 18.02,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -410,57 +357,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "RMDRIP",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 771.67,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_RMDRIP_2026-07-28_MARKET_CAP",
-        "price_as_of": "2026-07-28",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-07-28",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 7716678849.42
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 6.86,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_RMDRIP_2026-07-28_P_B",
-        "price_as_of": "2026-07-28",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-07-28",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 6.8585
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 5.21,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_RMDRIP_2026-07-28_P_E",
-        "price_as_of": "2026-07-28",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-07-28",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 5.2081
-      }
-    }
+    "symbol": "RMDRIP"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

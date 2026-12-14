@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE878E01021",
   "canonical_company_id": "CMP_SETCO",
-  "price": {
-    "as_of": "2026-04-08",
-    "close": 23.98,
-    "type": "EOD_CLOSE",
-    "value": 23.98,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 23.98,
-  "price_as_of": "2026-04-08",
-  "pe": null,
-  "pb": null,
   "roe": null,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": null,
   "current_ratio": 0.1882,
-  "market_cap": 3207739254.5,
-  "market_cap_crore": 320.77,
   "revenue": null,
   "revenue_crore": null,
   "pat": null,
@@ -42,11 +28,11 @@
   "ratios_status": {
     "pe": {
       "status": "UNAVAILABLE",
-      "reason": "MISSING_EPS"
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
       "status": "UNAVAILABLE",
-      "reason": "NON_POSITIVE_BOOK_VALUE"
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "UNAVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "SETCO AUTOMOTIVE LTD.",
     "industry": "EQ",
     "isin": "INE878E01021",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 320.77,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_SETCO_2026-04-08_MARKET_CAP",
-        "price_as_of": "2026-04-08",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-04-08",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 3207739254.5
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 23.98,
-        "key": "PRICE",
-        "lineage_ref": "SETCO.NS_2026-04-08",
-        "price_as_of": "2026-04-08",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 23.98
-      },
-      "price_as_of": "2026-04-08"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 23.98,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -409,57 +356,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "SETCO",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 320.77,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_SETCO_2026-04-08_MARKET_CAP",
-        "price_as_of": "2026-04-08",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-04-08",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 3207739254.5
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": null,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_SETCO_2026-04-08_P_B",
-        "price_as_of": "2026-04-08",
-        "reason": "NON_POSITIVE_BOOK_VALUE",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-04-08",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "UNAVAILABLE",
-        "unit": "RATIO",
-        "value": null
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": null,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_SETCO_2026-04-08_P_E",
-        "price_as_of": "2026-04-08",
-        "reason": "MISSING_EPS",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-04-08",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "UNAVAILABLE",
-        "unit": "RATIO",
-        "value": null
-      }
-    }
+    "symbol": "SETCO"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

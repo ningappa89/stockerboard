@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE341R01014",
   "canonical_company_id": "CMP_DTIL",
-  "price": {
-    "as_of": "2026-09-02",
-    "close": 149.95,
-    "type": "EOD_CLOSE",
-    "value": 149.95,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 149.95,
-  "price_as_of": "2026-09-02",
-  "pe": null,
-  "pb": 0.2976,
   "roe": null,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.4702,
   "current_ratio": 0.6963,
-  "market_cap": 1575588678.65,
-  "market_cap_crore": 157.56,
   "revenue": 4413150000.0,
   "revenue_crore": 441.31,
   "pat": -123392000.0,
@@ -42,11 +28,11 @@
   "ratios_status": {
     "pe": {
       "status": "UNAVAILABLE",
-      "reason": "NEGATIVE_EARNINGS"
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "UNAVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "Dhunseri Tea & Industries Ltd",
     "industry": "EQ",
     "isin": "INE341R01014",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 157.56,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_DTIL_2026-09-02_MARKET_CAP",
-        "price_as_of": "2026-09-02",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-09-02",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 1575588678.65
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 149.95,
-        "key": "PRICE",
-        "lineage_ref": "DTIL.NS_2026-09-02",
-        "price_as_of": "2026-09-02",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 149.95
-      },
-      "price_as_of": "2026-09-02"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 149.95,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -410,57 +357,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "DTIL",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 157.56,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_DTIL_2026-09-02_MARKET_CAP",
-        "price_as_of": "2026-09-02",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-09-02",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 1575588678.65
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 0.3,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_DTIL_2026-09-02_P_B",
-        "price_as_of": "2026-09-02",
-        "reason": "OK",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-09-02",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 0.2976
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": null,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_DTIL_2026-09-02_P_E",
-        "price_as_of": "2026-09-02",
-        "reason": "NEGATIVE_EARNINGS",
-        "scope": "CONSOLIDATED",
-        "snapshot_as_of": "2026-09-02",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "UNAVAILABLE",
-        "unit": "RATIO",
-        "value": null
-      }
-    }
+    "symbol": "DTIL"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE099F01013",
   "canonical_company_id": "CMP_SREEL",
-  "price": {
-    "as_of": "2026-09-11",
-    "close": 333.27,
-    "type": "EOD_CLOSE",
-    "value": 333.27,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 333.27,
-  "price_as_of": "2026-09-11",
-  "pe": 23.5194,
-  "pb": 1.5504,
   "roe": 5.9891,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.0,
   "current_ratio": 1.1181,
-  "market_cap": 7716870849.24,
-  "market_cap_crore": 771.69,
   "revenue": 2579331000.0,
   "revenue_crore": 257.93,
   "pat": 327960000.0,
@@ -41,12 +27,12 @@
   "bvps": 214.95428289996136,
   "ratios_status": {
     "pe": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "AVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "SREELEATHERS LTD.",
     "industry": "EQ",
     "isin": "INE099F01013",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 771.69,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_SREEL_2026-09-11_MARKET_CAP",
-        "price_as_of": "2026-09-11",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-09-11",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 7716870849.24
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 333.27,
-        "key": "PRICE",
-        "lineage_ref": "SREEL.NS_2026-09-11",
-        "price_as_of": "2026-09-11",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 333.27
-      },
-      "price_as_of": "2026-09-11"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 333.27,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -412,57 +359,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "SREEL",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 771.69,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_SREEL_2026-09-11_MARKET_CAP",
-        "price_as_of": "2026-09-11",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-09-11",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 7716870849.24
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 1.55,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_SREEL_2026-09-11_P_B",
-        "price_as_of": "2026-09-11",
-        "reason": "OK",
-        "scope": "STANDALONE",
-        "snapshot_as_of": "2026-09-11",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 1.5504
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 23.52,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_SREEL_2026-09-11_P_E",
-        "price_as_of": "2026-09-11",
-        "reason": "OK",
-        "scope": "STANDALONE",
-        "snapshot_as_of": "2026-09-11",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 23.5194
-      }
-    }
+    "symbol": "SREEL"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }

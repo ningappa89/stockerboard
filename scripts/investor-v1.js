@@ -485,16 +485,17 @@
                 ['ROCE', formatSemanticValue(stock.roce, status.roce || rat.ROCE, {suffix: '%', digits: 1}), status.roce || rat.ROCE]
             ], reportingContext(stock.roe != null ? rat.ROE : (stock.standalone_roe != null ? {financial_period_end: stock.standalone_roe_period_end, scope: 'STANDALONE'} : rat.ROE))),
             summaryGroup('Valuation', [
-                ['P/E', formatSemanticValue(stock.pe, status.pe || val.P_E, {suffix: 'x', digits: 1}), status.pe || val.P_E],
-                ['P/B', formatSemanticValue(stock.pb, status.pb || val.P_B, {suffix: 'x', digits: 2}), status.pb || val.P_B],
+                ['P/E', formatSemanticValue(stock.pe, status.pe || stock.metric_availability?.pe || val.P_E, {suffix: 'x', digits: 1}), status.pe || stock.metric_availability?.pe || val.P_E],
+                ['P/B', formatSemanticValue(stock.pb, status.pb || stock.metric_availability?.pb || val.P_B, {suffix: 'x', digits: 2}), status.pb || stock.metric_availability?.pb || val.P_B],
                 ['Book value / share', formatSemanticValue(stock.bvps, bs.BVPS, {prefix: '₹', digits: 2}), bs.BVPS]
-            ], `Price as of ${val.P_E?.price_as_of || stock.price_as_of || 'date unavailable'}`)
+            ], `Price as of ${stock.valuation_as_of || val.P_E?.price_as_of || stock.price_as_of || 'date unavailable'}`)
         );
         const valuationGrid = document.getElementById('investorValuationGrid');
         if (valuationGrid && grid.lastElementChild) valuationGrid.replaceChildren(grid.lastElementChild);
         const marketCap = document.getElementById('dossierMarketCap');
         if (marketCap) {
-            const mcapVal = formatSemanticValue(stock.market_cap_crore, val.MARKET_CAP, {prefix: '₹', suffix: ' Cr', digits: 0});
+            const mcapMeta = stock.metric_availability?.market_cap || status.market_cap || val.MARKET_CAP;
+            const mcapVal = formatSemanticValue(stock.market_cap_crore, mcapMeta, {prefix: '₹', suffix: ' Cr', digits: 0});
             marketCap.textContent = mcapVal === '— Not available' ? 'Market cap — Not available' : `Market cap ${mcapVal}`;
         }
         for (const [id, metric] of [['dossierTblNetDebt', 'NET_DEBT'], ['dossierTblWorkingCapital', 'WORKING_CAPITAL'], ['dossierTblBookValue', 'BOOK_VALUE']]) {

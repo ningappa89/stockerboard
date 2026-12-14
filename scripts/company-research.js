@@ -309,9 +309,9 @@
   if(statusEl)statusEl.textContent=`Reporting scope: ${scope.toLowerCase()} · EOD published date: ${row[6]||'—'}`;
   byId('researchContent').replaceChildren();
   const metrics={
-   pe:valDoc?.metrics?.P_E||latest(doc,'ratios','P_E',scope),
-   pb:valDoc?.metrics?.P_B||latest(doc,'ratios','P_B',scope),
-   mcap:valDoc?.metrics?.MARKET_CAP||latest(doc,'ratios','MARKET_CAP',scope),
+   pe:valDoc?.metrics?.P_E||{status:'UNAVAILABLE',value:null,reason:'CURRENT_VALUATION_UNAVAILABLE'},
+   pb:valDoc?.metrics?.P_B||{status:'UNAVAILABLE',value:null,reason:'CURRENT_VALUATION_UNAVAILABLE'},
+   mcap:valDoc?.metrics?.MARKET_CAP||{status:'UNAVAILABLE',value:null,reason:'CURRENT_VALUATION_UNAVAILABLE'},
    roe:latest(doc,'ratios','ROE',scope),
    de:latest(doc,'ratios','DEBT_TO_EQUITY',scope),
    revenue:latest(doc,'ttm','REVENUE_FROM_OPERATIONS',scope),
@@ -373,7 +373,7 @@
     highlights.append(el('p','','Verified growth measures are unavailable for this scope.'));
    }
    byId('researchContent').append(highlights);
-   loadChart(doc.symbol,chart);
+   loadChart(doc.symbol,chart,row[6],row[2]);
   }
 
   const evidence=el('details','research-card');
@@ -385,15 +385,14 @@
   byId('researchContent').append(evidence);
  }
 
- async function loadChart(symbol,host){
+ async function loadChart(symbol,host,expectedDate,expectedClose){
   try{
-   const shard=symbol.slice(0,2).replace(/[^A-Z0-9]/g,'_').padEnd(2,'_');
-   const r=await fetch('/stocks/'+shard+'/'+encodeURIComponent(symbol)+'.json');
-   if(!r.ok)throw Error();
-   const data=await r.json();
-   if(data.symbol!==symbol)throw Error();
+   if(typeof root.StockerboardData?.priceHistory!=='function'||!expectedDate)throw Error();
+   const data=await root.StockerboardData.priceHistory(symbol,expectedDate);
+   if(!data||data.symbol!==symbol)throw Error();
    const rows=(data.candles||[]).filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.time)&&Number.isFinite(p.close)&&p.close>0).sort((a,b)=>a.time.localeCompare(b.time));
    if(rows.length<2)throw Error();
+   if(Number.isFinite(expectedClose)&&Math.abs(rows.at(-1).close-expectedClose)>0.011)throw Error();
 
    host.replaceChildren();
    const headerRow=el('div','chart-header-row');
@@ -625,35 +624,37 @@
    };
   }
 
-  // Initial price from market universe row
+  // Initial price from canonical market_universe_index_v1 row (never overwritten by stale shard)
   if(Number.isFinite(row[2])){
    byId('heroPrice').textContent='₹'+row[2].toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
   }
 
-  // Load verified dossier for range & 1D change
+  const rLow=byId('range52Low'),rHigh=byId('range52High'),rFill=byId('rangeFill');
+  if(rLow)rLow.textContent='—';
+  if(rHigh)rHigh.textContent='—';
+  if(rFill)rFill.style.width='0%';
+
+  // Resolve verified current price history & range strictly via canonical StockerboardData
   try{
-   const shard=symbol.slice(0,2).replace(/[^A-Z0-9]/g,'_').padEnd(2,'_');
-   const res=await fetch('/stocks/'+shard+'/'+encodeURIComponent(symbol)+'.json');
-   if(res.ok){
-    const d=await res.json();
-    if(d.symbol===symbol){
-     // Range
-     if(d.range&&Number.isFinite(d.range.low_52w)&&Number.isFinite(d.range.high_52w)){
-      byId('range52Low').textContent='₹'+d.range.low_52w.toLocaleString('en-IN',{maximumFractionDigits:0});
-      byId('range52High').textContent='₹'+d.range.high_52w.toLocaleString('en-IN',{maximumFractionDigits:0});
-      const posPct=Number.isFinite(d.range.range_position_pct)?Math.max(0,Math.min(100,d.range.range_position_pct)):50;
-      byId('rangeFill').style.width=posPct+'%';
-     }
-     // Price & 1D Change
-     if(d.price&&Number.isFinite(d.price.close)){
-      byId('heroPrice').textContent='₹'+d.price.close.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-      const chgPill=byId('heroChangePill');
-      if(chgPill&&Number.isFinite(d.price.change)&&Number.isFinite(d.price.change_pct)){
-       const isPos=d.price.change>=0;
-       chgPill.className='price-change-pill '+(isPos?'return-pos':'return-neg');
-       const sign=isPos?'+':'';
-       chgPill.textContent=`${isPos?'▲':'▼'} ${sign}₹${d.price.change.toFixed(2)} (${sign}${d.price.change_pct.toFixed(2)}%) 1D`;
-      }
+   if(typeof root.StockerboardData?.priceHistory==='function'&&row[6]){
+    const h=await root.StockerboardData.priceHistory(symbol,row[6]);
+    const snap=h?.market_snapshot||{};
+    const isRangeOk=typeof root.StockerboardData?.isRangeCompatible==='function'
+     ?root.StockerboardData.isRangeCompatible(snap.range,snap.price||{close:row[2],as_of:row[6]},row[6])
+     :(snap.range&&Number.isFinite(snap.range.low_52w)&&Number.isFinite(snap.range.high_52w));
+    if(isRangeOk&&snap.range&&Number.isFinite(snap.range.low_52w)&&Number.isFinite(snap.range.high_52w)){
+     if(rLow)rLow.textContent='₹'+snap.range.low_52w.toLocaleString('en-IN',{maximumFractionDigits:0});
+     if(rHigh)rHigh.textContent='₹'+snap.range.high_52w.toLocaleString('en-IN',{maximumFractionDigits:0});
+     const posPct=Number.isFinite(snap.range.range_position_pct)?Math.max(0,Math.min(100,snap.range.range_position_pct)):50;
+     if(rFill)rFill.style.width=posPct+'%';
+    }
+    if(snap.price&&snap.price.as_of===row[6]&&Number.isFinite(snap.price.close)&&(!Number.isFinite(row[2])||Math.abs(snap.price.close-row[2])<=0.011)){
+     const chgPill=byId('heroChangePill');
+     if(chgPill&&Number.isFinite(snap.price.change)&&Number.isFinite(snap.price.change_pct)){
+      const isPos=snap.price.change>=0;
+      chgPill.className='price-change-pill '+(isPos?'return-pos':'return-neg');
+      const sign=isPos?'+':'';
+      chgPill.textContent=`${isPos?'▲':'▼'} ${sign}₹${snap.price.change.toFixed(2)} (${sign}${snap.price.change_pct.toFixed(2)}%) 1D`;
      }
     }
    }

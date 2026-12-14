@@ -5,26 +5,12 @@
   "industry": "EQ",
   "isin": "INE0PEQ01016",
   "canonical_company_id": "CMP_RBZJEWEL",
-  "price": {
-    "as_of": "2026-09-07",
-    "close": 190.71,
-    "type": "EOD_CLOSE",
-    "value": 190.71,
-    "change": 0,
-    "change_pct": null
-  },
-  "cmp": 190.71,
-  "price_as_of": "2026-09-07",
-  "pe": 13.4397,
-  "pb": 2.5443,
   "roe": 20.1136,
   "standalone_roe": null,
   "standalone_roe_period_end": null,
   "roce": null,
   "debt_to_equity": 0.4702,
   "current_ratio": 2.9898,
-  "market_cap": 7628400000.0,
-  "market_cap_crore": 762.84,
   "revenue": 6817017000.0,
   "revenue_crore": 681.7,
   "pat": 567666000.0,
@@ -41,12 +27,12 @@
   "bvps": 74.955775,
   "ratios_status": {
     "pe": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "pb": {
-      "status": "AVAILABLE",
-      "reason": "OK"
+      "status": "UNAVAILABLE",
+      "reason": "MARKET_VALUATION_EXPORT_REQUIRED"
     },
     "roe": {
       "status": "AVAILABLE",
@@ -65,10 +51,6 @@
       "reason": "OK"
     }
   },
-  "candles": [],
-  "range": {},
-  "metrics": {},
-  "risk_model": {},
   "analytics_status": "AVAILABLE",
   "analytics_reason": null,
   "v2_canonical": {
@@ -268,40 +250,6 @@
     "company_name": "RBZ JEWELLERS LIMITED",
     "industry": "EQ",
     "isin": "INE0PEQ01016",
-    "market": {
-      "market_cap": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 762.84,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_RBZJEWEL_2026-09-07_MARKET_CAP",
-        "price_as_of": "2026-09-07",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-09-07",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 7628400000.0
-      },
-      "price": {
-        "contract_version": "OHLC_V1",
-        "display_unit": "INR",
-        "display_value": 190.71,
-        "key": "PRICE",
-        "lineage_ref": "RBZJEWEL.NS_2026-09-07",
-        "price_as_of": "2026-09-07",
-        "reason": "OK",
-        "scope": null,
-        "source_layer": "OHLC",
-        "source_release": "OHLC_PROD_20261009",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 190.71
-      },
-      "price_as_of": "2026-09-07"
-    },
     "metadata": {
       "contract_sha256": "3e9e7b9cd7aecdcb6b13b32edc9f65b2b714ca7fc401db80640c311954f115fa",
       "dossier_contract": "DOSSIER_V2_FY26_ROE_1.0.0",
@@ -341,7 +289,6 @@
         "valuation_gold": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939"
       }
     },
-    "price": 190.71,
     "ratios": {
       "CURRENT_RATIO": {
         "contract_version": "FINANCIAL_RATIOS_GOLD_V1.0.2",
@@ -412,57 +359,9 @@
     },
     "schema_version": "2.0.0-shadow",
     "sector": "EQUITY",
-    "symbol": "RBZJEWEL",
-    "valuation": {
-      "MARKET_CAP": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "CRORE",
-        "display_value": 762.84,
-        "key": "MARKET_CAP",
-        "lineage_ref": "EVAL_SESS_CMP_RBZJEWEL_2026-09-07_MARKET_CAP",
-        "price_as_of": "2026-09-07",
-        "reason": "OK",
-        "scope": "COMPANY",
-        "snapshot_as_of": "2026-09-07",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "INR",
-        "value": 7628400000.0
-      },
-      "P_B": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 2.54,
-        "key": "P_B",
-        "lineage_ref": "EVAL_SESS_CMP_RBZJEWEL_2026-09-07_P_B",
-        "price_as_of": "2026-09-07",
-        "reason": "OK",
-        "scope": "STANDALONE",
-        "snapshot_as_of": "2026-09-07",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 2.5443
-      },
-      "P_E": {
-        "contract_version": "VALUATION_GOLD_V1.0.0",
-        "display_unit": "RATIO",
-        "display_value": 13.44,
-        "key": "P_E",
-        "lineage_ref": "EVAL_SESS_CMP_RBZJEWEL_2026-09-07_P_E",
-        "price_as_of": "2026-09-07",
-        "reason": "OK",
-        "scope": "STANDALONE",
-        "snapshot_as_of": "2026-09-07",
-        "source_layer": "VALUATION_GOLD",
-        "source_release": "VALUATION_GOLD_v1_b691b5af1886f65a_595cc0e3c4504939",
-        "status": "AVAILABLE",
-        "unit": "RATIO",
-        "value": 13.4397
-      }
-    }
+    "symbol": "RBZJEWEL"
   },
-  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0"
+  "adapter_version": "DOSSIER_V2_COMPAT_ADAPTER_1.0.0",
+  "market_data_owner": "CANONICAL_MARKET_AND_VALUATION_EXPORTS",
+  "shard_contract_version": "PUBLIC_STOCKS_V3"
 }
