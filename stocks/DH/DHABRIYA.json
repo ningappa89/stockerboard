@@ -649,6 +649,14 @@
       "open": 494.25,
       "time": "2026-12-11",
       "volume": 1993
+    },
+    {
+      "close": 490.8,
+      "high": 495.2,
+      "low": 477.0,
+      "open": 481.25,
+      "time": "2026-12-14",
+      "volume": 4612
     }
   ],
   "company_name": "Dhabriya Polywood Limited",
@@ -656,14 +664,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 81,
+    "expected_sessions_in_window": 82,
     "first_session": "2026-08-17",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 81,
+    "sessions_count": 82,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -671,45 +679,45 @@
   "history": {
     "first_session": "2026-08-17",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 81
+    "last_session": "2026-12-14",
+    "sessions_available": 82
   },
   "industry": null,
   "isin": "INE260R01016",
   "metrics": {
-    "avg_volume_20": 4899.55,
+    "avg_volume_20": 4921.0,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 60,
+    "momentum_score": 62,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.41x",
+    "volume_multiplier": "0.94x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -13.45,
-    "change_pct": -2.69,
-    "close": 485.85,
-    "previous_close": 499.3,
+    "as_of": "2026-12-14",
+    "change": 4.95,
+    "change_pct": 1.02,
+    "close": 490.8,
+    "previous_close": 485.85,
     "type": "EOD_CLOSE",
-    "volume": 1993
+    "volume": 4612
   },
   "range": {
-    "distance_from_high_pct": -19.43,
-    "distance_from_low_pct": 15.35,
+    "distance_from_high_pct": -18.61,
+    "distance_from_low_pct": 16.52,
     "high_52w": 603.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 421.2,
-    "range_position_pct": 35.56
+    "range_position_pct": 38.28
   },
   "risk_model": {
-    "invalidation_floor": 468.85,
-    "risk_per_share": 26.72,
-    "technical_pivot": 495.57
+    "invalidation_floor": 473.62,
+    "risk_per_share": 27.0,
+    "technical_pivot": 500.62
   },
   "schema_version": "1.0",
   "sector": null,

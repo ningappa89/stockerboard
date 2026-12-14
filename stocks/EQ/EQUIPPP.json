@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 21.23,
-      "high": 21.98,
-      "low": 20.05,
-      "open": 21.4,
-      "time": "2025-12-05",
-      "volume": 76333
-    },
-    {
       "close": 21.14,
       "high": 21.75,
       "low": 20.16,
@@ -2017,6 +2009,14 @@
       "open": 19.89,
       "time": "2026-12-11",
       "volume": 20615
+    },
+    {
+      "close": 21.48,
+      "high": 21.48,
+      "low": 21.47,
+      "open": 21.47,
+      "time": "2026-12-14",
+      "volume": 20482
     }
   ],
   "company_name": "EQUIPPP SOCIAL IMPACT TECHNOLO",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 252,
-    "first_session": "2025-12-05",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-12-08",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-12-05",
+    "first_session": "2025-12-08",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE217G01035",
   "metrics": {
-    "avg_volume_20": 7052.45,
+    "avg_volume_20": 7997.15,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 58,
+    "momentum_score": 64,
     "setup_type": "Volume Expansion",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "2.92x",
+    "volume_multiplier": "2.56x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 0.97,
-    "change_pct": 4.98,
-    "close": 20.46,
-    "previous_close": 19.49,
+    "as_of": "2026-12-14",
+    "change": 1.02,
+    "change_pct": 4.99,
+    "close": 21.48,
+    "previous_close": 20.46,
     "type": "EOD_CLOSE",
-    "volume": 20615
+    "volume": 20482
   },
   "range": {
-    "distance_from_high_pct": -20.97,
-    "distance_from_low_pct": 47.73,
+    "distance_from_high_pct": -17.03,
+    "distance_from_low_pct": 55.09,
     "high_52w": 25.89,
     "history_basis": "52_WEEK",
     "low_52w": 13.85,
-    "range_position_pct": 54.9
+    "range_position_pct": 63.37
   },
   "risk_model": {
-    "invalidation_floor": 19.74,
-    "risk_per_share": 1.13,
-    "technical_pivot": 20.87
+    "invalidation_floor": 20.73,
+    "risk_per_share": 1.18,
+    "technical_pivot": 21.91
   },
   "schema_version": "1.0",
   "sector": null,

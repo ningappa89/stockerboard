@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 187.62,
-      "high": 191.7,
-      "low": 186.58,
-      "open": 187.78,
-      "time": "2025-12-01",
-      "volume": 184391
-    },
-    {
       "close": 190.56,
       "high": 192.41,
       "low": 186.3,
@@ -2017,6 +2009,14 @@
       "open": 40.4,
       "time": "2026-12-11",
       "volume": 282082
+    },
+    {
+      "close": 39.21,
+      "high": 40.4,
+      "low": 38.75,
+      "open": 40.0,
+      "time": "2026-12-14",
+      "volume": 287524
     }
   ],
   "company_name": "RAJESH EXPORTS LTD.",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 256,
-    "first_session": "2025-12-01",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-12-02",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 4,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-12-01",
+    "first_session": "2025-12-02",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE343B01030",
   "metrics": {
-    "avg_volume_20": 210880.65,
+    "avg_volume_20": 219178.5,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.34x",
+    "volume_multiplier": "1.31x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.76,
-    "change_pct": -1.9,
-    "close": 39.18,
-    "previous_close": 39.94,
+    "as_of": "2026-12-14",
+    "change": 0.03,
+    "change_pct": 0.08,
+    "close": 39.21,
+    "previous_close": 39.18,
     "type": "EOD_CLOSE",
-    "volume": 282082
+    "volume": 287524
   },
   "range": {
-    "distance_from_high_pct": -83.53,
-    "distance_from_low_pct": 0.46,
+    "distance_from_high_pct": -83.52,
+    "distance_from_low_pct": 1.19,
     "high_52w": 237.88,
     "history_basis": "52_WEEK",
-    "low_52w": 39.0,
-    "range_position_pct": 0.09
+    "low_52w": 38.75,
+    "range_position_pct": 0.23
   },
   "risk_model": {
-    "invalidation_floor": 37.81,
+    "invalidation_floor": 37.84,
     "risk_per_share": 2.15,
-    "technical_pivot": 39.96
+    "technical_pivot": 39.99
   },
   "schema_version": "1.0",
   "sector": null,

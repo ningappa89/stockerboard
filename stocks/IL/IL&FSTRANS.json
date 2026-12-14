@@ -1873,6 +1873,14 @@
       "open": 1.72,
       "time": "2026-12-11",
       "volume": 49672
+    },
+    {
+      "close": 1.64,
+      "high": 1.7,
+      "low": 1.63,
+      "open": 1.63,
+      "time": "2026-12-14",
+      "volume": 122022
     }
   ],
   "company_name": "IL&FS TRANSPORTATION NETWORKS",
@@ -1880,14 +1888,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 234,
+    "expected_sessions_in_window": 235,
     "first_session": "2026-01-01",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 234,
+    "sessions_count": 235,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -1895,45 +1903,45 @@
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 234
+    "last_session": "2026-12-14",
+    "sessions_available": 235
   },
   "industry": null,
   "isin": "INE975G01012",
   "metrics": {
-    "avg_volume_20": 79959.8,
+    "avg_volume_20": 83205.7,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.62x",
+    "volume_multiplier": "1.47x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.09,
-    "change_pct": -5.0,
-    "close": 1.71,
-    "previous_close": 1.8,
+    "as_of": "2026-12-14",
+    "change": -0.07,
+    "change_pct": -4.09,
+    "close": 1.64,
+    "previous_close": 1.71,
     "type": "EOD_CLOSE",
-    "volume": 49672
+    "volume": 122022
   },
   "range": {
-    "distance_from_high_pct": -43.75,
-    "distance_from_low_pct": 26.67,
+    "distance_from_high_pct": -46.05,
+    "distance_from_low_pct": 21.48,
     "high_52w": 3.04,
     "history_basis": "52_WEEK",
     "low_52w": 1.35,
-    "range_position_pct": 21.3
+    "range_position_pct": 17.16
   },
   "risk_model": {
-    "invalidation_floor": 1.65,
+    "invalidation_floor": 1.58,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.74
+    "technical_pivot": 1.67
   },
   "schema_version": "1.0",
   "sector": null,

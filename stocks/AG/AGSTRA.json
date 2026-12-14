@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 4.48,
-      "high": 4.48,
-      "low": 4.48,
-      "open": 4.48,
-      "time": "2025-06-17",
-      "volume": 150952
-    },
-    {
       "close": 4.56,
       "high": 4.56,
       "low": 4.42,
@@ -2017,6 +2009,14 @@
       "open": 1.94,
       "time": "2026-12-11",
       "volume": 40518
+    },
+    {
+      "close": 1.96,
+      "high": 2.03,
+      "low": 1.9,
+      "open": 1.98,
+      "time": "2026-12-14",
+      "volume": 70780
     }
   ],
   "company_name": "AGS TRANSACT TECH LTD",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 370,
-    "first_session": "2025-06-17",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-06-18",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 118,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-06-17",
+    "first_session": "2025-06-18",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE583L01014",
   "metrics": {
-    "avg_volume_20": 70879.7,
+    "avg_volume_20": 69733.4,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.57x",
+    "volume_multiplier": "1.02x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.04,
-    "change_pct": -1.99,
-    "close": 1.97,
-    "previous_close": 2.01,
+    "as_of": "2026-12-14",
+    "change": -0.01,
+    "change_pct": -0.51,
+    "close": 1.96,
+    "previous_close": 1.97,
     "type": "EOD_CLOSE",
-    "volume": 40518
+    "volume": 70780
   },
   "range": {
-    "distance_from_high_pct": -69.17,
-    "distance_from_low_pct": 6.49,
+    "distance_from_high_pct": -69.33,
+    "distance_from_low_pct": 5.95,
     "high_52w": 6.39,
     "history_basis": "52_WEEK",
     "low_52w": 1.85,
-    "range_position_pct": 2.64
+    "range_position_pct": 2.42
   },
   "risk_model": {
-    "invalidation_floor": 1.9,
+    "invalidation_floor": 1.89,
     "risk_per_share": 0.5,
-    "technical_pivot": 2.01
+    "technical_pivot": 2.0
   },
   "schema_version": "1.0",
   "sector": null,

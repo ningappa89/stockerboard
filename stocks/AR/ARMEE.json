@@ -401,6 +401,14 @@
       "open": 307.0,
       "time": "2026-12-11",
       "volume": 198324
+    },
+    {
+      "close": 307.5,
+      "high": 310.35,
+      "low": 303.0,
+      "open": 307.5,
+      "time": "2026-12-14",
+      "volume": 498259
     }
   ],
   "company_name": "ArMee Infotech Limited",
@@ -408,14 +416,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 50,
+    "expected_sessions_in_window": 51,
     "first_session": "2026-09-30",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 50,
+    "sessions_count": 51,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -423,45 +431,45 @@
   "history": {
     "first_session": "2026-09-30",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 50
+    "last_session": "2026-12-14",
+    "sessions_available": 51
   },
   "industry": null,
   "isin": "INE0TWE01016",
   "metrics": {
-    "avg_volume_20": 424510.8,
+    "avg_volume_20": 429878.15,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 62,
+    "momentum_score": 63,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.47x",
+    "volume_multiplier": "1.16x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -2.9,
-    "change_pct": -0.93,
-    "close": 307.4,
-    "previous_close": 310.3,
+    "as_of": "2026-12-14",
+    "change": 0.1,
+    "change_pct": 0.03,
+    "close": 307.5,
+    "previous_close": 307.4,
     "type": "EOD_CLOSE",
-    "volume": 198324
+    "volume": 498259
   },
   "range": {
-    "distance_from_high_pct": -18.03,
-    "distance_from_low_pct": 30.5,
+    "distance_from_high_pct": -18.0,
+    "distance_from_low_pct": 30.55,
     "high_52w": 375.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 235.55,
-    "range_position_pct": 51.52
+    "range_position_pct": 51.6
   },
   "risk_model": {
-    "invalidation_floor": 296.64,
+    "invalidation_floor": 296.74,
     "risk_per_share": 16.91,
-    "technical_pivot": 313.55
+    "technical_pivot": 313.65
   },
   "schema_version": "1.0",
   "sector": null,

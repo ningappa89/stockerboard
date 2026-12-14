@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 0.4,
-      "high": 0.4,
-      "low": 0.39,
-      "open": 0.4,
-      "time": "2025-07-30",
-      "volume": 7031503
-    },
-    {
       "close": 0.42,
       "high": 0.42,
       "low": 0.41,
@@ -2017,6 +2009,14 @@
       "open": 0.09,
       "time": "2026-12-11",
       "volume": 105377109
+    },
+    {
+      "close": 0.07,
+      "high": 0.08,
+      "low": 0.07,
+      "open": 0.08,
+      "time": "2026-12-14",
+      "volume": 109425927
     }
   ],
   "company_name": "DHARAN INFRA-EPC LIMITED",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 339,
-    "first_session": "2025-07-30",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-07-31",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 87,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-07-30",
+    "first_session": "2025-07-31",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE278R01034",
   "metrics": {
-    "avg_volume_20": 29852634.15,
+    "avg_volume_20": 34648546.15,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Volume Expansion",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "3.53x",
+    "volume_multiplier": "3.16x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "change": -0.01,
-    "change_pct": -11.11,
-    "close": 0.08,
-    "previous_close": 0.09,
+    "change_pct": -12.5,
+    "close": 0.07,
+    "previous_close": 0.08,
     "type": "EOD_CLOSE",
-    "volume": 105377109
+    "volume": 109425927
   },
   "range": {
-    "distance_from_high_pct": -86.89,
+    "distance_from_high_pct": -88.52,
     "distance_from_low_pct": 0.0,
     "high_52w": 0.61,
     "history_basis": "52_WEEK",
-    "low_52w": 0.08,
+    "low_52w": 0.07,
     "range_position_pct": 0.0
   },
   "risk_model": {
-    "invalidation_floor": 0.08,
+    "invalidation_floor": 0.07,
     "risk_per_share": 0.5,
-    "technical_pivot": 0.08
+    "technical_pivot": 0.07
   },
   "schema_version": "1.0",
   "sector": null,

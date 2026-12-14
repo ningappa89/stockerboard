@@ -345,6 +345,14 @@
       "open": 497.95,
       "time": "2026-12-11",
       "volume": 55385
+    },
+    {
+      "close": 476.2,
+      "high": 492.75,
+      "low": 474.0,
+      "open": 492.75,
+      "time": "2026-12-14",
+      "volume": 92456
     }
   ],
   "company_name": "Triveni Power Transmission Limited",
@@ -352,14 +360,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 43,
+    "expected_sessions_in_window": 44,
     "first_session": "2026-10-12",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 43,
+    "sessions_count": 44,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -367,45 +375,45 @@
   "history": {
     "first_session": "2026-10-12",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 43
+    "last_session": "2026-12-14",
+    "sessions_available": 44
   },
   "industry": null,
   "isin": "INE2WKE01011",
   "metrics": {
-    "avg_volume_20": 161970.0,
+    "avg_volume_20": 164457.85,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 42,
+    "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.34x",
+    "volume_multiplier": "0.56x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -5.7,
-    "change_pct": -1.14,
-    "close": 492.25,
-    "previous_close": 497.95,
+    "as_of": "2026-12-14",
+    "change": -16.05,
+    "change_pct": -3.26,
+    "close": 476.2,
+    "previous_close": 492.25,
     "type": "EOD_CLOSE",
-    "volume": 55385
+    "volume": 92456
   },
   "range": {
-    "distance_from_high_pct": -31.63,
-    "distance_from_low_pct": 20.03,
+    "distance_from_high_pct": -33.86,
+    "distance_from_low_pct": 16.12,
     "high_52w": 720.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 410.1,
-    "range_position_pct": 26.51
+    "range_position_pct": 21.33
   },
   "risk_model": {
-    "invalidation_floor": 475.02,
-    "risk_per_share": 27.08,
-    "technical_pivot": 502.1
+    "invalidation_floor": 459.53,
+    "risk_per_share": 26.19,
+    "technical_pivot": 485.72
   },
   "schema_version": "1.0",
   "sector": null,

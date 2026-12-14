@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 5.1,
-      "high": 5.1,
-      "low": 4.75,
-      "open": 4.94,
-      "time": "2025-08-01",
-      "volume": 2126037
-    },
-    {
       "close": 4.84,
       "high": 4.9,
       "low": 4.84,
@@ -2017,6 +2009,14 @@
       "open": 1.5,
       "time": "2026-12-11",
       "volume": 296922
+    },
+    {
+      "close": 1.49,
+      "high": 1.54,
+      "low": 1.49,
+      "open": 1.51,
+      "time": "2026-12-14",
+      "volume": 286791
     }
   ],
   "company_name": "Reliance Home Finance Limited",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 337,
-    "first_session": "2025-08-01",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-08-04",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 85,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-08-01",
+    "first_session": "2025-08-04",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE217K01011",
   "metrics": {
-    "avg_volume_20": 388769.3,
+    "avg_volume_20": 382680.5,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.76x",
+    "volume_multiplier": "0.75x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 0.0,
-    "change_pct": 0.0,
-    "close": 1.51,
+    "as_of": "2026-12-14",
+    "change": -0.02,
+    "change_pct": -1.32,
+    "close": 1.49,
     "previous_close": 1.51,
     "type": "EOD_CLOSE",
-    "volume": 296922
+    "volume": 286791
   },
   "range": {
-    "distance_from_high_pct": -72.6,
-    "distance_from_low_pct": 36.04,
+    "distance_from_high_pct": -72.96,
+    "distance_from_low_pct": 34.23,
     "high_52w": 5.51,
     "history_basis": "52_WEEK",
     "low_52w": 1.11,
-    "range_position_pct": 9.09
+    "range_position_pct": 8.64
   },
   "risk_model": {
-    "invalidation_floor": 1.46,
+    "invalidation_floor": 1.44,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.54
+    "technical_pivot": 1.52
   },
   "schema_version": "1.0",
   "sector": null,

@@ -457,6 +457,14 @@
       "open": 46.2,
       "time": "2026-12-11",
       "volume": 152728
+    },
+    {
+      "close": 44.2,
+      "high": 46.42,
+      "low": 43.82,
+      "open": 46.4,
+      "time": "2026-12-14",
+      "volume": 327114
     }
   ],
   "company_name": "Manika Plastech Limited",
@@ -464,14 +472,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 57,
+    "expected_sessions_in_window": 58,
     "first_session": "2026-09-21",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 57,
+    "sessions_count": 58,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -479,45 +487,45 @@
   "history": {
     "first_session": "2026-09-21",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 57
+    "last_session": "2026-12-14",
+    "sessions_available": 58
   },
   "industry": null,
   "isin": "INE0KWF01020",
   "metrics": {
-    "avg_volume_20": 198180.2,
+    "avg_volume_20": 176325.15,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 52,
+    "momentum_score": 48,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.77x",
+    "volume_multiplier": "1.86x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.04,
-    "change_pct": -0.09,
-    "close": 46.01,
-    "previous_close": 46.05,
+    "as_of": "2026-12-14",
+    "change": -1.81,
+    "change_pct": -3.93,
+    "close": 44.2,
+    "previous_close": 46.01,
     "type": "EOD_CLOSE",
-    "volume": 152728
+    "volume": 327114
   },
   "range": {
-    "distance_from_high_pct": -24.88,
-    "distance_from_low_pct": 15.87,
+    "distance_from_high_pct": -27.84,
+    "distance_from_low_pct": 11.31,
     "high_52w": 61.25,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 39.71,
-    "range_position_pct": 29.25
+    "range_position_pct": 20.84
   },
   "risk_model": {
-    "invalidation_floor": 44.4,
-    "risk_per_share": 2.53,
-    "technical_pivot": 46.93
+    "invalidation_floor": 42.65,
+    "risk_per_share": 2.43,
+    "technical_pivot": 45.08
   },
   "schema_version": "1.0",
   "sector": null,

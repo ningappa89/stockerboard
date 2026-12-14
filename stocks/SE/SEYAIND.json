@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 18.0,
-      "high": 18.49,
-      "low": 17.08,
-      "open": 17.98,
-      "time": "2025-10-20",
-      "volume": 10244
-    },
-    {
       "close": 18.41,
       "high": 18.8,
       "low": 18.02,
@@ -2017,6 +2009,14 @@
       "open": 12.48,
       "time": "2026-12-11",
       "volume": 257
+    },
+    {
+      "close": 11.97,
+      "high": 12.15,
+      "low": 11.97,
+      "open": 12.15,
+      "time": "2026-12-14",
+      "volume": 662
     }
   ],
   "company_name": "SEYA INDUSTRIES LIMITED",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 284,
-    "first_session": "2025-10-20",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-10-21",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 32,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-10-20",
+    "first_session": "2025-10-21",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE573R01012",
   "metrics": {
-    "avg_volume_20": 5338.9,
+    "avg_volume_20": 5183.35,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.05x",
+    "volume_multiplier": "0.13x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "change": -0.24,
-    "change_pct": -1.93,
-    "close": 12.21,
-    "previous_close": 12.45,
+    "change_pct": -1.97,
+    "close": 11.97,
+    "previous_close": 12.21,
     "type": "EOD_CLOSE",
-    "volume": 257
+    "volume": 662
   },
   "range": {
-    "distance_from_high_pct": -49.1,
-    "distance_from_low_pct": 42.97,
+    "distance_from_high_pct": -50.1,
+    "distance_from_low_pct": 40.16,
     "high_52w": 23.99,
     "history_basis": "52_WEEK",
     "low_52w": 8.54,
-    "range_position_pct": 23.75
+    "range_position_pct": 22.2
   },
   "risk_model": {
-    "invalidation_floor": 11.78,
-    "risk_per_share": 0.67,
-    "technical_pivot": 12.45
+    "invalidation_floor": 11.55,
+    "risk_per_share": 0.66,
+    "technical_pivot": 12.21
   },
   "schema_version": "1.0",
   "sector": null,

@@ -1865,6 +1865,14 @@
       "open": 3.46,
       "time": "2026-12-11",
       "volume": 560
+    },
+    {
+      "close": 3.52,
+      "high": 3.52,
+      "low": 3.52,
+      "open": 3.52,
+      "time": "2026-12-14",
+      "volume": 3073
     }
   ],
   "company_name": "ANSAL PROPERTIES & INFRASTRUCT",
@@ -1872,14 +1880,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 234,
+    "expected_sessions_in_window": 235,
     "first_session": "2026-01-01",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 1,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 233,
+    "sessions_count": 234,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -1887,45 +1895,45 @@
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 233
+    "last_session": "2026-12-14",
+    "sessions_available": 234
   },
   "industry": null,
   "isin": "INE436A01026",
   "metrics": {
-    "avg_volume_20": 37480.1,
+    "avg_volume_20": 36471.0,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 55,
+    "momentum_score": 57,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.01x",
+    "volume_multiplier": "0.08x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "change": 0.06,
-    "change_pct": 1.76,
-    "close": 3.46,
-    "previous_close": 3.4,
+    "change_pct": 1.73,
+    "close": 3.52,
+    "previous_close": 3.46,
     "type": "EOD_CLOSE",
-    "volume": 560
+    "volume": 3073
   },
   "range": {
-    "distance_from_high_pct": -23.28,
-    "distance_from_low_pct": 37.85,
+    "distance_from_high_pct": -21.95,
+    "distance_from_low_pct": 40.24,
     "high_52w": 4.51,
     "history_basis": "52_WEEK",
     "low_52w": 2.51,
-    "range_position_pct": 47.5
+    "range_position_pct": 50.5
   },
   "risk_model": {
-    "invalidation_floor": 3.34,
+    "invalidation_floor": 3.4,
     "risk_per_share": 0.5,
-    "technical_pivot": 3.53
+    "technical_pivot": 3.59
   },
   "schema_version": "1.0",
   "sector": null,

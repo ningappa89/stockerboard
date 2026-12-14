@@ -657,6 +657,14 @@
       "open": 64.0,
       "time": "2026-12-11",
       "volume": 951
+    },
+    {
+      "close": 65.74,
+      "high": 65.74,
+      "low": 65.74,
+      "open": 65.74,
+      "time": "2026-12-14",
+      "volume": 1
     }
   ],
   "company_name": "DS KULKARNI DEVELOPERS L",
@@ -664,14 +672,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 91,
+    "expected_sessions_in_window": 92,
     "first_session": "2026-08-03",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 9,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 82,
+    "sessions_count": 83,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -679,45 +687,45 @@
   "history": {
     "first_session": "2026-08-03",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 82
+    "last_session": "2026-12-14",
+    "sessions_available": 83
   },
   "industry": null,
   "isin": "INE891A01022",
   "metrics": {
-    "avg_volume_20": 1406.75,
+    "avg_volume_20": 1310.4,
     "is_breakout": true,
     "is_coiled": false,
     "is_stage2": true,
     "momentum_score": 90,
     "setup_type": "52W High Breakout",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.68x",
+    "volume_multiplier": "0.0x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 1.26,
+    "as_of": "2026-12-14",
+    "change": 1.28,
     "change_pct": 1.99,
-    "close": 64.46,
-    "previous_close": 63.2,
+    "close": 65.74,
+    "previous_close": 64.46,
     "type": "EOD_CLOSE",
-    "volume": 951
+    "volume": 1
   },
   "range": {
     "distance_from_high_pct": 0.0,
-    "distance_from_low_pct": 649.53,
-    "high_52w": 64.46,
+    "distance_from_low_pct": 664.42,
+    "high_52w": 65.74,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 8.6,
     "range_position_pct": 100.0
   },
   "risk_model": {
-    "invalidation_floor": 62.2,
-    "risk_per_share": 2.78,
-    "technical_pivot": 64.98
+    "invalidation_floor": 63.44,
+    "risk_per_share": 2.83,
+    "technical_pivot": 66.27
   },
   "schema_version": "1.0",
   "sector": null,

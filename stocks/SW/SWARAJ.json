@@ -665,6 +665,14 @@
       "open": 429.9,
       "time": "2026-12-11",
       "volume": 129494
+    },
+    {
+      "close": 434.05,
+      "high": 443.45,
+      "low": 428.0,
+      "open": 443.45,
+      "time": "2026-12-14",
+      "volume": 58429
     }
   ],
   "company_name": "SWARAJ SUITING LIMITED",
@@ -672,14 +680,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 83,
+    "expected_sessions_in_window": 84,
     "first_session": "2026-08-13",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 83,
+    "sessions_count": 84,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -687,45 +695,45 @@
   "history": {
     "first_session": "2026-08-13",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 83
+    "last_session": "2026-12-14",
+    "sessions_available": 84
   },
   "industry": null,
   "isin": "INE0GMR01016",
   "metrics": {
-    "avg_volume_20": 115238.0,
+    "avg_volume_20": 117376.75,
     "is_breakout": false,
-    "is_coiled": true,
+    "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 85,
+    "momentum_score": 84,
     "setup_type": "Minervini VCP",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.12x",
+    "volume_multiplier": "0.5x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 2.65,
-    "change_pct": 0.61,
-    "close": 436.95,
-    "previous_close": 434.3,
+    "as_of": "2026-12-14",
+    "change": -2.9,
+    "change_pct": -0.66,
+    "close": 434.05,
+    "previous_close": 436.95,
     "type": "EOD_CLOSE",
-    "volume": 129494
+    "volume": 58429
   },
   "range": {
-    "distance_from_high_pct": -2.88,
-    "distance_from_low_pct": 67.99,
+    "distance_from_high_pct": -3.52,
+    "distance_from_low_pct": 66.88,
     "high_52w": 449.9,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 260.1,
-    "range_position_pct": 93.18
+    "range_position_pct": 91.65
   },
   "risk_model": {
-    "invalidation_floor": 421.66,
-    "risk_per_share": 24.03,
-    "technical_pivot": 445.69
+    "invalidation_floor": 418.86,
+    "risk_per_share": 23.87,
+    "technical_pivot": 442.73
   },
   "schema_version": "1.0",
   "sector": null,

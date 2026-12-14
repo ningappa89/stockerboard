@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 668.85,
-      "high": 695.0,
-      "low": 662.0,
-      "open": 673.0,
-      "time": "2025-12-05",
-      "volume": 1790
-    },
-    {
       "close": 647.1,
       "high": 670.0,
       "low": 638.0,
@@ -2017,6 +2009,14 @@
       "open": 459.4,
       "time": "2026-12-11",
       "volume": 1300
+    },
+    {
+      "close": 453.65,
+      "high": 475.0,
+      "low": 450.0,
+      "open": 475.0,
+      "time": "2026-12-14",
+      "volume": 2690
     }
   ],
   "company_name": "THE HI-TECH GEARS LIMITED",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 252,
-    "first_session": "2025-12-05",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-12-08",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-12-05",
+    "first_session": "2025-12-08",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE127B01011",
   "metrics": {
-    "avg_volume_20": 3164.25,
+    "avg_volume_20": 3282.2,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.41x",
+    "volume_multiplier": "0.82x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -6.5,
-    "change_pct": -1.41,
-    "close": 455.0,
-    "previous_close": 461.5,
+    "as_of": "2026-12-14",
+    "change": -1.35,
+    "change_pct": -0.3,
+    "close": 453.65,
+    "previous_close": 455.0,
     "type": "EOD_CLOSE",
-    "volume": 1300
+    "volume": 2690
   },
   "range": {
-    "distance_from_high_pct": -42.04,
-    "distance_from_low_pct": 3.34,
+    "distance_from_high_pct": -42.21,
+    "distance_from_low_pct": 3.03,
     "high_52w": 785.0,
     "history_basis": "52_WEEK",
     "low_52w": 440.3,
-    "range_position_pct": 4.26
+    "range_position_pct": 3.87
   },
   "risk_model": {
-    "invalidation_floor": 439.07,
-    "risk_per_share": 25.03,
-    "technical_pivot": 464.1
+    "invalidation_floor": 437.77,
+    "risk_per_share": 24.95,
+    "technical_pivot": 462.72
   },
   "schema_version": "1.0",
   "sector": null,

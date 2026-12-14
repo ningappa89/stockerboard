@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 154.74,
-      "high": 154.74,
-      "low": 154.74,
-      "open": 154.74,
-      "time": "2025-05-19",
-      "volume": 193
-    },
-    {
       "close": 162.47,
       "high": 162.47,
       "low": 162.47,
@@ -2017,6 +2009,14 @@
       "open": 2531.7,
       "time": "2026-12-11",
       "volume": 3294
+    },
+    {
+      "close": 2518.3,
+      "high": 2546.0,
+      "low": 2406.8,
+      "open": 2533.4,
+      "time": "2026-12-14",
+      "volume": 9836
     }
   ],
   "company_name": "SWAN DEFENCE N HEVY IND L",
@@ -2024,12 +2024,12 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 391,
-    "first_session": "2025-05-19",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "expected_sessions_in_window": 387,
+    "first_session": "2025-05-26",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
-    "missing_sessions_in_window": 139,
+    "missing_sessions_in_window": 135,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
     "sessions_count": 252,
     "silver_mode": "ADJUSTED_CERTIFIED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-05-19",
+    "first_session": "2025-05-26",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE542F01020",
   "metrics": {
-    "avg_volume_20": 7343.85,
+    "avg_volume_20": 7680.85,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 65,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.45x",
+    "volume_multiplier": "1.28x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -40.2,
-    "change_pct": -1.56,
-    "close": 2533.4,
-    "previous_close": 2573.6,
+    "as_of": "2026-12-14",
+    "change": -15.1,
+    "change_pct": -0.6,
+    "close": 2518.3,
+    "previous_close": 2533.4,
     "type": "EOD_CLOSE",
-    "volume": 3294
+    "volume": 9836
   },
   "range": {
-    "distance_from_high_pct": -16.11,
-    "distance_from_low_pct": 1537.2,
+    "distance_from_high_pct": -16.61,
+    "distance_from_low_pct": 1450.01,
     "high_52w": 3020.0,
     "history_basis": "52_WEEK",
-    "low_52w": 154.74,
-    "range_position_pct": 83.02
+    "low_52w": 162.47,
+    "range_position_pct": 82.44
   },
   "risk_model": {
-    "invalidation_floor": 2444.73,
-    "risk_per_share": 139.34,
-    "technical_pivot": 2584.07
+    "invalidation_floor": 2430.16,
+    "risk_per_share": 138.51,
+    "technical_pivot": 2568.67
   },
   "schema_version": "1.0",
   "sector": null,

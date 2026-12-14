@@ -561,6 +561,14 @@
       "open": 353.5,
       "time": "2026-12-11",
       "volume": 791
+    },
+    {
+      "close": 360.55,
+      "high": 360.55,
+      "low": 360.55,
+      "open": 360.55,
+      "time": "2026-12-14",
+      "volume": 2569
     }
   ],
   "company_name": "Mcnally Bharat Engineering Company Limited",
@@ -568,14 +576,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 70,
+    "expected_sessions_in_window": 71,
     "first_session": "2026-09-01",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 70,
+    "sessions_count": 71,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -583,45 +591,45 @@
   "history": {
     "first_session": "2026-09-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 70
+    "last_session": "2026-12-14",
+    "sessions_available": 71
   },
   "industry": null,
   "isin": "INE748A01024",
   "metrics": {
-    "avg_volume_20": 736.05,
+    "avg_volume_20": 817.85,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 43,
-    "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "momentum_score": 45,
+    "setup_type": "Volume Expansion",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.07x",
+    "volume_multiplier": "3.14x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 6.9,
+    "as_of": "2026-12-14",
+    "change": 7.05,
     "change_pct": 1.99,
-    "close": 353.5,
-    "previous_close": 346.6,
+    "close": 360.55,
+    "previous_close": 353.5,
     "type": "EOD_CLOSE",
-    "volume": 791
+    "volume": 2569
   },
   "range": {
-    "distance_from_high_pct": -31.21,
-    "distance_from_low_pct": 65.96,
+    "distance_from_high_pct": -29.84,
+    "distance_from_low_pct": 69.27,
     "high_52w": 513.9,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 213.0,
-    "range_position_pct": 46.69
+    "range_position_pct": 49.04
   },
   "risk_model": {
-    "invalidation_floor": 341.13,
-    "risk_per_share": 19.44,
-    "technical_pivot": 360.57
+    "invalidation_floor": 347.93,
+    "risk_per_share": 19.83,
+    "technical_pivot": 367.76
   },
   "schema_version": "1.0",
   "sector": null,

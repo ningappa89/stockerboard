@@ -1,0 +1,146 @@
+{
+  "analytics_reason": null,
+  "analytics_status": "AVAILABLE",
+  "candles": [
+    {
+      "close": 62.54,
+      "high": 65.0,
+      "low": 59.0,
+      "open": 59.9,
+      "time": "2026-12-01",
+      "volume": 13358
+    },
+    {
+      "close": 56.5,
+      "high": 66.0,
+      "low": 55.56,
+      "open": 66.0,
+      "time": "2026-12-02",
+      "volume": 19317
+    },
+    {
+      "close": 55.67,
+      "high": 58.98,
+      "low": 53.0,
+      "open": 56.5,
+      "time": "2026-12-03",
+      "volume": 16319
+    },
+    {
+      "close": 54.01,
+      "high": 57.68,
+      "low": 53.56,
+      "open": 56.78,
+      "time": "2026-12-04",
+      "volume": 8069
+    },
+    {
+      "close": 54.5,
+      "high": 55.49,
+      "low": 52.95,
+      "open": 54.0,
+      "time": "2026-12-07",
+      "volume": 11147
+    },
+    {
+      "close": 53.59,
+      "high": 56.8,
+      "low": 53.11,
+      "open": 56.8,
+      "time": "2026-12-08",
+      "volume": 5452
+    },
+    {
+      "close": 54.0,
+      "high": 54.49,
+      "low": 54.0,
+      "open": 54.0,
+      "time": "2026-12-09",
+      "volume": 115
+    },
+    {
+      "close": 53.3,
+      "high": 54.06,
+      "low": 53.0,
+      "open": 54.0,
+      "time": "2026-12-10",
+      "volume": 2389
+    },
+    {
+      "close": 53.21,
+      "high": 53.21,
+      "low": 50.65,
+      "open": 52.9,
+      "time": "2026-12-11",
+      "volume": 3666
+    },
+    {
+      "close": 54.0,
+      "high": 54.0,
+      "low": 51.36,
+      "open": 51.36,
+      "time": "2026-12-14",
+      "volume": 4
+    }
+  ],
+  "company_name": "SPECTRUM TALENT MGMT LTD",
+  "data_provenance": {
+    "analytics_reason": null,
+    "analytics_status": "AVAILABLE",
+    "certification_status": "NO_ADJUSTMENT_REQUIRED",
+    "expected_sessions_in_window": 10,
+    "first_session": "2026-12-01",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
+    "methodology_version": "TECH_RISK_CORPUS_V1",
+    "missing_sessions_in_window": 0,
+    "price_basis": "NO_ADJUSTMENT_REQUIRED",
+    "sessions_count": 10,
+    "silver_mode": "ADJUSTED_CERTIFIED",
+    "silver_series_policy": "CANONICAL_CONTINUITY_V1",
+    "volume_basis": "NO_ADJUSTMENT_REQUIRED"
+  },
+  "history": {
+    "first_session": "2026-12-01",
+    "has_full_52w_history": false,
+    "last_session": "2026-12-14",
+    "sessions_available": 10
+  },
+  "industry": null,
+  "isin": "INE0OL001018",
+  "metrics": {
+    "is_breakout": false,
+    "is_coiled": false,
+    "is_stage2": false,
+    "momentum_score": 62,
+    "setup_type": "Liquid Active",
+    "volume_baseline_verified": true,
+    "volume_multiplier": "0.0x",
+    "volume_sessions_in_average": 10
+  },
+  "price": {
+    "as_of": "2026-12-14",
+    "change": 0.79,
+    "change_pct": 1.48,
+    "close": 54.0,
+    "previous_close": 53.21,
+    "type": "EOD_CLOSE",
+    "volume": 4
+  },
+  "range": {
+    "distance_from_high_pct": -18.18,
+    "distance_from_low_pct": 6.61,
+    "high_52w": 66.0,
+    "history_basis": "AVAILABLE_HISTORY",
+    "low_52w": 50.65,
+    "range_position_pct": 21.82
+  },
+  "risk_model": {
+    "invalidation_floor": 52.11,
+    "risk_per_share": 2.97,
+    "technical_pivot": 55.08
+  },
+  "schema_version": "1.0",
+  "sector": null,
+  "symbol": "SPECTSTM"
+}

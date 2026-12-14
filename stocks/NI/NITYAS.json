@@ -361,6 +361,14 @@
       "open": 62.5,
       "time": "2026-12-11",
       "volume": 78389
+    },
+    {
+      "close": 61.14,
+      "high": 62.44,
+      "low": 60.32,
+      "open": 61.0,
+      "time": "2026-12-14",
+      "volume": 91477
     }
   ],
   "company_name": "Nityas Gems and Jewellery Limited",
@@ -368,14 +376,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 45,
+    "expected_sessions_in_window": 46,
     "first_session": "2026-10-08",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 45,
+    "sessions_count": 46,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -383,45 +391,45 @@
   "history": {
     "first_session": "2026-10-08",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 45
+    "last_session": "2026-12-14",
+    "sessions_available": 46
   },
   "industry": null,
   "isin": "INE211501023",
   "metrics": {
-    "avg_volume_20": 171914.9,
+    "avg_volume_20": 143855.15,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 49,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.46x",
+    "volume_multiplier": "0.64x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -1.33,
-    "change_pct": -2.13,
-    "close": 61.13,
-    "previous_close": 62.46,
+    "as_of": "2026-12-14",
+    "change": 0.01,
+    "change_pct": 0.02,
+    "close": 61.14,
+    "previous_close": 61.13,
     "type": "EOD_CLOSE",
-    "volume": 78389
+    "volume": 91477
   },
   "range": {
-    "distance_from_high_pct": -27.23,
-    "distance_from_low_pct": 5.22,
+    "distance_from_high_pct": -27.21,
+    "distance_from_low_pct": 5.23,
     "high_52w": 84.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 58.1,
-    "range_position_pct": 11.7
+    "range_position_pct": 11.74
   },
   "risk_model": {
-    "invalidation_floor": 58.99,
+    "invalidation_floor": 59.0,
     "risk_per_share": 3.36,
-    "technical_pivot": 62.35
+    "technical_pivot": 62.36
   },
   "schema_version": "1.0",
   "sector": null,

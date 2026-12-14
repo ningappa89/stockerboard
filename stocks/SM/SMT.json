@@ -281,6 +281,14 @@
       "open": 510.45,
       "time": "2026-12-11",
       "volume": 257609
+    },
+    {
+      "close": 495.75,
+      "high": 511.15,
+      "low": 492.0,
+      "open": 506.6,
+      "time": "2026-12-14",
+      "volume": 237171
     }
   ],
   "company_name": "Sahajanand Medical Technologies Limited",
@@ -288,14 +296,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 35,
+    "expected_sessions_in_window": 36,
     "first_session": "2026-10-23",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 35,
+    "sessions_count": 36,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -303,45 +311,45 @@
   "history": {
     "first_session": "2026-10-23",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 35
+    "last_session": "2026-12-14",
+    "sessions_available": 36
   },
   "industry": null,
   "isin": "INE356Y01018",
   "metrics": {
-    "avg_volume_20": 593857.55,
+    "avg_volume_20": 509341.85,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 69,
+    "momentum_score": 68,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.43x",
+    "volume_multiplier": "0.47x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -10.7,
-    "change_pct": -2.1,
-    "close": 499.55,
-    "previous_close": 510.25,
+    "as_of": "2026-12-14",
+    "change": -3.8,
+    "change_pct": -0.76,
+    "close": 495.75,
+    "previous_close": 499.55,
     "type": "EOD_CLOSE",
-    "volume": 257609
+    "volume": 237171
   },
   "range": {
-    "distance_from_high_pct": -13.68,
-    "distance_from_low_pct": 44.11,
+    "distance_from_high_pct": -14.33,
+    "distance_from_low_pct": 43.01,
     "high_52w": 578.7,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 346.65,
-    "range_position_pct": 65.89
+    "range_position_pct": 64.25
   },
   "risk_model": {
-    "invalidation_floor": 482.07,
-    "risk_per_share": 27.47,
-    "technical_pivot": 509.54
+    "invalidation_floor": 478.4,
+    "risk_per_share": 27.27,
+    "technical_pivot": 505.67
   },
   "schema_version": "1.0",
   "sector": null,

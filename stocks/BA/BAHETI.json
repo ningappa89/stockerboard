@@ -201,6 +201,14 @@
       "open": 722.0,
       "time": "2026-12-11",
       "volume": 10783
+    },
+    {
+      "close": 714.7,
+      "high": 728.0,
+      "low": 712.05,
+      "open": 728.0,
+      "time": "2026-12-14",
+      "volume": 11403
     }
   ],
   "company_name": "BAHETI RECYCLING IND LTD",
@@ -208,14 +216,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 25,
+    "expected_sessions_in_window": 26,
     "first_session": "2026-11-06",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 25,
+    "sessions_count": 26,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -223,45 +231,45 @@
   "history": {
     "first_session": "2026-11-06",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 25
+    "last_session": "2026-12-14",
+    "sessions_available": 26
   },
   "industry": null,
   "isin": "INE029Q01017",
   "metrics": {
-    "avg_volume_20": 13581.35,
+    "avg_volume_20": 13166.1,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 68,
+    "momentum_score": 67,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.79x",
+    "volume_multiplier": "0.87x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 1.75,
-    "change_pct": 0.24,
-    "close": 717.7,
-    "previous_close": 715.95,
+    "as_of": "2026-12-14",
+    "change": -3.0,
+    "change_pct": -0.42,
+    "close": 714.7,
+    "previous_close": 717.7,
     "type": "EOD_CLOSE",
-    "volume": 10783
+    "volume": 11403
   },
   "range": {
-    "distance_from_high_pct": -14.55,
-    "distance_from_low_pct": 2.82,
+    "distance_from_high_pct": -14.91,
+    "distance_from_low_pct": 2.39,
     "high_52w": 839.9,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 698.0,
-    "range_position_pct": 13.88
+    "range_position_pct": 11.77
   },
   "risk_model": {
-    "invalidation_floor": 692.58,
-    "risk_per_share": 39.47,
-    "technical_pivot": 732.05
+    "invalidation_floor": 689.69,
+    "risk_per_share": 39.3,
+    "technical_pivot": 728.99
   },
   "schema_version": "1.0",
   "sector": null,

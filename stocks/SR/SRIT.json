@@ -377,6 +377,14 @@
       "open": 105.76,
       "time": "2026-12-11",
       "volume": 151307
+    },
+    {
+      "close": 103.1,
+      "high": 105.55,
+      "low": 101.4,
+      "open": 105.35,
+      "time": "2026-12-14",
+      "volume": 145181
     }
   ],
   "company_name": "SRIT India Limited",
@@ -384,14 +392,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 47,
+    "expected_sessions_in_window": 48,
     "first_session": "2026-10-06",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 47,
+    "sessions_count": 48,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -399,45 +407,45 @@
   "history": {
     "first_session": "2026-10-06",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 47
+    "last_session": "2026-12-14",
+    "sessions_available": 48
   },
   "industry": null,
   "isin": "INE307K01028",
   "metrics": {
-    "avg_volume_20": 487736.55,
+    "avg_volume_20": 462101.35,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
     "volume_multiplier": "0.31x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -1.26,
-    "change_pct": -1.19,
-    "close": 104.22,
-    "previous_close": 105.48,
+    "as_of": "2026-12-14",
+    "change": -1.12,
+    "change_pct": -1.07,
+    "close": 103.1,
+    "previous_close": 104.22,
     "type": "EOD_CLOSE",
-    "volume": 151307
+    "volume": 145181
   },
   "range": {
-    "distance_from_high_pct": -32.8,
-    "distance_from_low_pct": 9.71,
+    "distance_from_high_pct": -33.52,
+    "distance_from_low_pct": 8.53,
     "high_52w": 155.09,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 95.0,
-    "range_position_pct": 15.34
+    "range_position_pct": 13.48
   },
   "risk_model": {
-    "invalidation_floor": 100.57,
-    "risk_per_share": 5.73,
-    "technical_pivot": 106.3
+    "invalidation_floor": 99.49,
+    "risk_per_share": 5.67,
+    "technical_pivot": 105.16
   },
   "schema_version": "1.0",
   "sector": null,

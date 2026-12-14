@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 125.09,
-      "high": 130.85,
-      "low": 124.25,
-      "open": 130.85,
-      "time": "2025-12-05",
-      "volume": 3959
-    },
-    {
       "close": 126.45,
       "high": 128.0,
       "low": 122.05,
@@ -2017,6 +2009,14 @@
       "open": 135.0,
       "time": "2026-12-11",
       "volume": 20868
+    },
+    {
+      "close": 138.25,
+      "high": 141.0,
+      "low": 136.0,
+      "open": 136.0,
+      "time": "2026-12-14",
+      "volume": 22950
     }
   ],
   "company_name": "VICEROY HOTELS LIMITED",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 252,
-    "first_session": "2025-12-05",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-12-08",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-12-05",
+    "first_session": "2025-12-08",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE048C01025",
   "metrics": {
-    "avg_volume_20": 12500.9,
+    "avg_volume_20": 11945.95,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 66,
+    "momentum_score": 68,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.67x",
+    "volume_multiplier": "1.92x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 1.5,
-    "change_pct": 1.12,
-    "close": 136.0,
-    "previous_close": 134.5,
+    "as_of": "2026-12-14",
+    "change": 2.25,
+    "change_pct": 1.65,
+    "close": 138.25,
+    "previous_close": 136.0,
     "type": "EOD_CLOSE",
-    "volume": 20868
+    "volume": 22950
   },
   "range": {
-    "distance_from_high_pct": -15.89,
-    "distance_from_low_pct": 18.73,
+    "distance_from_high_pct": -14.5,
+    "distance_from_low_pct": 20.69,
     "high_52w": 161.7,
     "history_basis": "52_WEEK",
     "low_52w": 114.55,
-    "range_position_pct": 45.49
+    "range_position_pct": 50.27
   },
   "risk_model": {
-    "invalidation_floor": 131.24,
-    "risk_per_share": 7.48,
-    "technical_pivot": 138.72
+    "invalidation_floor": 133.41,
+    "risk_per_share": 7.61,
+    "technical_pivot": 141.02
   },
   "schema_version": "1.0",
   "sector": null,

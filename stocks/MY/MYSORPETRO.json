@@ -633,6 +633,14 @@
       "open": 128.28,
       "time": "2026-12-11",
       "volume": 3619
+    },
+    {
+      "close": 117.13,
+      "high": 124.24,
+      "low": 114.0,
+      "open": 122.46,
+      "time": "2026-12-14",
+      "volume": 1915
     }
   ],
   "company_name": "MYSORE PETRO CHEMICALS LTD.",
@@ -640,14 +648,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 80,
+    "expected_sessions_in_window": 81,
     "first_session": "2026-08-18",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 1,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 79,
+    "sessions_count": 80,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -655,45 +663,45 @@
   "history": {
     "first_session": "2026-08-18",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 79
+    "last_session": "2026-12-14",
+    "sessions_available": 80
   },
   "industry": null,
   "isin": "INE741A01011",
   "metrics": {
-    "avg_volume_20": 1394.35,
+    "avg_volume_20": 1461.65,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "setup_type": "Liquid Active",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "2.6x",
+    "volume_multiplier": "1.31x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.47,
-    "change_pct": -0.38,
-    "close": 121.86,
-    "previous_close": 122.33,
+    "as_of": "2026-12-14",
+    "change": -4.73,
+    "change_pct": -3.88,
+    "close": 117.13,
+    "previous_close": 121.86,
     "type": "EOD_CLOSE",
-    "volume": 3619
+    "volume": 1915
   },
   "range": {
-    "distance_from_high_pct": -33.05,
-    "distance_from_low_pct": 12.52,
+    "distance_from_high_pct": -35.65,
+    "distance_from_low_pct": 8.15,
     "high_52w": 182.03,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 108.3,
-    "range_position_pct": 18.39
+    "range_position_pct": 11.98
   },
   "risk_model": {
-    "invalidation_floor": 117.59,
-    "risk_per_share": 6.71,
-    "technical_pivot": 124.3
+    "invalidation_floor": 113.03,
+    "risk_per_share": 6.44,
+    "technical_pivot": 119.47
   },
   "schema_version": "1.0",
   "sector": null,

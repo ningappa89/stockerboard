@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 239.0,
-      "high": 245.75,
-      "low": 235.5,
-      "open": 238.0,
-      "time": "2025-12-04",
-      "volume": 1177
-    },
-    {
       "close": 262.5,
       "high": 283.6,
       "low": 231.5,
@@ -2017,6 +2009,14 @@
       "open": 544.95,
       "time": "2026-12-11",
       "volume": 4000
+    },
+    {
+      "close": 570.95,
+      "high": 572.15,
+      "low": 517.75,
+      "open": 517.75,
+      "time": "2026-12-14",
+      "volume": 13601
     }
   ],
   "company_name": "UNIVERSUS PHOTO IMAGINGS LIMIT",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 253,
-    "first_session": "2025-12-04",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-12-05",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 1,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-12-04",
+    "first_session": "2025-12-05",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE03V001013",
   "metrics": {
-    "avg_volume_20": 1543.0,
+    "avg_volume_20": 2192.3,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 70,
+    "momentum_score": 77,
     "setup_type": "Volume Expansion",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "2.59x",
+    "volume_multiplier": "6.2x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 9.8,
-    "change_pct": 1.83,
-    "close": 544.95,
-    "previous_close": 535.15,
+    "as_of": "2026-12-14",
+    "change": 26.0,
+    "change_pct": 4.77,
+    "close": 570.95,
+    "previous_close": 544.95,
     "type": "EOD_CLOSE",
-    "volume": 4000
+    "volume": 13601
   },
   "range": {
-    "distance_from_high_pct": -12.77,
-    "distance_from_low_pct": 201.74,
+    "distance_from_high_pct": -8.61,
+    "distance_from_low_pct": 216.14,
     "high_52w": 624.75,
     "history_basis": "52_WEEK",
     "low_52w": 180.6,
-    "range_position_pct": 82.03
+    "range_position_pct": 87.89
   },
   "risk_model": {
-    "invalidation_floor": 525.88,
-    "risk_per_share": 29.97,
-    "technical_pivot": 555.85
+    "invalidation_floor": 550.97,
+    "risk_per_share": 31.4,
+    "technical_pivot": 582.37
   },
   "schema_version": "1.0",
   "sector": null,

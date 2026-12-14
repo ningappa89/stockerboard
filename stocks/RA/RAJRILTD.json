@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 21.84,
-      "high": 22.09,
-      "low": 21.69,
-      "open": 22.09,
-      "time": "2025-12-05",
-      "volume": 17364
-    },
-    {
       "close": 21.4,
       "high": 21.89,
       "low": 21.4,
@@ -2017,6 +2009,14 @@
       "open": 20.68,
       "time": "2026-12-11",
       "volume": 7640
+    },
+    {
+      "close": 20.54,
+      "high": 20.67,
+      "low": 19.91,
+      "open": 20.5,
+      "time": "2026-12-14",
+      "volume": 25362
     }
   ],
   "company_name": "RAJ RAYON INDUSTRIES LIMITED",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 252,
-    "first_session": "2025-12-05",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-12-08",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-12-05",
+    "first_session": "2025-12-08",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE533D01032",
   "metrics": {
-    "avg_volume_20": 22573.9,
+    "avg_volume_20": 23055.4,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 61,
+    "momentum_score": 62,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.34x",
+    "volume_multiplier": "1.1x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.21,
-    "change_pct": -1.03,
-    "close": 20.27,
-    "previous_close": 20.48,
+    "as_of": "2026-12-14",
+    "change": 0.27,
+    "change_pct": 1.33,
+    "close": 20.54,
+    "previous_close": 20.27,
     "type": "EOD_CLOSE",
-    "volume": 7640
+    "volume": 25362
   },
   "range": {
-    "distance_from_high_pct": -19.15,
-    "distance_from_low_pct": 5.96,
+    "distance_from_high_pct": -18.07,
+    "distance_from_low_pct": 7.37,
     "high_52w": 25.07,
     "history_basis": "52_WEEK",
     "low_52w": 19.13,
-    "range_position_pct": 19.19
+    "range_position_pct": 23.74
   },
   "risk_model": {
-    "invalidation_floor": 19.56,
-    "risk_per_share": 1.12,
-    "technical_pivot": 20.68
+    "invalidation_floor": 19.82,
+    "risk_per_share": 1.13,
+    "technical_pivot": 20.95
   },
   "schema_version": "1.0",
   "sector": null,

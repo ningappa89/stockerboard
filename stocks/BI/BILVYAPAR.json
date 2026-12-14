@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 11.58,
-      "high": 11.93,
-      "low": 11.49,
-      "open": 11.86,
-      "time": "2025-10-30",
-      "volume": 7157
-    },
-    {
       "close": 11.59,
       "high": 12.0,
       "low": 11.5,
@@ -2017,6 +2009,14 @@
       "open": 4.02,
       "time": "2026-12-11",
       "volume": 6775
+    },
+    {
+      "close": 3.92,
+      "high": 4.14,
+      "low": 3.9,
+      "open": 3.9,
+      "time": "2026-12-14",
+      "volume": 5913
     }
   ],
   "company_name": "BIL VYAPAR LIMITED",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 277,
-    "first_session": "2025-10-30",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-10-31",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 25,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-10-30",
+    "first_session": "2025-10-31",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE071A01013",
   "metrics": {
-    "avg_volume_20": 5100.35,
+    "avg_volume_20": 5221.45,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.33x",
+    "volume_multiplier": "1.13x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 0.01,
-    "change_pct": 0.25,
-    "close": 4.01,
-    "previous_close": 4.0,
+    "as_of": "2026-12-14",
+    "change": -0.09,
+    "change_pct": -2.24,
+    "close": 3.92,
+    "previous_close": 4.01,
     "type": "EOD_CLOSE",
-    "volume": 6775
+    "volume": 5913
   },
   "range": {
-    "distance_from_high_pct": -66.58,
-    "distance_from_low_pct": 8.38,
+    "distance_from_high_pct": -67.33,
+    "distance_from_low_pct": 5.95,
     "high_52w": 12.0,
     "history_basis": "52_WEEK",
     "low_52w": 3.7,
-    "range_position_pct": 3.73
+    "range_position_pct": 2.65
   },
   "risk_model": {
-    "invalidation_floor": 3.87,
+    "invalidation_floor": 3.78,
     "risk_per_share": 0.5,
-    "technical_pivot": 4.09
+    "technical_pivot": 4.0
   },
   "schema_version": "1.0",
   "sector": null,

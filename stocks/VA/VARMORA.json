@@ -409,6 +409,14 @@
       "open": 129.8,
       "time": "2026-12-11",
       "volume": 1031772
+    },
+    {
+      "close": 139.79,
+      "high": 143.3,
+      "low": 131.21,
+      "open": 132.22,
+      "time": "2026-12-14",
+      "volume": 5174048
     }
   ],
   "company_name": "Varmora Granito Limited",
@@ -416,14 +424,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 51,
+    "expected_sessions_in_window": 52,
     "first_session": "2026-09-29",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 51,
+    "sessions_count": 52,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -431,45 +439,45 @@
   "history": {
     "first_session": "2026-09-29",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 51
+    "last_session": "2026-12-14",
+    "sessions_available": 52
   },
   "industry": null,
   "isin": "INE0M5301040",
   "metrics": {
-    "avg_volume_20": 563655.55,
+    "avg_volume_20": 796230.0,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 60,
-    "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "momentum_score": 68,
+    "setup_type": "Volume Expansion",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.83x",
+    "volume_multiplier": "6.5x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 1.87,
-    "change_pct": 1.44,
-    "close": 132.07,
-    "previous_close": 130.2,
+    "as_of": "2026-12-14",
+    "change": 7.72,
+    "change_pct": 5.85,
+    "close": 139.79,
+    "previous_close": 132.07,
     "type": "EOD_CLOSE",
-    "volume": 1031772
+    "volume": 5174048
   },
   "range": {
-    "distance_from_high_pct": -19.36,
-    "distance_from_low_pct": 12.48,
+    "distance_from_high_pct": -14.64,
+    "distance_from_low_pct": 19.05,
     "high_52w": 163.77,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 117.42,
-    "range_position_pct": 31.61
+    "range_position_pct": 48.26
   },
   "risk_model": {
-    "invalidation_floor": 127.45,
-    "risk_per_share": 7.26,
-    "technical_pivot": 134.71
+    "invalidation_floor": 134.9,
+    "risk_per_share": 7.69,
+    "technical_pivot": 142.59
   },
   "schema_version": "1.0",
   "sector": null,

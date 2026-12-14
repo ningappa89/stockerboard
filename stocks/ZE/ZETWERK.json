@@ -281,6 +281,14 @@
       "open": 201.0,
       "time": "2026-12-11",
       "volume": 44657755
+    },
+    {
+      "close": 226.72,
+      "high": 236.98,
+      "low": 222.18,
+      "open": 228.97,
+      "time": "2026-12-14",
+      "volume": 14688789
     }
   ],
   "company_name": "Zetwerk Manufacturing Businesses Limited",
@@ -288,14 +296,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 35,
+    "expected_sessions_in_window": 36,
     "first_session": "2026-10-23",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 35,
+    "sessions_count": 36,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -303,45 +311,45 @@
   "history": {
     "first_session": "2026-10-23",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 35
+    "last_session": "2026-12-14",
+    "sessions_available": 36
   },
   "industry": null,
   "isin": "INE09PO01019",
   "metrics": {
-    "avg_volume_20": 7882764.3,
+    "avg_volume_20": 8449678.95,
     "is_breakout": false,
-    "is_coiled": true,
+    "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 86,
+    "momentum_score": 83,
     "setup_type": "Pocket Pivot",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "5.67x",
+    "volume_multiplier": "1.74x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 23.92,
-    "change_pct": 11.78,
-    "close": 226.93,
-    "previous_close": 203.01,
+    "as_of": "2026-12-14",
+    "change": -0.21,
+    "change_pct": -0.09,
+    "close": 226.72,
+    "previous_close": 226.93,
     "type": "EOD_CLOSE",
-    "volume": 44657755
+    "volume": 14688789
   },
   "range": {
-    "distance_from_high_pct": -2.47,
-    "distance_from_low_pct": 78.12,
-    "high_52w": 232.67,
+    "distance_from_high_pct": -4.33,
+    "distance_from_low_pct": 77.96,
+    "high_52w": 236.98,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 127.4,
-    "range_position_pct": 94.55
+    "range_position_pct": 90.64
   },
   "risk_model": {
-    "invalidation_floor": 218.99,
-    "risk_per_share": 12.48,
-    "technical_pivot": 231.47
+    "invalidation_floor": 218.78,
+    "risk_per_share": 12.47,
+    "technical_pivot": 231.25
   },
   "schema_version": "1.0",
   "sector": null,

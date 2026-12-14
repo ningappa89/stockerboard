@@ -1873,6 +1873,14 @@
       "open": 0.63,
       "time": "2026-12-11",
       "volume": 95339
+    },
+    {
+      "close": 0.61,
+      "high": 0.62,
+      "low": 0.61,
+      "open": 0.61,
+      "time": "2026-12-14",
+      "volume": 46052
     }
   ],
   "company_name": "MEP INFRA. DEVELOPERS LTD",
@@ -1880,14 +1888,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 234,
+    "expected_sessions_in_window": 235,
     "first_session": "2026-01-01",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 234,
+    "sessions_count": 235,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -1895,45 +1903,45 @@
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 234
+    "last_session": "2026-12-14",
+    "sessions_available": 235
   },
   "industry": null,
   "isin": "INE776I01010",
   "metrics": {
-    "avg_volume_20": 38368.75,
+    "avg_volume_20": 36417.1,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
-    "setup_type": "Volume Expansion",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "setup_type": "Liquid Active",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "2.48x",
+    "volume_multiplier": "1.26x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 0.0,
-    "change_pct": 0.0,
-    "close": 0.62,
+    "as_of": "2026-12-14",
+    "change": -0.01,
+    "change_pct": -1.61,
+    "close": 0.61,
     "previous_close": 0.62,
     "type": "EOD_CLOSE",
-    "volume": 95339
+    "volume": 46052
   },
   "range": {
-    "distance_from_high_pct": -67.37,
-    "distance_from_low_pct": 24.0,
+    "distance_from_high_pct": -67.89,
+    "distance_from_low_pct": 22.0,
     "high_52w": 1.9,
     "history_basis": "52_WEEK",
     "low_52w": 0.5,
-    "range_position_pct": 8.57
+    "range_position_pct": 7.86
   },
   "risk_model": {
-    "invalidation_floor": 0.6,
+    "invalidation_floor": 0.59,
     "risk_per_share": 0.5,
-    "technical_pivot": 0.63
+    "technical_pivot": 0.62
   },
   "schema_version": "1.0",
   "sector": null,

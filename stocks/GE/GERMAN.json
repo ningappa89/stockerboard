@@ -385,6 +385,14 @@
       "open": 107.5,
       "time": "2026-12-11",
       "volume": 208318
+    },
+    {
+      "close": 104.97,
+      "high": 106.9,
+      "low": 103.97,
+      "open": 105.78,
+      "time": "2026-12-14",
+      "volume": 212894
     }
   ],
   "company_name": "German Green Steel and Power Limited",
@@ -392,14 +400,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 48,
+    "expected_sessions_in_window": 49,
     "first_session": "2026-10-05",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 48,
+    "sessions_count": 49,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -407,45 +415,45 @@
   "history": {
     "first_session": "2026-10-05",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 48
+    "last_session": "2026-12-14",
+    "sessions_available": 49
   },
   "industry": null,
   "isin": "INE0D4501011",
   "metrics": {
-    "avg_volume_20": 1065930.55,
+    "avg_volume_20": 1036211.75,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
-    "momentum_score": 51,
+    "momentum_score": 50,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.2x",
+    "volume_multiplier": "0.21x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -2.36,
-    "change_pct": -2.18,
-    "close": 105.82,
-    "previous_close": 108.18,
+    "as_of": "2026-12-14",
+    "change": -0.85,
+    "change_pct": -0.8,
+    "close": 104.97,
+    "previous_close": 105.82,
     "type": "EOD_CLOSE",
-    "volume": 208318
+    "volume": 212894
   },
   "range": {
-    "distance_from_high_pct": -25.9,
-    "distance_from_low_pct": 9.66,
+    "distance_from_high_pct": -26.5,
+    "distance_from_low_pct": 8.78,
     "high_52w": 142.81,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 96.5,
-    "range_position_pct": 20.13
+    "range_position_pct": 18.29
   },
   "risk_model": {
-    "invalidation_floor": 102.12,
-    "risk_per_share": 5.82,
-    "technical_pivot": 107.94
+    "invalidation_floor": 101.3,
+    "risk_per_share": 5.77,
+    "technical_pivot": 107.07
   },
   "schema_version": "1.0",
   "sector": null,

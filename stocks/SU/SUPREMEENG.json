@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 2.05,
-      "high": 2.05,
-      "low": 2.01,
-      "open": 2.01,
-      "time": "2025-05-21",
-      "volume": 137498
-    },
-    {
       "close": 2.09,
       "high": 2.09,
       "low": 2.08,
@@ -2017,6 +2009,14 @@
       "open": 8.39,
       "time": "2026-12-11",
       "volume": 798343
+    },
+    {
+      "close": 8.24,
+      "high": 8.24,
+      "low": 8.23,
+      "open": 8.23,
+      "time": "2026-12-14",
+      "volume": 2398582
     }
   ],
   "company_name": "SUPREME ENGINEERING LTD",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 389,
-    "first_session": "2025-05-21",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-05-22",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 137,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-05-21",
+    "first_session": "2025-05-22",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE319Z01021",
   "metrics": {
-    "avg_volume_20": 721875.35,
-    "is_breakout": true,
-    "is_coiled": false,
+    "avg_volume_20": 813858.0,
+    "is_breakout": false,
+    "is_coiled": true,
     "is_stage2": true,
-    "momentum_score": 90,
-    "setup_type": "52W High Breakout",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "momentum_score": 87,
+    "setup_type": "Pocket Pivot",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.11x",
+    "volume_multiplier": "2.95x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 0.16,
-    "change_pct": 1.94,
-    "close": 8.39,
-    "previous_close": 8.23,
+    "as_of": "2026-12-14",
+    "change": -0.15,
+    "change_pct": -1.79,
+    "close": 8.24,
+    "previous_close": 8.39,
     "type": "EOD_CLOSE",
-    "volume": 798343
+    "volume": 2398582
   },
   "range": {
-    "distance_from_high_pct": 0.0,
-    "distance_from_low_pct": 1049.32,
+    "distance_from_high_pct": -1.79,
+    "distance_from_low_pct": 1028.77,
     "high_52w": 8.39,
     "history_basis": "52_WEEK",
     "low_52w": 0.73,
-    "range_position_pct": 100.0
+    "range_position_pct": 98.04
   },
   "risk_model": {
-    "invalidation_floor": 8.1,
+    "invalidation_floor": 7.95,
     "risk_per_share": 0.5,
-    "technical_pivot": 8.46
+    "technical_pivot": 8.4
   },
   "schema_version": "1.0",
   "sector": null,

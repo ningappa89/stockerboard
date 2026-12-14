@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 3.4,
-      "high": 3.4,
-      "low": 3.4,
-      "open": 3.4,
-      "time": "2025-12-05",
-      "volume": 274468
-    },
-    {
       "close": 3.33,
       "high": 3.33,
       "low": 3.33,
@@ -2017,6 +2009,14 @@
       "open": 1.98,
       "time": "2026-12-11",
       "volume": 513622
+    },
+    {
+      "close": 1.97,
+      "high": 2.01,
+      "low": 1.96,
+      "open": 1.98,
+      "time": "2026-12-14",
+      "volume": 718322
     }
   ],
   "company_name": "GVK POW. & INFRA LTD.",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 252,
-    "first_session": "2025-12-05",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-12-08",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-12-05",
+    "first_session": "2025-12-08",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE251H01024",
   "metrics": {
-    "avg_volume_20": 511986.35,
+    "avg_volume_20": 531875.15,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.0x",
+    "volume_multiplier": "1.35x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 0.01,
-    "change_pct": 0.51,
-    "close": 1.99,
-    "previous_close": 1.98,
+    "as_of": "2026-12-14",
+    "change": -0.02,
+    "change_pct": -1.01,
+    "close": 1.97,
+    "previous_close": 1.99,
     "type": "EOD_CLOSE",
-    "volume": 513622
+    "volume": 718322
   },
   "range": {
-    "distance_from_high_pct": -45.48,
-    "distance_from_low_pct": 2.05,
+    "distance_from_high_pct": -46.03,
+    "distance_from_low_pct": 1.03,
     "high_52w": 3.65,
     "history_basis": "52_WEEK",
     "low_52w": 1.95,
-    "range_position_pct": 2.35
+    "range_position_pct": 1.18
   },
   "risk_model": {
-    "invalidation_floor": 1.92,
+    "invalidation_floor": 1.9,
     "risk_per_share": 0.5,
-    "technical_pivot": 2.03
+    "technical_pivot": 2.01
   },
   "schema_version": "1.0",
   "sector": null,

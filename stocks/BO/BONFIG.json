@@ -281,6 +281,14 @@
       "open": 761.0,
       "time": "2026-12-11",
       "volume": 301716
+    },
+    {
+      "close": 777.85,
+      "high": 812.8,
+      "low": 764.2,
+      "open": 795.25,
+      "time": "2026-12-14",
+      "volume": 1229293
     }
   ],
   "company_name": "Bonfiglioli Transmissions Limited",
@@ -288,14 +296,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 35,
+    "expected_sessions_in_window": 36,
     "first_session": "2026-10-23",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 35,
+    "sessions_count": 36,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -303,45 +311,45 @@
   "history": {
     "first_session": "2026-10-23",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 35
+    "last_session": "2026-12-14",
+    "sessions_available": 36
   },
   "industry": null,
   "isin": "INE28SO01013",
   "metrics": {
-    "avg_volume_20": 855875.8,
+    "avg_volume_20": 768030.75,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
     "momentum_score": 73,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.35x",
+    "volume_multiplier": "1.6x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 5.8,
-    "change_pct": 0.76,
-    "close": 773.25,
-    "previous_close": 767.45,
+    "as_of": "2026-12-14",
+    "change": 4.6,
+    "change_pct": 0.59,
+    "close": 777.85,
+    "previous_close": 773.25,
     "type": "EOD_CLOSE",
-    "volume": 301716
+    "volume": 1229293
   },
   "range": {
-    "distance_from_high_pct": -11.3,
-    "distance_from_low_pct": 46.62,
+    "distance_from_high_pct": -10.77,
+    "distance_from_low_pct": 47.49,
     "high_52w": 871.75,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 527.4,
-    "range_position_pct": 71.4
+    "range_position_pct": 72.73
   },
   "risk_model": {
-    "invalidation_floor": 746.19,
-    "risk_per_share": 42.53,
-    "technical_pivot": 788.72
+    "invalidation_floor": 750.63,
+    "risk_per_share": 42.78,
+    "technical_pivot": 793.41
   },
   "schema_version": "1.0",
   "sector": null,

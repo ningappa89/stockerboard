@@ -289,6 +289,14 @@
       "open": 286.1,
       "time": "2026-12-11",
       "volume": 1106902
+    },
+    {
+      "close": 285.05,
+      "high": 287.7,
+      "low": 282.0,
+      "open": 285.55,
+      "time": "2026-12-14",
+      "volume": 82894
     }
   ],
   "company_name": "Fusion CX Limited",
@@ -296,14 +304,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 36,
+    "expected_sessions_in_window": 37,
     "first_session": "2026-10-22",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 36,
+    "sessions_count": 37,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -311,45 +319,45 @@
   "history": {
     "first_session": "2026-10-22",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 36
+    "last_session": "2026-12-14",
+    "sessions_available": 37
   },
   "industry": null,
   "isin": "INE0N2201019",
   "metrics": {
-    "avg_volume_20": 331864.55,
+    "avg_volume_20": 256514.9,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 77,
-    "setup_type": "Volume Expansion",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "momentum_score": 75,
+    "setup_type": "Liquid Active",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "3.34x",
+    "volume_multiplier": "0.32x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 6.35,
-    "change_pct": 2.25,
-    "close": 288.55,
-    "previous_close": 282.2,
+    "as_of": "2026-12-14",
+    "change": -3.5,
+    "change_pct": -1.21,
+    "close": 285.05,
+    "previous_close": 288.55,
     "type": "EOD_CLOSE",
-    "volume": 1106902
+    "volume": 82894
   },
   "range": {
-    "distance_from_high_pct": -8.37,
-    "distance_from_low_pct": 16.33,
+    "distance_from_high_pct": -9.48,
+    "distance_from_low_pct": 14.92,
     "high_52w": 314.9,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 248.05,
-    "range_position_pct": 60.58
+    "range_position_pct": 55.35
   },
   "risk_model": {
-    "invalidation_floor": 278.45,
-    "risk_per_share": 15.87,
-    "technical_pivot": 294.32
+    "invalidation_floor": 275.07,
+    "risk_per_share": 15.68,
+    "technical_pivot": 290.75
   },
   "schema_version": "1.0",
   "sector": null,

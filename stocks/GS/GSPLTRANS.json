@@ -401,6 +401,14 @@
       "open": 103.0,
       "time": "2026-12-11",
       "volume": 1009482
+    },
+    {
+      "close": 102.31,
+      "high": 107.59,
+      "low": 102.0,
+      "open": 105.92,
+      "time": "2026-12-14",
+      "volume": 1089523
     }
   ],
   "company_name": "GSPL Transmission Limited",
@@ -408,14 +416,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 50,
+    "expected_sessions_in_window": 51,
     "first_session": "2026-09-30",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 50,
+    "sessions_count": 51,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -423,45 +431,45 @@
   "history": {
     "first_session": "2026-09-30",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 50
+    "last_session": "2026-12-14",
+    "sessions_available": 51
   },
   "industry": null,
   "isin": "INE1TUG01013",
   "metrics": {
-    "avg_volume_20": 1860047.45,
+    "avg_volume_20": 1830037.75,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.54x",
+    "volume_multiplier": "0.6x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 1.65,
-    "change_pct": 1.61,
-    "close": 104.16,
-    "previous_close": 102.51,
+    "as_of": "2026-12-14",
+    "change": -1.85,
+    "change_pct": -1.78,
+    "close": 102.31,
+    "previous_close": 104.16,
     "type": "EOD_CLOSE",
-    "volume": 1009482
+    "volume": 1089523
   },
   "range": {
-    "distance_from_high_pct": -34.74,
-    "distance_from_low_pct": 8.32,
+    "distance_from_high_pct": -35.9,
+    "distance_from_low_pct": 6.4,
     "high_52w": 159.6,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 96.16,
-    "range_position_pct": 12.61
+    "range_position_pct": 9.69
   },
   "risk_model": {
-    "invalidation_floor": 100.51,
-    "risk_per_share": 5.73,
-    "technical_pivot": 106.24
+    "invalidation_floor": 98.73,
+    "risk_per_share": 5.63,
+    "technical_pivot": 104.36
   },
   "schema_version": "1.0",
   "sector": null,

@@ -441,6 +441,14 @@
       "open": 111.0,
       "time": "2026-12-11",
       "volume": 1230234
+    },
+    {
+      "close": 107.55,
+      "high": 111.04,
+      "low": 107.16,
+      "open": 111.0,
+      "time": "2026-12-14",
+      "volume": 1755269
     }
   ],
   "company_name": "Hero Motors Limited",
@@ -448,14 +456,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 55,
+    "expected_sessions_in_window": 56,
     "first_session": "2026-09-23",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 55,
+    "sessions_count": 56,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -463,45 +471,45 @@
   "history": {
     "first_session": "2026-09-23",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 55
+    "last_session": "2026-12-14",
+    "sessions_available": 56
   },
   "industry": null,
   "isin": "INE012G01022",
   "metrics": {
-    "avg_volume_20": 3645973.6,
+    "avg_volume_20": 3357434.0,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.34x",
+    "volume_multiplier": "0.52x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -1.49,
-    "change_pct": -1.34,
-    "close": 110.07,
-    "previous_close": 111.56,
+    "as_of": "2026-12-14",
+    "change": -2.52,
+    "change_pct": -2.29,
+    "close": 107.55,
+    "previous_close": 110.07,
     "type": "EOD_CLOSE",
-    "volume": 1230234
+    "volume": 1755269
   },
   "range": {
-    "distance_from_high_pct": -38.45,
-    "distance_from_low_pct": 36.73,
+    "distance_from_high_pct": -39.86,
+    "distance_from_low_pct": 33.6,
     "high_52w": 178.84,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 80.5,
-    "range_position_pct": 30.07
+    "range_position_pct": 27.51
   },
   "risk_model": {
-    "invalidation_floor": 106.22,
-    "risk_per_share": 6.05,
-    "technical_pivot": 112.27
+    "invalidation_floor": 103.79,
+    "risk_per_share": 5.91,
+    "technical_pivot": 109.7
   },
   "schema_version": "1.0",
   "sector": null,

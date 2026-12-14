@@ -1161,6 +1161,14 @@
       "open": 13.99,
       "time": "2026-12-11",
       "volume": 20605
+    },
+    {
+      "close": 12.3,
+      "high": 12.3,
+      "low": 12.3,
+      "open": 12.3,
+      "time": "2026-12-14",
+      "volume": 21492
     }
   ],
   "company_name": "Neueon Corporation Limited",
@@ -1168,14 +1176,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 240,
+    "expected_sessions_in_window": 241,
     "first_session": "2025-12-23",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 95,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 145,
+    "sessions_count": 146,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -1183,45 +1191,45 @@
   "history": {
     "first_session": "2025-12-23",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 145
+    "last_session": "2026-12-14",
+    "sessions_available": 146
   },
   "industry": null,
   "isin": "INE333I01044",
   "metrics": {
-    "avg_volume_20": 19833.7,
+    "avg_volume_20": 20067.0,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.04x",
+    "volume_multiplier": "1.07x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.68,
-    "change_pct": -4.99,
-    "close": 12.94,
-    "previous_close": 13.62,
+    "as_of": "2026-12-14",
+    "change": -0.64,
+    "change_pct": -4.95,
+    "close": 12.3,
+    "previous_close": 12.94,
     "type": "EOD_CLOSE",
-    "volume": 20605
+    "volume": 21492
   },
   "range": {
-    "distance_from_high_pct": -52.77,
-    "distance_from_low_pct": 124.65,
+    "distance_from_high_pct": -55.11,
+    "distance_from_low_pct": 113.54,
     "high_52w": 27.4,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 5.76,
-    "range_position_pct": 33.18
+    "range_position_pct": 30.22
   },
   "risk_model": {
-    "invalidation_floor": 12.49,
-    "risk_per_share": 0.71,
-    "technical_pivot": 13.2
+    "invalidation_floor": 11.87,
+    "risk_per_share": 0.68,
+    "technical_pivot": 12.55
   },
   "schema_version": "1.0",
   "sector": null,

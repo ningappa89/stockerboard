@@ -649,6 +649,14 @@
       "open": 1.92,
       "time": "2026-12-11",
       "volume": 108693
+    },
+    {
+      "close": 1.85,
+      "high": 1.91,
+      "low": 1.85,
+      "open": 1.9,
+      "time": "2026-12-14",
+      "volume": 113830
     }
   ],
   "company_name": "CRESSANDA RAILWAY SOLUT L",
@@ -656,14 +664,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 81,
+    "expected_sessions_in_window": 82,
     "first_session": "2026-08-17",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 81,
+    "sessions_count": 82,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -671,45 +679,45 @@
   "history": {
     "first_session": "2026-08-17",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 81
+    "last_session": "2026-12-14",
+    "sessions_available": 82
   },
   "industry": null,
   "isin": "INE716D01033",
   "metrics": {
-    "avg_volume_20": 188274.0,
+    "avg_volume_20": 178181.9,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.58x",
+    "volume_multiplier": "0.64x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.01,
-    "change_pct": -0.53,
-    "close": 1.88,
-    "previous_close": 1.89,
+    "as_of": "2026-12-14",
+    "change": -0.03,
+    "change_pct": -1.6,
+    "close": 1.85,
+    "previous_close": 1.88,
     "type": "EOD_CLOSE",
-    "volume": 108693
+    "volume": 113830
   },
   "range": {
-    "distance_from_high_pct": -47.19,
-    "distance_from_low_pct": 9.3,
+    "distance_from_high_pct": -48.03,
+    "distance_from_low_pct": 7.56,
     "high_52w": 3.56,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 1.72,
-    "range_position_pct": 8.7
+    "range_position_pct": 7.07
   },
   "risk_model": {
-    "invalidation_floor": 1.81,
+    "invalidation_floor": 1.79,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.92
+    "technical_pivot": 1.89
   },
   "schema_version": "1.0",
   "sector": null,

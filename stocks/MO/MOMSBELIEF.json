@@ -521,6 +521,14 @@
       "open": 314.65,
       "time": "2026-12-11",
       "volume": 787850
+    },
+    {
+      "close": 296.05,
+      "high": 322.75,
+      "low": 293.3,
+      "open": 318.5,
+      "time": "2026-12-14",
+      "volume": 1215560
     }
   ],
   "company_name": "Rays of Belief Limited",
@@ -528,14 +536,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 65,
+    "expected_sessions_in_window": 66,
     "first_session": "2026-09-08",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 0,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 65,
+    "sessions_count": 66,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -543,45 +551,45 @@
   "history": {
     "first_session": "2026-09-08",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 65
+    "last_session": "2026-12-14",
+    "sessions_available": 66
   },
   "industry": null,
   "isin": "INE1FCO01014",
   "metrics": {
-    "avg_volume_20": 967222.65,
+    "avg_volume_20": 1009716.4,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": true,
-    "momentum_score": 83,
+    "momentum_score": 72,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "0.81x",
+    "volume_multiplier": "1.2x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 7.35,
-    "change_pct": 2.34,
-    "close": 320.8,
-    "previous_close": 313.45,
+    "as_of": "2026-12-14",
+    "change": -24.75,
+    "change_pct": -7.72,
+    "close": 296.05,
+    "previous_close": 320.8,
     "type": "EOD_CLOSE",
-    "volume": 787850
+    "volume": 1215560
   },
   "range": {
-    "distance_from_high_pct": -4.24,
-    "distance_from_low_pct": 59.52,
+    "distance_from_high_pct": -11.63,
+    "distance_from_low_pct": 47.22,
     "high_52w": 335.0,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 201.1,
-    "range_position_pct": 89.4
+    "range_position_pct": 70.91
   },
   "risk_model": {
-    "invalidation_floor": 309.57,
-    "risk_per_share": 17.65,
-    "technical_pivot": 327.22
+    "invalidation_floor": 285.69,
+    "risk_per_share": 16.28,
+    "technical_pivot": 301.97
   },
   "schema_version": "1.0",
   "sector": null,

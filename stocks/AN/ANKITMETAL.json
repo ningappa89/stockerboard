@@ -1841,6 +1841,14 @@
       "open": 1.68,
       "time": "2026-12-11",
       "volume": 41954
+    },
+    {
+      "close": 1.62,
+      "high": 1.71,
+      "low": 1.55,
+      "open": 1.71,
+      "time": "2026-12-14",
+      "volume": 40587
     }
   ],
   "company_name": "ANKIT METAL & POWER LTD.",
@@ -1848,14 +1856,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 234,
+    "expected_sessions_in_window": 235,
     "first_session": "2026-01-01",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 4,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 230,
+    "sessions_count": 231,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -1863,45 +1871,45 @@
   "history": {
     "first_session": "2026-01-01",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 230
+    "last_session": "2026-12-14",
+    "sessions_available": 231
   },
   "industry": null,
   "isin": "INE106I01010",
   "metrics": {
-    "avg_volume_20": 36567.1,
+    "avg_volume_20": 38411.4,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.15x",
+    "volume_multiplier": "1.06x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.07,
-    "change_pct": -4.12,
-    "close": 1.63,
-    "previous_close": 1.7,
+    "as_of": "2026-12-14",
+    "change": -0.01,
+    "change_pct": -0.61,
+    "close": 1.62,
+    "previous_close": 1.63,
     "type": "EOD_CLOSE",
-    "volume": 41954
+    "volume": 40587
   },
   "range": {
-    "distance_from_high_pct": -38.49,
-    "distance_from_low_pct": 26.36,
+    "distance_from_high_pct": -38.87,
+    "distance_from_low_pct": 25.58,
     "high_52w": 2.65,
     "history_basis": "52_WEEK",
     "low_52w": 1.29,
-    "range_position_pct": 25.0
+    "range_position_pct": 24.26
   },
   "risk_model": {
-    "invalidation_floor": 1.57,
+    "invalidation_floor": 1.56,
     "risk_per_share": 0.5,
-    "technical_pivot": 1.66
+    "technical_pivot": 1.65
   },
   "schema_version": "1.0",
   "sector": null,

@@ -3,14 +3,6 @@
   "analytics_status": "AVAILABLE",
   "candles": [
     {
-      "close": 43.45,
-      "high": 43.99,
-      "low": 42.95,
-      "open": 43.15,
-      "time": "2025-09-23",
-      "volume": 50544
-    },
-    {
       "close": 45.17,
       "high": 45.62,
       "low": 42.85,
@@ -2017,6 +2009,14 @@
       "open": 14.78,
       "time": "2026-12-11",
       "volume": 32598
+    },
+    {
+      "close": 13.97,
+      "high": 14.66,
+      "low": 13.77,
+      "open": 14.66,
+      "time": "2026-12-14",
+      "volume": 49434
     }
   ],
   "company_name": "ABAN OFFSHORE LTD.",
@@ -2025,9 +2025,9 @@
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
     "expected_sessions_in_window": 302,
-    "first_session": "2025-09-23",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "first_session": "2025-09-24",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 50,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
@@ -2037,47 +2037,47 @@
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
   },
   "history": {
-    "first_session": "2025-09-23",
+    "first_session": "2025-09-24",
     "has_full_52w_history": true,
-    "last_session": "2026-12-11",
+    "last_session": "2026-12-14",
     "sessions_available": 252
   },
   "industry": null,
   "isin": "INE421A01028",
   "metrics": {
-    "avg_volume_20": 29898.8,
+    "avg_volume_20": 31992.5,
     "is_breakout": false,
     "is_coiled": false,
     "is_stage2": false,
     "momentum_score": 40,
     "setup_type": "Liquid Active",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-11-13",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-11-16",
     "volume_baseline_verified": true,
-    "volume_multiplier": "1.09x",
+    "volume_multiplier": "1.55x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": -0.39,
-    "change_pct": -2.64,
-    "close": 14.41,
-    "previous_close": 14.8,
+    "as_of": "2026-12-14",
+    "change": -0.44,
+    "change_pct": -3.05,
+    "close": 13.97,
+    "previous_close": 14.41,
     "type": "EOD_CLOSE",
-    "volume": 32598
+    "volume": 49434
   },
   "range": {
-    "distance_from_high_pct": -68.41,
-    "distance_from_low_pct": 11.79,
+    "distance_from_high_pct": -69.38,
+    "distance_from_low_pct": 8.38,
     "high_52w": 45.62,
     "history_basis": "52_WEEK",
     "low_52w": 12.89,
-    "range_position_pct": 4.64
+    "range_position_pct": 3.3
   },
   "risk_model": {
-    "invalidation_floor": 13.91,
-    "risk_per_share": 0.79,
-    "technical_pivot": 14.7
+    "invalidation_floor": 13.48,
+    "risk_per_share": 0.77,
+    "technical_pivot": 14.25
   },
   "schema_version": "1.0",
   "sector": null,

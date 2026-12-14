@@ -609,6 +609,14 @@
       "open": 52.34,
       "time": "2026-12-11",
       "volume": 46361
+    },
+    {
+      "close": 54.95,
+      "high": 54.95,
+      "low": 51.0,
+      "open": 53.98,
+      "time": "2026-12-14",
+      "volume": 25772
     }
   ],
   "company_name": "CLC Industries Limited",
@@ -616,14 +624,14 @@
     "analytics_reason": null,
     "analytics_status": "AVAILABLE",
     "certification_status": "NO_ADJUSTMENT_REQUIRED",
-    "expected_sessions_in_window": 215,
+    "expected_sessions_in_window": 216,
     "first_session": "2026-01-30",
-    "gold_run_id": "gold_run_3c0f65ed5405",
-    "last_session": "2026-12-11",
+    "gold_run_id": "gold_run_d27b65732699",
+    "last_session": "2026-12-14",
     "methodology_version": "TECH_RISK_CORPUS_V1",
     "missing_sessions_in_window": 139,
     "price_basis": "NO_ADJUSTMENT_REQUIRED",
-    "sessions_count": 76,
+    "sessions_count": 77,
     "silver_mode": "ADJUSTED_CERTIFIED",
     "silver_series_policy": "CANONICAL_CONTINUITY_V1",
     "volume_basis": "NO_ADJUSTMENT_REQUIRED"
@@ -631,45 +639,45 @@
   "history": {
     "first_session": "2026-01-30",
     "has_full_52w_history": false,
-    "last_session": "2026-12-11",
-    "sessions_available": 76
+    "last_session": "2026-12-14",
+    "sessions_available": 77
   },
   "industry": null,
   "isin": "INE376C01038",
   "metrics": {
-    "avg_volume_20": 6070.65,
+    "avg_volume_20": 6724.5,
     "is_breakout": false,
     "is_coiled": false,
-    "is_stage2": false,
-    "momentum_score": 65,
+    "is_stage2": true,
+    "momentum_score": 71,
     "setup_type": "Volume Expansion",
-    "volume_baseline_end": "2026-12-11",
-    "volume_baseline_start": "2026-08-27",
+    "volume_baseline_end": "2026-12-14",
+    "volume_baseline_start": "2026-08-31",
     "volume_baseline_verified": true,
-    "volume_multiplier": "7.64x",
+    "volume_multiplier": "3.83x",
     "volume_sessions_in_average": 20
   },
   "price": {
-    "as_of": "2026-12-11",
-    "change": 2.49,
+    "as_of": "2026-12-14",
+    "change": 2.61,
     "change_pct": 4.99,
-    "close": 52.34,
-    "previous_close": 49.85,
+    "close": 54.95,
+    "previous_close": 52.34,
     "type": "EOD_CLOSE",
-    "volume": 46361
+    "volume": 25772
   },
   "range": {
-    "distance_from_high_pct": -16.32,
-    "distance_from_low_pct": 512.88,
+    "distance_from_high_pct": -12.15,
+    "distance_from_low_pct": 543.44,
     "high_52w": 62.55,
     "history_basis": "AVAILABLE_HISTORY",
     "low_52w": 8.54,
-    "range_position_pct": 81.1
+    "range_position_pct": 85.93
   },
   "risk_model": {
-    "invalidation_floor": 50.51,
-    "risk_per_share": 2.88,
-    "technical_pivot": 53.39
+    "invalidation_floor": 53.03,
+    "risk_per_share": 3.02,
+    "technical_pivot": 56.05
   },
   "schema_version": "1.0",
   "sector": null,
