@@ -5063,9 +5063,9 @@
                     <a href="/?mode=pro" data-nav-section="pro" style="color: var(--text-secondary); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.15s ease;">Pro research</a>
                 </div>
 
-                <div class="nav-market-pulse" id="navMarketPulse" title="NSE Settled EOD • Balanced Market • 27 of 253 stocks near yearly highs">
+                <div class="nav-market-pulse" id="navMarketPulse" title="Market context unavailable: certified benchmark history is pending">
                     <span class="pulse-live-dot"></span>
-                    <span class="pulse-regime-title">Balanced Market</span>
+                    <span class="pulse-regime-title">Context Unavailable</span>
                 </div>
 
                 <div class="nav-right-controls" style="display: flex; align-items: center; gap: 10px;">
@@ -14574,7 +14574,7 @@
                     </div>
 
                     <div id="radarAllClearMsg" style="display:none; text-align:center; padding:16px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:8px; color:#34D399; font-size:0.82rem; font-weight:600;">
-                        ✓ All active positions are fully compliant with your stop-loss & momentum rules. Zero invalidations detected as of today's settled close.
+                        No user-defined rule thresholds triggered against the latest published EOD close.
                     </div>
                 </div>
 
@@ -14925,27 +14925,27 @@
                             <div class="calc-input-box">
                                 <div class="calc-field">
                                     <label>Total Account Capital (₹)</label>
-                                    <input type="number" id="calcEquity" value="500000" step="10000" oninput="runPlaybookCalculator()">
+                                    <input type="number" id="calcEquity" value="" placeholder="Enter capital" step="10000" oninput="runPlaybookCalculator()">
                                 </div>
                                 <div class="calc-field">
                                     <label>Max Risk Per Trade (%)</label>
-                                    <input type="number" id="calcRiskPct" value="1.0" step="0.25" min="0.25" max="3.0" oninput="runPlaybookCalculator()">
+                                    <input type="number" id="calcRiskPct" value="" placeholder="Enter risk %" step="0.25" min="0.25" max="3.0" oninput="runPlaybookCalculator()">
                                 </div>
                                 <div class="calc-field">
                                     <label>Planned Entry Price (₹)</label>
-                                    <input type="number" id="calcEntry" value="1250" step="1" oninput="runPlaybookCalculator()">
+                                    <input type="number" id="calcEntry" value="" placeholder="Enter planned entry" step="1" oninput="runPlaybookCalculator()">
                                 </div>
                                 <div class="calc-field">
                                     <div style="display: flex; justify-content: space-between; align-items: center;">
                                         <label>Planned Stop Loss (₹)</label>
-                                        <span style="font-size: 0.68rem; font-weight: 600; color: #C84B31;">🔴 Red Line</span>
+                                        <span style="font-size: 0.68rem; font-weight: 600; color: #C84B31;">Illustrative user-defined level</span>
                                     </div>
-                                    <input type="number" id="calcSL" value="1175" step="1" oninput="runPlaybookCalculator()">
+                                    <input type="number" id="calcSL" value="" placeholder="Enter stop price" step="1" oninput="runPlaybookCalculator()">
                                     <div class="journal-quick-chips" style="margin-top: 6px;">
-                                        <span class="quick-chip sl-chip" onclick="applyCalcSLPct(3)">-3% (Tight)</span>
-                                        <span class="quick-chip sl-chip" onclick="applyCalcSLPct(5)">-5% (Minervini)</span>
-                                        <span class="quick-chip sl-chip" onclick="applyCalcSLPct(7)">-7% (Swing)</span>
-                                        <span class="quick-chip sl-chip" onclick="applyCalcSLPct(10)">-10% (Wide)</span>
+                                        <span class="quick-chip sl-chip" onclick="applyCalcSLPct(3)">-3% (Illustrative)</span>
+                                        <span class="quick-chip sl-chip" onclick="applyCalcSLPct(5)">-5% (Illustrative)</span>
+                                        <span class="quick-chip sl-chip" onclick="applyCalcSLPct(7)">-7% (Illustrative)</span>
+                                        <span class="quick-chip sl-chip" onclick="applyCalcSLPct(10)">-10% (Illustrative)</span>
                                     </div>
                                 </div>
                             </div>
@@ -14954,27 +14954,27 @@
                             <div class="calc-results-grid">
                                 <div class="calc-result-tile">
                                     <div class="calc-result-title">Max Allowed Loss (1R)</div>
-                                    <div class="calc-result-val" style="color: #C84B31;" id="calcMaxRisk">₹5,000</div>
+                                    <div class="calc-result-val" style="color: #C84B31;" id="calcMaxRisk">—</div>
                                 </div>
                                 <div class="calc-result-tile">
                                     <div class="calc-result-title">Risk Per Share</div>
-                                    <div class="calc-result-val" style="color: #F59E0B;" id="calcRiskPerShare">₹75.00 (-6.0%)</div>
+                                    <div class="calc-result-val" style="color: #F59E0B;" id="calcRiskPerShare">—</div>
                                 </div>
                                 <div class="calc-result-tile">
                                     <div class="calc-result-title">Allowed Share Quantity</div>
-                                    <div class="calc-result-val" style="color: #60A5FA;" id="calcQty">66 shares</div>
+                                    <div class="calc-result-val" style="color: #60A5FA;" id="calcQty">—</div>
                                 </div>
                                 <div class="calc-result-tile">
                                     <div class="calc-result-title">Total Capital Required</div>
-                                    <div class="calc-result-val" style="color: var(--text-primary);" id="calcTotalAlloc">₹82,500 (16.5%)</div>
+                                    <div class="calc-result-val" style="color: var(--text-primary);" id="calcTotalAlloc">—</div>
                                 </div>
                                 <div class="calc-result-tile">
-                                    <div class="calc-result-title">Target 1 (2R Target)</div>
-                                    <div class="calc-result-val" style="color: #34D399;" id="calcTarget1">₹1,400.00 (+12.0%)</div>
+                                    <div class="calc-result-title">Illustrative 2R Multiple</div>
+                                    <div class="calc-result-val" style="color: #34D399;" id="calcTarget1">—</div>
                                 </div>
                                 <div class="calc-result-tile">
-                                    <div class="calc-result-title">Target 2 (3R Runner)</div>
-                                    <div class="calc-result-val" style="color: #2E7D32;" id="calcTarget2">₹1,475.00 (+18.0%)</div>
+                                    <div class="calc-result-title">Illustrative 3R Multiple</div>
+                                    <div class="calc-result-val" style="color: #2E7D32;" id="calcTarget2">—</div>
                                 </div>
                             </div>
                         </div>
@@ -15497,7 +15497,7 @@
                                 <label class="journal-label">Risk Budget (₹)</label>
                                 <span style="font-size: 0.68rem; color: var(--text-muted);">Max loss</span>
                             </div>
-                            <input type="number" step="any" id="journalInputBudget" class="journal-input mono" value="5000" placeholder="Max Risk" oninput="calculateJournalRisk()">
+                            <input type="number" step="any" id="journalInputBudget" class="journal-input mono" value="" placeholder="Enter max risk" oninput="calculateJournalRisk()">
                             <div class="journal-quick-chips">
                                 <span class="quick-chip" onclick="document.getElementById('journalInputBudget').value=2000; calculateJournalRisk();">₹2k</span>
                                 <span class="quick-chip" onclick="document.getElementById('journalInputBudget').value=5000; calculateJournalRisk();">₹5k</span>
@@ -15506,7 +15506,7 @@
                         </div>
                     </div>
 
-                    <div class="journal-field"><label class="journal-label" for="journalInputCapital">Available cash (₹)</label><input type="number" min="0" step="any" id="journalInputCapital" class="journal-input mono" value="50000" oninput="calculateJournalRisk()"></div><div class="journal-risk-box">
+                    <div class="journal-field"><label class="journal-label" for="journalInputCapital">Available cash (₹)</label><input type="number" min="0" step="any" id="journalInputCapital" class="journal-input mono" value="" placeholder="Enter available cash" oninput="calculateJournalRisk()"></div><div class="journal-risk-box">
                         <div>
                             <div style="font-size: 0.72rem; color: var(--text-muted);">Reward-to-Risk (R:R)</div>
                             <div id="journalRiskRatio" class="mono" style="font-size: 1.05rem; font-weight: 700; color: var(--accent-emerald);">0.0 : 1</div>
@@ -16892,7 +16892,7 @@
             const entry = parseFloat(entryInput.value) || 0;
             const sl = parseFloat(slInput.value) || 0;
             const target = parseFloat(targetInput.value) || 0;
-            const budget = parseFloat(budgetInput ? budgetInput.value : '5000') || 5000;
+            const budget = parseFloat(budgetInput ? budgetInput.value : '') || 0;
 
             const rrEl = document.getElementById('journalRiskRatio');
             const qtyEl = document.getElementById('journalRecQty');
@@ -17677,12 +17677,12 @@
             if (entryInput && stock.cmp) {
                 entryInput.value = stock.cmp;
             }
-            if (slInput && stock.cmp) {
-                slInput.value = (stock.cmp * 0.95).toFixed(2);
+            if (slInput) {
+                slInput.value = '';
             }
             const b = document.getElementById('calcSelectedBadge');
             if (b) {
-                b.textContent = stock.symbol + ': ₹' + stock.cmp.toLocaleString('en-IN') + ' · EOD ' + (stock.price_as_of || APP_DATA.session_date) + ' · Planned entry can be edited; the suggested 5% stop is illustrative.';
+                b.textContent = stock.symbol + ': ₹' + stock.cmp.toLocaleString('en-IN') + ' · EOD ' + (stock.price_as_of || APP_DATA.session_date) + ' · Enter your own stop price, capital, and risk % to calculate.';
             }
             const chartBtn = document.getElementById('btnCalcOpenDrawer');
             if (chartBtn) chartBtn.style.display = 'inline-flex';
@@ -17729,12 +17729,12 @@
             const sym = activeCalcStockSym || document.getElementById('calcStockSelector')?.value || '';
             const entry = parseFloat(document.getElementById('calcEntry')?.value) || 0;
             const sl = parseFloat(document.getElementById('calcSL')?.value) || 0;
-            const equity = parseFloat(document.getElementById('calcEquity')?.value) || 500000;
-            const riskPct = parseFloat(document.getElementById('calcRiskPct')?.value) || 1.0;
+            const equity = parseFloat(document.getElementById('calcEquity')?.value) || 0;
+            const riskPct = parseFloat(document.getElementById('calcRiskPct')?.value) || 0;
             const riskBudget = Math.round(equity * (riskPct / 100));
 
-            if (!sym || !entry || !sl || entry <= sl) {
-                showToast('Please enter valid Entry and Stop Loss (Entry > SL)');
+            if (!sym || !(equity > 0) || !(riskPct > 0) || !entry || !sl || entry <= sl) {
+                showToast('Please enter account capital, risk %, entry, and stop loss (Entry > SL)');
                 return;
             }
 
@@ -17785,11 +17785,24 @@
         }
 
         function runPlaybookCalculator() {
-            if (window.StockerboardPro && !window.StockerboardPro.validatePlaybook()) return;
-            const equity = parseFloat(document.getElementById('calcEquity')?.value) || 500000;
-            const riskPct = parseFloat(document.getElementById('calcRiskPct')?.value) || 1.0;
-            const entry = parseFloat(document.getElementById('calcEntry')?.value) || 1250;
-            const sl = parseFloat(document.getElementById('calcSL')?.value) || 1175;
+            const clearPlaybookResults = () => {
+                for (const id of ['calcMaxRisk', 'calcRiskPerShare', 'calcQty', 'calcTotalAlloc', 'calcTarget1', 'calcTarget2']) {
+                    const el = document.getElementById(id);
+                    if (el) el.innerText = '—';
+                }
+            };
+            if (window.StockerboardPro && !window.StockerboardPro.validatePlaybook()) {
+                clearPlaybookResults();
+                return;
+            }
+            const equity = parseFloat(document.getElementById('calcEquity')?.value);
+            const riskPct = parseFloat(document.getElementById('calcRiskPct')?.value);
+            const entry = parseFloat(document.getElementById('calcEntry')?.value);
+            const sl = parseFloat(document.getElementById('calcSL')?.value);
+            if (!(Number.isFinite(equity) && equity > 0 && Number.isFinite(riskPct) && riskPct > 0 && riskPct <= 100 && Number.isFinite(entry) && entry > 0 && Number.isFinite(sl) && sl > 0 && entry > sl)) {
+                clearPlaybookResults();
+                return;
+            }
 
             const maxRiskAmount = (equity * (riskPct / 100));
             const riskPerShare = Number((entry - sl).toFixed(8));
@@ -18443,7 +18456,7 @@
             const entry = parseFloat(document.getElementById('journalInputEntry').value) || 0;
             const sl = parseFloat(document.getElementById('journalInputSL').value) || 0;
             const target = parseFloat(document.getElementById('journalInputTarget').value) || 0;
-            const budget = parseFloat(document.getElementById('journalInputBudget').value) || 5000;
+            const budget = parseFloat(document.getElementById('journalInputBudget').value) || 0;
             const strategy = document.getElementById('journalSelectStrategy').value;
             const mindset = document.getElementById('journalSelectMindset').value;
             const conviction = document.getElementById('journalSelectConviction').value;
@@ -18837,10 +18850,10 @@
                     countInvalid++;
                     directives.push({
                         type: 'exit',
-                        pill: '<span class="directive-pill pill-exit">🔴 Technical Exit Discipline</span>',
+                        pill: '<span class="directive-pill pill-exit">Rule Condition: Close ≤ User Stop</span>',
                         sym: sym,
-                        desc: `Settled close ₹${cmp.toFixed(2)} breached your planned Stop Loss (₹${sl.toFixed(2)}). Discipline protocol requires immediate risk cutoff.`,
-                        action: `<button class="btn btn-secondary" onclick="executeRadarExit('${e.id}', ${cmp})" style="background:#EF4444; border-color:#EF4444; color:#fff; font-size:0.75rem; padding:4px 10px; font-weight:700;">🚨 Execute Exit to Journal</button>`
+                        desc: `Published EOD close ₹${cmp.toFixed(2)} is at or below your user-entered stop (₹${sl.toFixed(2)}). Factual comparison only; not a trade instruction.`,
+                        action: `<button class="btn btn-secondary" onclick="executeRadarExit('${e.id}', ${cmp})" style="background:#EF4444; border-color:#EF4444; color:#fff; font-size:0.75rem; padding:4px 10px; font-weight:700;">Log Closed Exit in Journal</button>`
                     });
                 }
                 else if (sl > 0 && cmp >= target2R) {
@@ -18848,19 +18861,19 @@
                     const suggestedSL = entry;
                     directives.push({
                         type: 'trail',
-                        pill: '<span class="directive-pill pill-trail">🟡 Profit Lock Trigger (&ge; 2R)</span>',
+                        pill: '<span class="directive-pill pill-trail">Rule Condition: Close ≥ 2R vs User Stop</span>',
                         sym: sym,
-                        desc: `CMP ₹${cmp.toFixed(2)} hit &ge; 2.0R milestone (+${pctChange}%). Invalidate risk by trailing stop-loss to Break-Even (₹${suggestedSL.toFixed(2)}).`,
-                        action: `<button class="btn btn-secondary" onclick="updateRadarTrailingStop('${e.id}', ${suggestedSL})" style="border-color:#F59E0B; color:#FBBF24; font-size:0.75rem; padding:4px 10px; font-weight:700;">🎯 Trail SL to B/E (₹${suggestedSL.toFixed(2)})</button>`
+                        desc: `Published EOD close ₹${cmp.toFixed(2)} is ≥ 2.0R above your user-entered entry and stop (${pctChange}%). Optional personal journal stop-note update only.`,
+                        action: `<button class="btn btn-secondary" onclick="updateRadarTrailingStop('${e.id}', ${suggestedSL})" style="border-color:#F59E0B; color:#FBBF24; font-size:0.75rem; padding:4px 10px; font-weight:700;">Set Journal Stop Note to Entry (₹${suggestedSL.toFixed(2)})</button>`
                     });
                 }
                 else if (daysHeld >= 15 && Math.abs(parseFloat(pctChange)) <= 1.5) {
                     directives.push({
                         type: 'stagnant',
-                        pill: '<span class="directive-pill pill-stagnant">⏳ Dead Capital Warning</span>',
+                        pill: '<span class="directive-pill pill-stagnant">Time-in-Journal Check</span>',
                         sym: sym,
-                        desc: `Position stagnant for ${daysHeld} calendar days (${pctChange}% from entry). Opportunity cost drag detected vs active market setups.`,
-                        action: `<button class="btn btn-secondary" onclick="executeRadarExit('${e.id}', ${cmp})" style="border-color:rgba(139,92,246,0.4); color:#C084FC; font-size:0.75rem; padding:4px 8px;">Reallocate Capital</button>`
+                        desc: `Entry dated ${daysHeld} calendar days ago (${pctChange}% vs user-entered entry). Factual duration note only.`,
+                        action: `<button class="btn btn-secondary" onclick="executeRadarExit('${e.id}', ${cmp})" style="border-color:rgba(139,92,246,0.4); color:#C084FC; font-size:0.75rem; padding:4px 8px;">Close Entry in Journal</button>`
                     });
                 }
             });
@@ -18875,7 +18888,12 @@
 
             if (directives.length === 0) {
                 listEl.innerHTML = '';
-                if (clearMsgEl) clearMsgEl.style.display = 'block';
+                if (clearMsgEl) {
+                    clearMsgEl.textContent = active.length === 0
+                        ? 'No active journal entries to compare against the latest published EOD close.'
+                        : 'No user-defined rule thresholds triggered against the latest published EOD close.';
+                    clearMsgEl.style.display = 'block';
+                }
             } else {
                 if (clearMsgEl) clearMsgEl.style.display = 'none';
                 listEl.innerHTML = directives.map(d => `

@@ -519,31 +519,28 @@
     When you visit Stockerboard without signing in:
 </p>
 <ul>
-    <li>Your watchlists, starred companies, and active visual theme preferences (<code>stockerboard_theme</code>) are stored <strong>exclusively in your browser's local storage (<code>localStorage</code>)</strong> (guest limit: 3 companies).</li>
-    <li>Guest watchlists are not synced to Firestore. Hosting, authentication and analytics services may receive network request information, including IP addresses.</li>
+    <li>Your watchlists, starred companies, and active visual theme preferences (<code>stockerboard_theme</code>) are stored <strong>exclusively in your browser's local storage (<code>localStorage</code>)</strong>.</li>
+    <li>Guest watchlists are not intentionally synced to Firestore. Hosting, authentication and analytics services may receive network request information, including IP addresses.</li>
     <li>Clearing browser site data removes local records. Clearing only cached files does not necessarily clear localStorage. Local deletion does not delete an existing cloud copy.</li>
 </ul>
 
-<h3>2. Google Sign-In with Browser Watchlists or Optional Cloud Watchlist Sync</h3>
+<h3>2. Authenticated Mode (Optional Cloud Sync)</h3>
 <p>
-    You may optionally sign in using <strong>Google Sign-In</strong> via <strong>Firebase Authentication</strong>. Depending on the active rollout mode and your explicit storage choice:
+    Users who wish to synchronize their watchlists across multiple devices may optionally sign in using <strong>Google Sign-In</strong>:
 </p>
 <ul>
-    <li><strong>Browser-only mode or before cloud opt-in:</strong> Up to 500 companies stay in a separate UID-scoped record in your browser (<code>This browser</code>). They do not synchronize across devices, and browser storage does not protect against other users of the same browser profile.</li>
-    <li><strong>Optional cloud watchlist sync (when enabled by rollout and explicit notice acknowledgment <code>WL_SPARK_NOTICE_V1</code>):</strong> Only your bounded watchlist reference keys (up to 500 companies) and synchronization metadata are saved in <strong>Google Cloud Firestore</strong> (project region Mumbai <code>asia-south1</code>, when provisioned) so you can reopen your list across signed-in devices. Private cloud notes, brokerage credentials, portfolio holdings, and bank records are never stored in cloud watchlists.</li>
-    <li>Guest and legacy browser lists are kept separate and are never automatically uploaded or merged without explicit action.</li>
-    <li>Your local <strong>Decision Journal</strong> (<code>stockerboard_decision_journal</code>) remains stored only in this browser and is never synced or deleted by cloud watchlist controls.</li>
+    <li>Authentication is handled securely via <strong>Firebase Authentication</strong> (Google identity provider).</li>
+    <li>When signed in, your public Google profile information (name, email address, avatar URL) and your synced stock watchlist array are stored in a secured <strong>Google Cloud Firestore</strong> database (under collection <code>users/{uid}</code>).</li>
+    <li>This data is used solely to keep your personal watchlist synchronized between your sessions.</li>
 </ul>
 
-<h2>Exporting and Deleting your Stockerboard data</h2>
+<h2>Deleting your Stockerboard data</h2>
 <p>
-    Signed-in users can export, clear, or close their watchlist storage from <strong>Research account settings</strong>:
+    Signed-in users can remove their Stockerboard cloud data from within the application at any time:
 </p>
 <ul>
-    <li><strong>Export watchlist JSON:</strong> Downloads the active account's watchlist (with reference keys and export timestamp, without tokens or passwords).</li>
-    <li><strong>Clear watchlist:</strong> Empties your watchlist entries (on this browser or in cloud storage) while preserving your Google/Firebase Authentication identity and your separate local Decision Journal.</li>
-    <li><strong>Close cloud account (when cloud sync is enabled):</strong> After recent Google confirmation, empties your cloud watchlist entries, establishes a terminal closure marker (retained temporarily, proposed 30 days, to block stale device recreation and verify cleanup), and requests deletion of your Firebase Authentication identity. Retained browser copies on other devices are not remotely deleted by Firebase and must be cleared in those browsers.</li>
-    <li>There is no restore-from-backup service for cleared or closed watchlists. Contact <a href="mailto:community@stockerboard.com" style="color: var(--brand-green);">community@stockerboard.com</a> with a redacted diagnostic file for support or verified account-removal requests.</li>
+    <li><strong>In-App Deletion:</strong> Clicking <strong>'Delete Stockerboard Data'</strong> in the account menu requests removal of your user document stored in Firestore (including your synced watchlist, name, and email), clears Stockerboard watchlist data stored in this browser, and signs you out of the application.</li>
+    <li><strong>Authentication Identity:</strong> This action does not delete the user's Google account or Firebase Authentication identity. If you wish to revoke Google account sign-in permissions permanently, you can manage linked application permissions directly in your Google Account Security Dashboard.</li>
 </ul>
 
 <h2>Telemetry &amp; Google Analytics 4 (GA4)</h2>
