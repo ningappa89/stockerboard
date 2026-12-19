@@ -3,9 +3,15 @@
  const requests=new Map();
  const statementCache=new Map();
  const inflightStatements=new Map();
+ const historyCache=new Map();
+ const historyInflight=new Map();
+ const HISTORY_CACHE_MAX=40;
  let currentStatementRelease=null;
  const valid=s=>typeof s==='string'&&/^[A-Z0-9&_.-]{1,40}$/.test(s);
  const sha=async raw=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(v=>v.toString(16).padStart(2,'0')).join('');
+ function lruGet(map,key){if(!map.has(key))return undefined;const val=map.get(key);map.delete(key);map.set(key,val);return val;}
+ function lruSet(map,key,val,max){if(map.has(key))map.delete(key);map.set(key,val);while(map.size>max){const oldest=map.keys().next().value;map.delete(oldest);}}
+ function encodeAssetPath(relPath){return String(relPath||'').split('/').map(seg=>encodeURIComponent(seg)).join('/');}
  function abortError(){const e=Error('Request aborted');e.name='AbortError';return e;}
  function withAbortSignal(promise,signal){
   if(!signal)return promise;
@@ -20,6 +26,8 @@
   requests.clear();
   statementCache.clear();
   inflightStatements.clear();
+  historyCache.clear();
+  historyInflight.clear();
   currentStatementRelease=null;
  }
  function isRangeCompatible(range,price,sessionDate){
@@ -241,23 +249,35 @@
  }
  async function priceHistory(symbol,expectedDate,{signal,refresh=false}={}){
   if(!valid(symbol))throw Error('Invalid company symbol');
-  if(refresh){requests.delete('market');requests.delete('history');}
+  if(refresh){requests.delete('market');requests.delete('history');historyCache.clear();historyInflight.clear();}
   const market=await marketIndex(),row=market.stocks.find(x=>x[0]===symbol);
   if(!row||(expectedDate&&expectedDate!==row[6]))throw Error('Price history does not match this page’s quote');
-  if(!requests.has('history'))requests.set('history',fetch('/price-history/index.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('Price history is not published');return r.json();}).catch(e=>{requests.delete('history');throw e;}));
-  const i=await requests.get('history'),entry=i.companies?.[symbol];
-  if(i.contract!=='PRICE_HISTORY_V1'||i.as_of!==market.as_of||entry?.status!=='AVAILABLE'){requests.delete('history');throw Error('No matching published price history');}
+  if(!requests.has('history'))requests.set('history',fetch('/price-history/index.json',{cache:'no-cache',signal}).then(async r=>{if(!r.ok)throw Error('Price history is not published');return r.json();}).catch(e=>{requests.delete('history');throw e;}));
+  const i=await withAbortSignal(requests.get('history'),signal),entry=i.companies?.[symbol];
+  if(i.contract!=='PRICE_HISTORY_V1'||i.as_of!==market.as_of||entry?.status!=='AVAILABLE')throw Error('No matching published price history');
   if(entry.path!==`price-history/releases/${i.release_id}/${symbol}.json`||!/^PHV1_[a-f0-9]{24}$/.test(i.release_id))throw Error('Invalid price history path');
-  const r=await fetch('/'+entry.path,{cache:'no-cache',signal});if(!r.ok){requests.delete('history');throw Error('Price series unavailable');}const raw=await r.arrayBuffer();
-  if(await sha(raw)!==entry.sha256){requests.delete('history');throw Error('Price history integrity check failed');}
-  const h=JSON.parse(new TextDecoder().decode(raw));
-  if(h.contract!=='PRICE_HISTORY_V1'||!Array.isArray(h.candles)||h.symbol!==symbol||h.release_id!==i.release_id||h.candles.length!==entry.count||h.candles.length<2)throw Error('Price series identity mismatch');
-  let previous='';for(const c of h.candles){if(!/^\d{4}-\d{2}-\d{2}$/.test(c.time)||c.time<=previous||!Number.isFinite(c.close)||c.close<=0)throw Error('Invalid price series');previous=c.time;}
-  const last=h.candles.at(-1);if(last.time!==row[6]||Math.abs(last.close-row[2])>0.011)throw Error('Price history does not match current quote');
-  for(const c of h.candles)if(['open','high','low','volume'].some(k=>k in c)&&(!['open','high','low','volume'].every(k=>Number.isFinite(c[k]))||Math.min(c.open,c.high,c.low)<=0||c.volume<0||c.high<Math.max(c.open,c.low,c.close)||c.low>Math.min(c.open,c.high,c.close)))throw Error('Invalid OHLC series');
-  const snapshot=h.market_snapshot;
-  if(snapshot&&(snapshot.price?.as_of!==row[6]||snapshot.price?.close!==row[2]||snapshot.history?.last_session!==row[6]||snapshot.history?.sessions_available!==entry.count))throw Error('Market snapshot does not match current quote');
-  return {candles:h.candles, market_snapshot:snapshot||null, history:{first_session:entry.first,last_session:entry.last,sessions_available:entry.count,...(snapshot?.history||{})}};
+  const cacheKey=`${i.release_id}:${symbol}:${row[6]}`;
+  if(!refresh){
+   const cached=lruGet(historyCache,cacheKey);
+   if(cached)return cached;
+   if(historyInflight.has(cacheKey))return withAbortSignal(historyInflight.get(cacheKey),signal);
+  }
+  const promise=(async()=>{
+   const r=await fetch('/'+encodeAssetPath(entry.path),{cache:'no-cache',signal});if(!r.ok)throw Error('Price series unavailable');const raw=await r.arrayBuffer();
+   if(await sha(raw)!==entry.sha256)throw Error('Price history integrity check failed');
+   const h=JSON.parse(new TextDecoder().decode(raw));
+   if(h.contract!=='PRICE_HISTORY_V1'||!Array.isArray(h.candles)||h.symbol!==symbol||h.release_id!==i.release_id||h.candles.length!==entry.count||h.candles.length<2)throw Error('Price series identity mismatch');
+   let previous='';for(const c of h.candles){if(!/^\d{4}-\d{2}-\d{2}$/.test(c.time)||c.time<=previous||!Number.isFinite(c.close)||c.close<=0)throw Error('Invalid price series');previous=c.time;}
+   const last=h.candles.at(-1);if(last.time!==row[6]||Math.abs(last.close-row[2])>0.011)throw Error('Price history does not match current quote');
+   for(const c of h.candles)if(['open','high','low','volume'].some(k=>k in c)&&(!['open','high','low','volume'].every(k=>Number.isFinite(c[k]))||Math.min(c.open,c.high,c.low)<=0||c.volume<0||c.high<Math.max(c.open,c.low,c.close)||c.low>Math.min(c.open,c.high,c.close)))throw Error('Invalid OHLC series');
+   const snapshot=h.market_snapshot;
+   if(snapshot&&(snapshot.price?.as_of!==row[6]||snapshot.price?.close!==row[2]||snapshot.history?.last_session!==row[6]||snapshot.history?.sessions_available!==entry.count))throw Error('Market snapshot does not match current quote');
+   const result={symbol,release_id:i.release_id,candles:h.candles,market_snapshot:snapshot||null,history:{first_session:entry.first,last_session:entry.last,sessions_available:entry.count,...(snapshot?.history||{})}};
+   lruSet(historyCache,cacheKey,result,HISTORY_CACHE_MAX);
+   return result;
+  })();
+  historyInflight.set(cacheKey,promise);
+  try{return await withAbortSignal(promise,signal);}finally{historyInflight.delete(cacheKey);}
  }
  async function stock(symbol,{signal}={}){
   if(!valid(symbol))throw Error('Invalid company symbol');
@@ -311,22 +331,27 @@
    }else notice('valuationAvailability','Current prices and valuation figures have different dates. Valuation figures use '+(company?.valuation_date||valuation.valuation_date||'an older snapshot')+'.');
   }catch(e){if(e.name==='AbortError')throw e;d.valuation_error=e.message;notice('valuationAvailability','Current valuation data could not be verified. Price-dependent ratios and market capitalization are unavailable.');}
   for(const key of ['revenue','net_margin_pct','bvps'])d.metric_availability[key]={status:Number.isFinite(d[key])?'AVAILABLE':'UNAVAILABLE',reason:'MISSING_CERTIFIED_INPUT'};
-  if(row[6]!==market.as_of)notice('quoteAvailability','Last available quote: '+row[6]+'. No quote is available for this company in the current session.');
+  if(!Number.isFinite(d.price.close))notice('quoteAvailability','A published price snapshot is unavailable for this company.');
+  else if(row[6]!==market.as_of)notice('quoteAvailability','Last available quote: '+row[6]+'. No quote is available for this company in the current session.');
   return {ok:true,json:async()=>d};
  }
- async function readBenchmark(){
-  const unavail=(reason,extra={})=>({contract:'BENCHMARK_INDEX_V1',status:'UNAVAILABLE',reason,series:[],...extra});
+ async function readBenchmark(indexName='NIFTY50',returnVariant='PRICE_RETURN'){
+  const wantedBase=String(indexName||'NIFTY50').toUpperCase().replace(/\s+/g,'');
+  const wantedVar=String(returnVariant||'PRICE_RETURN').toUpperCase().trim();
+  const wantedKey=wantedBase.endsWith('_TRI')?wantedBase:(wantedVar==='TOTAL_RETURN'?`${wantedBase}_TRI`:wantedBase);
+  const unavail=(reason,extra={})=>({contract:'BENCHMARK_INDEX_V1',index_name:wantedKey,return_variant:wantedVar,status:'UNAVAILABLE',reason,series:[],...extra});
   const idxRes=await fetch('/price-history/benchmark/index.json',{cache:'no-cache'});
   if(!idxRes.ok)return unavail('BENCHMARK_NOT_PUBLISHED');
-  const meta=await idxRes.json();
-  if(meta?.contract!=='BENCHMARK_INDEX_V1'||meta.index_name!=='NIFTY50'||meta.return_variant!=='PRICE_RETURN'
-     ||meta.path!=='price-history/benchmark/nifty50_v1.json'||!/^[a-f0-9]{64}$/.test(meta.sha256||''))return unavail('INVALID_BENCHMARK_MANIFEST');
+  const rootMeta=await idxRes.json();
+  const meta=rootMeta?.benchmarks?.[wantedKey]||(rootMeta?.index_name===wantedKey&&rootMeta?.return_variant===wantedVar?rootMeta:null);
+  if(!meta||meta.contract!=='BENCHMARK_INDEX_V1'||meta.index_name!==wantedKey||meta.return_variant!==wantedVar
+     ||!/^price-history\/benchmark\/[a-z0-9_]+_v1\.json$/.test(meta.path||'')||!/^[a-f0-9]{64}$/.test(meta.sha256||''))return unavail('INVALID_BENCHMARK_MANIFEST');
   const market=await marketIndex();
   if(meta.expected_session!==market.as_of){
    return unavail('BENCHMARK_SESSION_MISMATCH',{expected_session:meta.expected_session,latest_session:meta.latest_session||null});
   }
   if(meta.status!=='AVAILABLE'){
-   return unavail(meta.reason||'BENCHMARK_STALE_OR_GAPPED',{index_name:meta.index_name||'NIFTY50',return_variant:meta.return_variant||'PRICE_RETURN',latest_session:meta.latest_session||null,missing_count:meta.missing_count??null,expected_session:meta.expected_session||null});
+   return unavail(meta.reason||'BENCHMARK_STALE_OR_GAPPED',{latest_session:meta.latest_session||null,missing_count:meta.missing_count??null,expected_session:meta.expected_session||null});
   }
   const res=await fetch('/'+meta.path,{cache:'no-cache'});
   if(!res.ok)return unavail('BENCHMARK_PAYLOAD_MISSING');
@@ -350,12 +375,13 @@
   }
   return doc;
  }
- async function benchmark({refresh=false}={}){
-  if(refresh)requests.delete('benchmark');
-  if(!requests.has('benchmark')){
-   requests.set('benchmark',readBenchmark().catch(e=>({contract:'BENCHMARK_INDEX_V1',status:'UNAVAILABLE',reason:e?.message||'BENCHMARK_LOAD_FAILED',series:[]})));
+ async function benchmark({indexName='NIFTY50',returnVariant='PRICE_RETURN',refresh=false}={}){
+  const key=`benchmark:${String(indexName).toUpperCase()}:${String(returnVariant).toUpperCase()}`;
+  if(refresh)requests.delete(key);
+  if(!requests.has(key)){
+   requests.set(key,readBenchmark(indexName,returnVariant).catch(e=>({contract:'BENCHMARK_INDEX_V1',index_name:indexName,return_variant:returnVariant,status:'UNAVAILABLE',reason:e?.message||'BENCHMARK_LOAD_FAILED',series:[]})));
   }
-  return requests.get('benchmark');
+  return requests.get(key);
  }
  function error(message){
   let box=document.getElementById('researchDataError');if(!box){box=document.createElement('p');box.id='researchDataError';box.setAttribute('role','alert');box.style.cssText='padding:16px;border:1px solid #a04b24;background:#fff4e7;color:#623314';(document.querySelector('main')||document.body).prepend(box);}box.textContent=message+' — retry by reloading this page. No example values should be used as company data.';
