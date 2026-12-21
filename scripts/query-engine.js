@@ -13,7 +13,11 @@
     'atr14_pct', 'adr20_pct', 'sma50_dist_pct', 'sma200_dist_pct',
     'trend_score', 'pe', 'pb', 'roe', 'roce', 'mcap_cr', 'debt_to_equity',
     'deliv_pct_20d', 'promoter_pct', 'fii_pct', 'dii_pct',
-    'surveillance_label', 'analytics_status',
+    'surveillance_label', 'analytics_status', 'adv_value_basis', 'adv50_value_basis',
+    'promoter_change_pp', 'fii_change_pp', 'dii_change_pp', 'mutual_fund_pct',
+    'mutual_fund_change_pp', 'promoter_pledged_pct', 'ownership_period', 'ownership_status',
+    'surveillance_status', 'industry', 'basic_industry', 'official_adv5_cr',
+    'return_5_session_pct', 'return_20_session_pct', 'return_60_session_pct', 'sma20_dist_pct',
   ]);
 
   function tokenize(input) {
@@ -257,9 +261,17 @@
 
   function compileQuery(input) {
     const ast = parseQuery(input);
+    const fields = new Set();
+    function collect(node) {
+      if (!node || typeof node !== 'object') return;
+      if (node.kind === 'FIELD') fields.add(node.name);
+      else Object.values(node).forEach(collect);
+    }
+    collect(ast);
     return {
       query: String(input || '').trim(),
       ast,
+      fields: [...fields],
       predicate: (record) => evalAst(ast, record),
     };
   }
@@ -297,6 +309,16 @@
     return bounded;
   }
 
+  function deleteScreen(name, storage) {
+    const store = storage || (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return [];
+    const target = String(name || '').trim();
+    if (!target) return loadSavedScreens(store);
+    const remaining = loadSavedScreens(store).filter((s) => s.name !== target);
+    store.setItem(SCREENS_STORAGE_KEY, JSON.stringify(remaining));
+    return remaining;
+  }
+
   const api = {
     ALLOWED_FIELDS: Array.from(ALLOWED_FIELDS),
     SCREENS_STORAGE_KEY,
@@ -306,6 +328,7 @@
     compileQuery,
     loadSavedScreens,
     saveScreen,
+    deleteScreen,
   };
 
   root.StockerboardQueryEngine = api;
