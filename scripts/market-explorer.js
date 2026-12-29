@@ -160,6 +160,135 @@
     return decodeExplorerPayload(doc);
   }
 
+  function mountAdminResearch(panel, snapshot, hash) {
+    const endpoint = 'https://firestore.googleapis.com/v1/projects/gen-lang-client-0351310802/databases/(default)/documents/';
+    const box = document.createElement('details');
+    box.hidden = true;
+    box.className = 'sb-private-research';
+    box.style.cssText = 'margin:16px 0;padding:16px;border:1px solid #719c86;border-radius:14px;background:rgba(70,140,102,.06);color:inherit';
+    box.innerHTML = '<summary style="cursor:pointer;font-weight:700">Admin Research · Institutional filters</summary><div role="status" style="margin:12px 0"></div><div data-private-body></div>';
+    const message = box.querySelector('[role=status]');
+    const body = box.querySelector('[data-private-body]');
+    const heading = panel.querySelector('h2');
+    if (heading) heading.after(box); else panel.prepend(box);
+    let version = 0, timer, controller, auth;
+    function clear() {
+      version++; controller?.abort(); clearTimeout(timer);
+      box.open = false; box.hidden = true; message.textContent = ''; body.replaceChildren();
+    }
+    async function read(path, user, signal) {
+      const token = await user.getIdToken();
+      const response = await fetch(endpoint + path, {headers:{Authorization:'Bearer '+token},
+        cache:'no-store', credentials:'omit', redirect:'error', signal});
+      if (!response.ok) throw new Error(String(response.status));
+      return (await response.json()).fields;
+    }
+    function render(data) {
+      const stocks = new Map(snapshot.records.map(r=>[r.symbol,r]));
+      if (data.session !== snapshot.meta.as_of || data.gold !== snapshot.meta.gold_run_id ||
+          data.explorer !== hash || data.rows.length !== stocks.size ||
+          new Set(data.rows.map(row=>row[0])).size !== stocks.size ||
+          data.rows.some(row=>row.length!==9 || !stocks.has(row[0]))) throw Error('release');
+      const labels = ['Min. 20-day turnover (₹ Cr)','Min. FPI change (pp)','Min. DII change (pp)',
+        'Max. promoter pledge (%)','Min. delivery (%)','Min. excess vs Nifty 500 (pp)','Surveillance','Basic industry'];
+      const make = (parent, tag, text='') => {
+        const el=document.createElement(tag); el.textContent=text; parent.append(el); return el;
+      };
+      const grid=make(body,'div');
+      grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px';
+      const available = (value,i) => i<6 ? Number.isFinite(value) : i===6 ? ['CLEAR','FLAGGED'].includes(value) : !!value;
+      const inputs=labels.map((label,i)=>{
+        const values=data.rows.map(r=>r[i+1]).filter(v=>available(v,i));
+        const wrap=make(grid,'label',label);
+        wrap.style.cssText='display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600';
+        const field=make(wrap,i<6?'input':'select');
+        if(i<6){field.type='number';field.step='any';field.placeholder='Any value';}
+        else {field.add(new Option('Any',''));for(const v of [...new Set(values)].sort()) field.add(new Option(v,v));}
+        field.disabled=!values.length;
+        field.style.cssText='padding:10px;min-height:44px;border-radius:8px;border:1px solid #81968c;min-width:0';
+        make(wrap,'small',values.length ? values.length.toLocaleString('en-IN')+' covered' : 'No verified data');
+        return field;
+      });
+      const tools=make(body,'div');
+      tools.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:center';
+      const search=make(tools,'input');search.type='search';search.placeholder='Company or symbol';
+      search.setAttribute('aria-label','Search admin research');search.style.cssText='padding:10px;max-width:100%;border-radius:8px';
+      const button=(label,action)=>{const b=make(tools,'button',label);b.type='button';b.onclick=action;
+        b.style.cssText='padding:10px 14px;border-radius:9px;background:#225740;color:white;border:0;cursor:pointer';return b;};
+      let offset=0;
+      button('Clear',()=>{search.value='';for(const f of inputs) f.value='';update();});
+      const prev=button('Previous',()=>{offset-=25;draw();});
+      const next=button('Next',()=>{offset+=25;draw();});
+      const scroll=make(body,'div');scroll.style.overflowX='auto';
+      const table=make(scroll,'table');table.style.width='100%';
+      const head=make(make(table,'thead'),'tr');
+      const metrics=['Turnover ₹ Cr','FPI Δ pp','DII Δ pp','Pledged %','Delivery %','Excess pp','Surveillance','Industry'];
+      const visible=metrics.map((_,i)=>i).filter(i=>!inputs[i].disabled);
+      for(const label of ['Company','Symbol','Close ₹',...visible.map(i=>metrics[i])]) make(head,'th',label);
+      const rows=make(table,'tbody');
+      function update(){offset=0;draw();}
+      function draw(){
+        const q=search.value.trim().toUpperCase();
+        const filtered=data.rows.filter(r=>{
+          const s=stocks.get(r[0]);
+          return (s.symbol+' '+s.name).toUpperCase().includes(q) &&
+            inputs.every((f,i)=>!f.value || (available(r[i+1],i) &&
+              (i>=6 ? r[i+1]===f.value : i===3 ? r[i+1]<=Number(f.value) : r[i+1]>=Number(f.value))));
+        }).sort((a,b)=>(b[1]??-1)-(a[1]??-1));
+        prev.disabled=offset===0;next.disabled=offset+25>=filtered.length;
+        message.textContent='Private · '+data.session+' · '+filtered.length+' matches · '+visible.length+
+          ' of 8 filters available. Missing values are excluded when filtered. Export disabled.';
+        rows.replaceChildren();
+        for(const r of filtered.slice(offset,offset+25)){
+          const tr=make(rows,'tr'),s=stocks.get(r[0]);
+          for(const value of [s.name,s.symbol,s.close,...visible.map(i=>r[i+1])]){
+            const td=make(tr,'td',typeof value==='number'?value.toLocaleString('en-IN',{maximumFractionDigits:3}):value??'—');
+            td.style.padding='10px';
+          }
+        }
+        if(!filtered.length) make(make(rows,'tr'),'td','No companies match. Clear a filter to broaden your search.').colSpan=3+visible.length;
+      }
+      grid.oninput=search.oninput=update;draw();
+    }
+    async function identify(user) {
+      clear();
+      if(!user || !user.emailVerified) return;
+      controller=new AbortController();
+      const id=version;
+      try {
+        const role=await read('research_admins_v1/'+encodeURIComponent(user.uid),user,controller.signal);
+        if(id===version && auth.currentUser===user && role.enabled.booleanValue===true) box.hidden=false;
+      } catch { /* Normal accounts have no admin surface. */ }
+    }
+    box.ontoggle=async()=>{
+      if(box.hidden) return;
+      if(!box.open){version++;controller?.abort();clearTimeout(timer);body.replaceChildren();message.textContent='';return;}
+      const user=auth.currentUser,id=++version;
+      controller=new AbortController();
+      message.textContent='Checking private coverage…';
+      try{
+        const doc=await read('research_private_v1/explorer',user,controller.signal);
+        if(id!==version || auth.currentUser!==user || !box.open) return;
+        const remaining=Date.parse(doc.expiresAt.timestampValue)-Date.now();
+        if(!(remaining>0)) throw Error('expired');
+        render(JSON.parse(doc.payload.stringValue));
+        timer=setTimeout(()=>identify(auth.currentUser),Math.min(remaining,300000));
+      }catch(e){
+        if(id!==version) return;
+        if(e.message==='403'||e.message==='401') return clear();
+        body.replaceChildren();message.textContent='Private data is unavailable for this release. Close and reopen to retry.';
+      }
+    };
+    window.addEventListener('pagehide',clear);
+    window.addEventListener('pageshow',e=>{if(e.persisted && auth) identify(auth.currentUser);});
+    function connect(){
+      if(!window.firebase?.apps?.length || !window.firebase.auth) return;
+      if(!auth){auth=window.firebase.auth();auth.onIdTokenChanged(identify);}
+    }
+    connect();window.addEventListener('focus',connect);
+    if(!auth){const poll=setInterval(()=>{connect();if(auth)clearInterval(poll);},1500);setTimeout(()=>clearInterval(poll),60000);}
+  }
+
   function mountExplorer(sha256) {
     const previous = document.getElementById('tabBtnScreener');
     const technical = document.getElementById('tab-screener');
@@ -239,6 +368,7 @@
       loading = true;
       try {
         data = await loadExplorerUniverse(undefined, sha256);
+        mountAdminResearch(panel, data, sha256);
         const sectors = [...new Set(data.records.map(row => row.sector).filter(Boolean))].sort();
         sectors.forEach(sector => field('sector').add(new Option(sector, sector)));
         if (window.StockerboardStudio && window.StockerboardQueryEngine) {
