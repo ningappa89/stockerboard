@@ -1,9 +1,9 @@
 {
   "dates": {
     "fundamentals_source_as_of": "2026-10-16",
-    "pro_market_session": "2026-12-28",
-    "universe_as_of": "2026-12-28",
-    "valuation_date": "2026-12-28"
+    "pro_market_session": "2026-12-29",
+    "universe_as_of": "2026-12-29",
+    "valuation_date": "2026-12-29"
   },
   "dossier_coverage": {
     "current_certified_count": 2524,
@@ -128,21 +128,21 @@
       "source": "certified_public_dossier_v2"
     },
     "market_cap": {
-      "covered": 2238,
+      "covered": 2232,
       "definition": "Published Dossier V2 market capitalization in crore; shown on the company page.",
       "enabled": false,
       "population": 2632,
       "source": "certified_valuation_gold"
     },
     "pb": {
-      "covered": 2058,
+      "covered": 2054,
       "definition": "Published Dossier V2 price to book.",
       "enabled": true,
       "population": 2632,
       "source": "certified_valuation_gold"
     },
     "pe": {
-      "covered": 1597,
+      "covered": 1596,
       "definition": "Published Dossier V2 P/E; its valuation price date can differ from the list quote date.",
       "enabled": true,
       "population": 2632,
@@ -254,5 +254,5 @@
   },
   "schema_version": 1,
   "source_dossier_release_id": "DOSSIER_V2_ROE_eeb50ccadb049c46_7a6dcc817ba0e2cf",
-  "valuation_release_id": "VAL_GOLD_EXPORT_20261229050626"
+  "valuation_release_id": "VAL_GOLD_EXPORT_20261229122530"
 }
