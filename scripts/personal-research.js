@@ -53,6 +53,7 @@
     let _authDeps = null;
     let _loaded = {};
     let _pendingViewRevision = -1;
+    let _sparkSnapshotUnconfirmed = false;
     const _retryEnvelopes = new Map();
     let _deleteRequest = null;
     let _closingUid = null;
@@ -339,6 +340,11 @@
 
     function refreshSyncLabelFromRevision() {
         if (_state.mode === Contract.MODES.AUTH_ONLY && _state.user) {
+            if (_state.storageChoice === 'CLOUD_SPARK') {
+                _state.syncStatus = Contract.SYNC_STATUS.UNAVAILABLE;
+                _state.syncMessage = 'Cloud saving unavailable — switch to This browser to view local list';
+                return;
+            }
             _state.syncStatus = _state.lastError ? Contract.SYNC_STATUS.UNSAVED : Contract.SYNC_STATUS.LOCAL;
             _state.syncMessage = _state.lastError ? 'Browser watchlist could not be saved' : 'Saved on this browser only; cloud saving is off';
             return;
@@ -407,6 +413,11 @@
             if (_state.cloudStatus === 'WRITES_PAUSED') {
                 _state.syncStatus = _loaded.watchlist ? Contract.SYNC_STATUS.SYNCED : Contract.SYNC_STATUS.LOCAL;
                 _state.syncMessage = 'Saved to account (cloud writes temporarily paused)';
+                return;
+            }
+            if (_sparkSnapshotUnconfirmed) {
+                _state.syncStatus = Contract.SYNC_STATUS.LOCAL;
+                _state.syncMessage = 'Waiting for server confirmation (cached snapshot)';
                 return;
             }
             if (_loaded.watchlist && _state.serverObservedRevision >= _state.revision) {
@@ -581,7 +592,13 @@
                 const serverConfirmed = !fromCache && !hasPending;
 
                 if (serverConfirmed) {
+                    const curGen = Number.isInteger(_state.accountEpoch) ? _state.accountEpoch : -1;
+                    const curObsRev = Number.isInteger(_state.serverObservedRevision) ? _state.serverObservedRevision : -1;
+                    if (docGen < curGen || (docGen === curGen && docRev < curObsRev)) {
+                        return;
+                    }
                     _loaded.watchlist = true;
+                    _sparkSnapshotUnconfirmed = false;
                     _state.accountEpoch = docGen;
                     _state.revision = Math.max(_state.revision, docRev);
                     _pendingViewRevision = docRev;
@@ -599,8 +616,11 @@
                         _state.lifecycleState = Contract.STATES.READY;
                     }
                 } else if (expectedGeneration === undefined || docGen === expectedGeneration) {
-                    // Pending/cached snapshots never mark status as saved/synced.
-                    _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
+                    // Pending/cached snapshots never replace confirmed contents or claim account saving.
+                    _sparkSnapshotUnconfirmed = true;
+                    if (!_loaded.watchlist && _state.serverObservedRevision < 0) {
+                        _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
+                    }
                 }
                 refreshSyncLabelFromRevision();
                 notify();
@@ -629,14 +649,21 @@
 
     async function handleSparkAuthChanged(user, gen) {
         if (!_authDeps || !_authDeps.db) {
-            // Firestore unavailable: keep Google session intact on UID browser storage.
-            const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
-            _state.storageChoice = 'OWNER_BROWSER';
+            // Only honor browser storage if the user explicitly chose BROWSER; never silently substitute it.
+            const pref = Storage.getStoragePreference(user.uid, _localStorageRef);
             _state.cloudStatus = 'UNAVAILABLE';
             _state.runtimeControl = { loaded: false, stage: null, writesEnabled: false, enrolled: null };
-            _state.watchlist = local.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) }));
             _state.lastError = (_authDeps && _authDeps.dbError) || 'FIRESTORE_UNAVAILABLE';
-            _state.lifecycleState = local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
+            if (pref === 'BROWSER') {
+                const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
+                _state.storageChoice = 'OWNER_BROWSER';
+                _state.watchlist = local.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) }));
+                _state.lifecycleState = local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
+            } else {
+                _state.storageChoice = 'CLOUD_SPARK';
+                _state.watchlist = [];
+                _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+            }
             inspectLegacyImportOpportunity(user.uid);
             recordDiagnostic(_state.lastError, Contract.ERROR_CLASSES.TRANSPORT, null);
             refreshSyncLabelFromRevision();
@@ -718,6 +745,7 @@
                 _state.cloudStatus = !rt.valid ? 'UNAVAILABLE' : !rt.writesEnabled ? 'WRITES_PAUSED' : rt.stage === 'PILOT' && !rt.enrolled ? 'WRITES_PAUSED' : 'ACTIVE';
                 _state.lifecycleState = Contract.STATES.READY;
                 _loaded.watchlist = !(docSnap.metadata && docSnap.metadata.fromCache);
+                _sparkSnapshotUnconfirmed = !_loaded.watchlist;
                 _state.serverObservedRevision = _loaded.watchlist ? _state.revision : -1;
                 attachSparkListener(user.uid, gen, _state.accountEpoch);
                 refreshSyncLabelFromRevision();
@@ -753,12 +781,20 @@
                 _state.lifecycleState = Contract.STATES.SUSPENDED;
                 _state.lastError = (err && err.code) || 'PERMISSION_DENIED';
             } else {
-                const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
-                _state.storageChoice = 'OWNER_BROWSER';
+                // Never silently substitute an old browser list on a failed authoritative cloud read.
+                const pref = Storage.getStoragePreference(user.uid, _localStorageRef);
                 _state.cloudStatus = 'UNAVAILABLE';
-                _state.watchlist = local.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) }));
-                _state.lifecycleState = local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
                 _state.lastError = (err && err.code) || (err && err.message) || 'CLOUD_READ_FAILED';
+                if (pref === 'BROWSER') {
+                    const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
+                    _state.storageChoice = 'OWNER_BROWSER';
+                    _state.watchlist = local.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) }));
+                    _state.lifecycleState = local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
+                } else {
+                    _state.storageChoice = 'CLOUD_SPARK';
+                    _state.watchlist = [];
+                    _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+                }
             }
             inspectLegacyImportOpportunity(user.uid);
             recordDiagnostic(_state.lastError, cls, null);
@@ -775,6 +811,7 @@
         const gen = ++_sessionGeneration;
         _loaded = {};
         _pendingViewRevision = -1;
+        _sparkSnapshotUnconfirmed = false;
         _retryEnvelopes.clear();
         detachAllListenersAndTimers();
         _inFlightOps = 0;
@@ -804,6 +841,19 @@
         };
 
         if (_state.mode === Contract.MODES.AUTH_ONLY) {
+            const pref = Storage.getStoragePreference(user.uid, _localStorageRef);
+            if (pref === 'CLOUD') {
+                // Rollback to AUTH_ONLY must not silently substitute an old browser list for a selected cloud list.
+                _state.storageChoice = 'CLOUD_SPARK';
+                _state.cloudStatus = 'UNAVAILABLE';
+                _state.watchlist = [];
+                _state.lastError = 'CLOUD_ROLLED_BACK';
+                _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+                inspectLegacyImportOpportunity(user.uid);
+                refreshSyncLabelFromRevision();
+                notify();
+                return;
+            }
             _state.storageChoice = 'OWNER_BROWSER';
             _state.cloudStatus = 'NOT_ENABLED';
             const local = Storage.readOwnerBrowserWatchlist(user.uid, _localStorageRef);
@@ -992,6 +1042,7 @@
                 serverTimestamp: () => new Date(),
                 increment: (n) => n,
             }),
+            closeWatchlistOnline: opts.closeWatchlistOnline || adapter.closeWatchlistOnline,
             callManaged: opts.callManaged || adapter.callManaged,
         };
         loadGuestIntoState();
@@ -1070,6 +1121,12 @@
         try {
             const res = await db.runTransaction(async (tx) => {
                 const snap = await tx.get(ref);
+                if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== uid) {
+                    const err = new Error('Session changed before cloud initialization.');
+                    err.code = 'aborted';
+                    err.customCode = 'STALE_SESSION_DISCARDED';
+                    throw err;
+                }
                 if (snap.exists) {
                     return { alreadyExists: true, data: snap.data() || {} };
                 }
@@ -1116,6 +1173,7 @@
             _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
             _state.lastError = null;
             _loaded.watchlist = true;
+            _sparkSnapshotUnconfirmed = false;
             inspectLegacyImportOpportunity(uid);
             detachAllListenersAndTimers();
             attachSparkListener(uid, gen, _state.accountEpoch);
@@ -1137,14 +1195,21 @@
     }
 
     async function switchStorageChoice(target) {
-        if (!_state.user || _state.mode !== Contract.MODES.WATCHLIST_CLOUD_V1) {
+        if (!_state.user || (_state.mode !== Contract.MODES.WATCHLIST_CLOUD_V1 && _state.mode !== Contract.MODES.AUTH_ONLY)) {
             return { ok: false, code: 'NOT_SUPPORTED' };
         }
         if (target === 'OWNER_BROWSER') {
+            _sessionGeneration += 1;
+            _inFlightOps = 0;
+            _retryEnvelopes.clear();
+            _sparkSnapshotUnconfirmed = false;
             Storage.setStoragePreference(_state.user.uid, 'BROWSER', _localStorageRef);
             detachAllListenersAndTimers();
             const local = Storage.readOwnerBrowserWatchlist(_state.user.uid, _localStorageRef);
             _state.storageChoice = 'OWNER_BROWSER';
+            if (_state.mode === Contract.MODES.AUTH_ONLY) {
+                _state.cloudStatus = 'NOT_ENABLED';
+            }
             _state.watchlist = local.symbols.map((symbol) => ({ itemId: 'SYM_' + symbol, itemKey: 'S:' + symbol, symbol, ...resolveSymbolIdentity(symbol) }));
             _state.lastError = local.ok ? null : local.code;
             _state.lifecycleState = local.ok ? Contract.STATES.READY : Contract.STATES.UNAVAILABLE;
@@ -1154,9 +1219,15 @@
             return { ok: true, storageChoice: 'OWNER_BROWSER' };
         }
         if (target === 'CLOUD_SPARK') {
-            if (!_authDeps || !_authDeps.db) return { ok: false, code: 'CLOUD_UNAVAILABLE' };
+            if (_state.mode !== Contract.MODES.WATCHLIST_CLOUD_V1 || !_authDeps || !_authDeps.db) {
+                return { ok: false, code: 'CLOUD_UNAVAILABLE' };
+            }
+            const nextGen = ++_sessionGeneration;
+            _inFlightOps = 0;
+            _retryEnvelopes.clear();
+            detachAllListenersAndTimers();
             Storage.setStoragePreference(_state.user.uid, 'CLOUD', _localStorageRef);
-            await handleSparkAuthChanged(_state.user, _sessionGeneration);
+            await handleSparkAuthChanged(_state.user, nextGen);
             return { ok: true, storageChoice: _state.storageChoice };
         }
         return { ok: false, code: 'INVALID_STORAGE_CHOICE' };
@@ -1193,7 +1264,23 @@
         try {
             const outcome = await db.runTransaction(async (tx) => {
                 // Zero UI mutations or notify calls inside Firestore transaction callback!
+                const assertTxSessionCurrent = () => {
+                    if (
+                        gen !== _sessionGeneration ||
+                        !_state.user ||
+                        _state.user.uid !== uid ||
+                        _state.storageChoice !== 'CLOUD_SPARK' ||
+                        _state.accountEpoch !== capturedGeneration
+                    ) {
+                        const err = new Error('Session or storage choice changed before write.');
+                        err.code = 'aborted';
+                        err.customCode = 'STALE_SESSION_DISCARDED';
+                        throw err;
+                    }
+                };
+                assertTxSessionCurrent();
                 const snap = await tx.get(ref);
+                assertTxSessionCurrent();
                 if (!snap.exists) {
                     const err = new Error('Cloud watchlist not initialized.');
                     err.code = 'failed-precondition';
@@ -1243,6 +1330,7 @@
                     updatedAt: fv.serverTimestamp(),
                     lastMutation: { id: opId, kind, itemKey: effectiveKey },
                 };
+                assertTxSessionCurrent();
                 tx.update(ref, nextDoc);
                 return {
                     noop: false,
@@ -1258,13 +1346,22 @@
             _retryEnvelopes.delete(retryKey);
 
             const d = outcome.data || {};
-            _state.accountEpoch = Number.isInteger(d.generation) ? d.generation : _state.accountEpoch;
-            _state.revision = Math.max(_state.revision, Number.isInteger(d.revision) ? d.revision : 0);
-            _state.serverObservedRevision = _state.revision;
-            _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
+            const curGen = Number.isInteger(_state.accountEpoch) ? _state.accountEpoch : -1;
+            const curObsRev = Number.isInteger(_state.serverObservedRevision) ? _state.serverObservedRevision : -1;
+            const curRev = Number.isInteger(_state.revision) ? _state.revision : -1;
+            const outGen = Number.isInteger(d.generation) ? d.generation : _state.accountEpoch;
+            const outRev = Number.isInteger(d.revision) ? d.revision : 0;
+            const ackIsStale = outGen < curGen || (outGen === curGen && outRev < Math.max(curObsRev, curRev));
+            if (!ackIsStale) {
+                _state.accountEpoch = outGen;
+                _state.revision = Math.max(_state.revision, outRev);
+                _state.serverObservedRevision = Math.max(curObsRev, outRev);
+                _state.watchlist = sparkItemsMapToWatchlist(d.items || {});
+                _sparkSnapshotUnconfirmed = false;
+                _loaded.watchlist = true;
+            }
             _state.lifecycleState = Contract.STATES.READY;
             _state.lastError = null;
-            _loaded.watchlist = true;
             refreshSyncLabelFromRevision();
             notify();
             return { ok: true, watched: outcome.watched, noop: outcome.noop, revision: _state.revision };
@@ -1295,6 +1392,7 @@
                             // Original write actually succeeded on server!
                             _retryEnvelopes.delete(retryKey);
                             _state.serverObservedRevision = _state.revision;
+                            _sparkSnapshotUnconfirmed = Boolean(authoritative.metadata && authoritative.metadata.fromCache);
                             _state.lifecycleState = Contract.STATES.READY;
                             _state.lastError = null;
                             refreshSyncLabelFromRevision();
@@ -1317,8 +1415,72 @@
                 }
             } else if (cls === Contract.ERROR_CLASSES.PERMISSION) {
                 _retryEnvelopes.delete(retryKey);
-                _state.cloudStatus = _state.runtimeControl.writesEnabled ? 'SUSPENDED' : 'WRITES_PAUSED';
-                _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+                // Reconcile runtime control and doc status before ever labeling an active user suspended.
+                let reconciled = false;
+                try {
+                    const freshRt = await readSparkRuntimeAndEnrollment(db, uid);
+                    if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== uid) {
+                        return { ok: false, code: 'STALE_SESSION_DISCARDED' };
+                    }
+                    _state.runtimeControl = {
+                        loaded: freshRt.loaded,
+                        stage: freshRt.stage,
+                        writesEnabled: Boolean(freshRt.writesEnabled),
+                        enrolled: freshRt.enrolled,
+                    };
+                    if (!freshRt.valid) {
+                        _state.cloudStatus = 'UNAVAILABLE';
+                        _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+                        reconciled = true;
+                    } else if (!freshRt.writesEnabled || (freshRt.stage === 'PILOT' && !freshRt.enrolled)) {
+                        _state.cloudStatus = 'WRITES_PAUSED';
+                        _state.lifecycleState = Contract.STATES.READY;
+                        outCode = 'CLOUD_WRITES_PAUSED';
+                        message = 'Cloud writes are temporarily paused.';
+                        reconciled = true;
+                    } else {
+                        try {
+                            const checkSnap = await ref.get();
+                            if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== uid) {
+                                return { ok: false, code: 'STALE_SESSION_DISCARDED' };
+                            }
+                            if (checkSnap.exists) {
+                                const sd = checkSnap.data() || {};
+                                if (sd.status === 'SUSPENDED') {
+                                    _state.watchlist = [];
+                                    _state.cloudStatus = 'SUSPENDED';
+                                    _state.lifecycleState = Contract.STATES.SUSPENDED;
+                                    reconciled = true;
+                                } else if (sd.status === 'CLOSED') {
+                                    _state.watchlist = [];
+                                    _state.cloudStatus = 'CLOSED';
+                                    _state.lifecycleState = Contract.STATES.CLOSED;
+                                    reconciled = true;
+                                } else {
+                                    _state.cloudStatus = 'UNAVAILABLE';
+                                    _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+                                    reconciled = true;
+                                }
+                            }
+                        } catch (docErr) {
+                            if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== uid) {
+                                return { ok: false, code: 'STALE_SESSION_DISCARDED' };
+                            }
+                            if (Contract.classifyFirestoreError(docErr) === Contract.ERROR_CLASSES.PERMISSION) {
+                                _state.watchlist = [];
+                                _state.cloudStatus = 'SUSPENDED';
+                                _state.lifecycleState = Contract.STATES.SUSPENDED;
+                                reconciled = true;
+                            }
+                        }
+                    }
+                } catch (_) {
+                    reconciled = false;
+                }
+                if (!reconciled) {
+                    _state.cloudStatus = 'UNAVAILABLE';
+                    _state.lifecycleState = Contract.STATES.UNAVAILABLE;
+                }
             } else if (outCode === 'WATCHLIST_LIMIT_REACHED') {
                 _retryEnvelopes.delete(retryKey);
                 _state.lifecycleState = Contract.STATES.READY;
@@ -1338,6 +1500,9 @@
         const sym = Contract.normalizeSymbol(symbol);
         if (!Contract.isValidSymbol(sym)) {
             return { ok: false, code: 'INVALID_SYMBOL' };
+        }
+        if (_state.mode === Contract.MODES.AUTH_ONLY && _state.user && _state.storageChoice === 'CLOUD_SPARK') {
+            return { ok: false, code: 'CLOUD_UNAVAILABLE' };
         }
         if ((_state.mode === Contract.MODES.AUTH_ONLY || (_state.mode === Contract.MODES.WATCHLIST_CLOUD_V1 && _state.storageChoice === 'OWNER_BROWSER')) && _state.user) {
             if (_state.lifecycleState === Contract.STATES.UNAVAILABLE) return { ok: false, code: 'BROWSER_WATCHLIST_UNREADABLE' };
@@ -1438,6 +1603,20 @@
         }
     }
 
+    function readCurrentSourceDigest(sourceName, uid) {
+        if (sourceName === 'uidBrowser') {
+            return Storage.inspectOwnerBrowserWatchlist(uid, _localStorageRef).digest || null;
+        }
+        if (sourceName === 'guest') {
+            const guest = Storage.readGuestWatchlist(_localStorageRef);
+            return guest.symbols.length ? Storage.fnv1aDigest(JSON.stringify(guest.symbols)) : null;
+        }
+        if (sourceName === 'legacy') {
+            return Storage.inspectLegacyBrowserWatchlist(_localStorageRef).digest || null;
+        }
+        return null;
+    }
+
     async function importToCloudFromSource(sourceName, selectedSymbols, options = {}) {
         if (_state.mode !== Contract.MODES.WATCHLIST_CLOUD_V1) {
             return { ok: false, code: 'MODE_NOT_WATCHLIST_CLOUD' };
@@ -1524,6 +1703,22 @@
                 notify();
                 return { ok: false, code: 'IMPORT_FENCED', completed, total: missingSymbols.length };
             }
+            if (readCurrentSourceDigest(sourceName, uid) !== src.digest) {
+                inspectLegacyImportOpportunity(uid);
+                _state.importProgress = {
+                    active: false,
+                    sourceName,
+                    sourceDigest: src.digest,
+                    capturedGeneration,
+                    total: missingSymbols.length,
+                    completed,
+                    failed,
+                    remainingKeys: missingSymbols.slice(i),
+                    lastError: 'IMPORT_SOURCE_CHANGED',
+                };
+                notify();
+                return { ok: false, code: 'IMPORT_SOURCE_CHANGED', completed, failed, total: missingSymbols.length };
+            }
             const res = await runSparkSingleKeyMutation(sym, 'ADD');
             if (res.ok) {
                 completed += 1;
@@ -1608,6 +1803,12 @@
         try {
             const res = await db.runTransaction(async (tx) => {
                 const snap = await tx.get(ref);
+                if (gen !== _sessionGeneration || !_state.user || _state.user.uid !== uid || _state.storageChoice !== 'CLOUD_SPARK') {
+                    const err = new Error('Session or storage choice changed before clear.');
+                    err.code = 'aborted';
+                    err.customCode = 'STALE_SESSION_DISCARDED';
+                    throw err;
+                }
                 if (!snap.exists) return { noop: true };
                 const d = snap.data() || {};
                 if (d.status !== 'ACTIVE') {
@@ -1630,12 +1831,23 @@
                 return { ok: false, code: 'STALE_SESSION_DISCARDED' };
             }
             _inFlightOps = Math.max(0, _inFlightOps - 1);
-            if (!res.noop) {
+            const curGen = Number.isInteger(_state.accountEpoch) ? _state.accountEpoch : -1;
+            const curObsRev = Number.isInteger(_state.serverObservedRevision) ? _state.serverObservedRevision : -1;
+            const curRev = Number.isInteger(_state.revision) ? _state.revision : -1;
+            const ackIsStale = !res.noop && (
+                res.generation < curGen ||
+                (res.generation === curGen && res.revision < Math.max(curObsRev, curRev))
+            );
+            if (!res.noop && !ackIsStale) {
                 _state.accountEpoch = res.generation;
                 _state.revision = res.revision;
-                _state.serverObservedRevision = res.revision;
+                _state.serverObservedRevision = Math.max(curObsRev, res.revision);
+                _state.watchlist = [];
+                _sparkSnapshotUnconfirmed = false;
+                _loaded.watchlist = true;
+            } else if (res.noop && curObsRev < 0) {
+                _state.watchlist = [];
             }
-            _state.watchlist = [];
             _state.lifecycleState = Contract.STATES.READY;
             _state.lastError = null;
             refreshSyncLabelFromRevision();
@@ -1661,8 +1873,11 @@
         if (!_state.user || !_authDeps || !_authDeps.auth) {
             throw new Error('Sign in required');
         }
-        const uid = _state.user.uid;
         const db = _authDeps.db;
+        if (_state.cloudStatus !== 'CLOSED' && !db) {
+            throw Object.assign(new Error('Cloud erasure is unavailable; identity was not deleted.'), { code: 'CLOUD_UNAVAILABLE' });
+        }
+        const uid = _state.user.uid;
         const auth = _authDeps.auth;
         const sdk = _authDeps.sdk || root.firebase;
         const fv = _authDeps.fieldValues();
@@ -1697,29 +1912,28 @@
             }
             if (gen !== _sessionGeneration) return { ok: false, code: 'STALE_SESSION_DISCARDED' };
 
-            // 2. Commit Firestore CLOSED first (uses blind increment so it works even from SUSPENDED!).
-            if (db && _state.cloudStatus !== 'CLOSED') {
+            // 2. Commit Firestore CLOSED online first (never queue offline in SDK; never delete Auth without confirmation).
+            if (_state.cloudStatus !== 'CLOSED') {
                 const ref = db.collection(Contract.SPARK_COLLECTION).doc(uid);
                 let docExists = true;
                 if (_state.cloudStatus === 'NOT_ENABLED' || _state.cloudStatus === 'NOT_ENROLLED') {
                     try {
                         const probe = await ref.get();
                         docExists = Boolean(probe.exists);
-                    } catch (_) {
-                        // permission-denied implies SUSPENDED doc exists -> proceed with blind CLOSE
-                        docExists = true;
+                    } catch (probeErr) {
+                        if (Contract.classifyFirestoreError(probeErr) === Contract.ERROR_CLASSES.PERMISSION) {
+                            // permission-denied implies SUSPENDED doc exists -> proceed with online CLOSE
+                            docExists = true;
+                        } else {
+                            throw probeErr;
+                        }
                     }
                 }
                 if (docExists) {
-                    await ref.update({
-                        status: 'CLOSED',
-                        items: {},
-                        generation: fv.increment(1),
-                        revision: fv.increment(1),
-                        updatedAt: fv.serverTimestamp(),
-                        closedAt: fv.serverTimestamp(),
-                        lastMutation: { id: opId, kind: 'CLOSE', itemKey: '' },
-                    });
+                    if (typeof _authDeps.closeWatchlistOnline !== 'function') {
+                        throw Object.assign(new Error('Cloud erasure is unavailable; identity was not deleted.'), { code: 'CLOUD_UNAVAILABLE' });
+                    }
+                    await _authDeps.closeWatchlistOnline(uid, opId, () => gen === _sessionGeneration && _state.user && _state.user.uid === uid);
                 }
             }
 
@@ -1867,6 +2081,9 @@
         if (_state.mode === Contract.MODES.WATCHLIST_CLOUD_V1 && _state.storageChoice === 'CLOUD_SPARK') {
             return importToCloudFromSource('legacy', selectedSymbols || _state.legacyPreview.items);
         }
+        if (_state.mode === Contract.MODES.AUTH_ONLY && _state.storageChoice === 'CLOUD_SPARK') {
+            return { ok: false, code: 'CLOUD_UNAVAILABLE' };
+        }
         if (_state.mode === Contract.MODES.AUTH_ONLY || (_state.mode === Contract.MODES.WATCHLIST_CLOUD_V1 && _state.storageChoice === 'OWNER_BROWSER')) {
             if (_state.lifecycleState === Contract.STATES.UNAVAILABLE) return { ok: false, code: 'BROWSER_WATCHLIST_UNREADABLE' };
             const result = saveBrowserWatchlist([..._state.watchlist.map((w) => w.symbol), ...(selectedSymbols || _state.legacyPreview.items)]);
@@ -1915,6 +2132,9 @@
 
     async function exportAccountData() {
         if (!_state.user || !_authDeps) throw new Error('Sign in required');
+        if (_state.mode === Contract.MODES.AUTH_ONLY && _state.storageChoice === 'CLOUD_SPARK') {
+            throw new Error('Cloud export is unavailable while cloud watchlist sync is turned off');
+        }
         if (_state.mode === Contract.MODES.AUTH_ONLY || (_state.mode === Contract.MODES.WATCHLIST_CLOUD_V1 && _state.storageChoice === 'OWNER_BROWSER')) {
             if (_state.lastError && _state.lifecycleState === Contract.STATES.UNAVAILABLE) {
                 throw new Error('Browser watchlist is unreadable or unsaved; export was not completed');
@@ -2082,6 +2302,9 @@
 
     async function replaceWatchlist(symbols) {
         if (!Array.isArray(symbols) || symbols.some((s) => typeof s !== 'string')) return { ok: false, code: 'INVALID_SYMBOL' };
+        if (_state.mode === Contract.MODES.AUTH_ONLY && _state.user && _state.storageChoice === 'CLOUD_SPARK') {
+            return { ok: false, code: 'CLOUD_UNAVAILABLE' };
+        }
         if ((_state.mode === Contract.MODES.AUTH_ONLY || (_state.mode === Contract.MODES.WATCHLIST_CLOUD_V1 && _state.storageChoice === 'OWNER_BROWSER')) && _state.user) {
             if (_state.lifecycleState === Contract.STATES.UNAVAILABLE && symbols.length) return { ok: false, code: 'BROWSER_WATCHLIST_UNREADABLE' };
             if (symbols.length === 0 && _state.lifecycleState === Contract.STATES.UNAVAILABLE) {
@@ -2143,6 +2366,7 @@
         _inFlightOps = 0;
         _loaded = {};
         _pendingViewRevision = -1;
+        _sparkSnapshotUnconfirmed = false;
         _retryEnvelopes.clear();
         _deleteRequest = null;
         _closingUid = null;

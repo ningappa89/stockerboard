@@ -319,6 +319,71 @@
     return remaining;
   }
 
+  function _evalSingleRule(record, field, op, target, label) {
+    const actual = record ? record[field] : undefined;
+    const missing = actual === null || actual === undefined || (typeof actual === 'number' && !Number.isFinite(actual));
+    if (op === 'IS NULL') {
+      return { field, label: label || field, op, target: null, actual: missing ? null : actual, status: missing ? 'PASS' : 'FAIL', gap: null };
+    }
+    if (op === 'IS NOT NULL') {
+      return { field, label: label || field, op, target: null, actual: missing ? null : actual, status: missing ? 'FAIL' : 'PASS', gap: null };
+    }
+    if (missing) {
+      return { field, label: label || field, op, target, actual: null, status: 'MISSING_DATA', gap: null };
+    }
+    let ok = false;
+    let gap = null;
+    if (typeof actual === 'number' && typeof target === 'number' && Number.isFinite(target)) {
+      if (op === '>') ok = actual > target;
+      else if (op === '>=') ok = actual >= target;
+      else if (op === '<') ok = actual < target;
+      else if (op === '<=') ok = actual <= target;
+      else if (op === '=') ok = actual === target;
+      else if (op === '!=') ok = actual !== target;
+      gap = Number((actual - target).toFixed(2));
+    } else {
+      const sa = String(actual).toLowerCase();
+      const sb = String(target).toLowerCase();
+      if (op === '=') ok = sa === sb;
+      else if (op === '!=') ok = sa !== sb;
+    }
+    return { field, label: label || field, op, target, actual, status: ok ? 'PASS' : 'FAIL', gap };
+  }
+
+  function evaluateRuleBreakdown(record, rulesOrQuery) {
+    let tuples = [];
+    if (Array.isArray(rulesOrQuery)) {
+      tuples = rulesOrQuery;
+    } else if (typeof rulesOrQuery === 'string' && rulesOrQuery.trim()) {
+      const ast = parseQuery(rulesOrQuery);
+      const flattenAnd = (node) => {
+        if (!node) return [];
+        if (node.kind === 'AND') return [...flattenAnd(node.left), ...flattenAnd(node.right)];
+        if (node.kind === 'CMP' && node.left.kind === 'FIELD' && node.right.kind === 'LITERAL') {
+          return [[node.left.name, node.op, node.right.value, node.left.name]];
+        }
+        if (node.kind === 'IS_NULL' && node.field.kind === 'FIELD') return [[node.field.name, 'IS NULL', null, node.field.name]];
+        if (node.kind === 'IS_NOT_NULL' && node.field.kind === 'FIELD') return [[node.field.name, 'IS NOT NULL', null, node.field.name]];
+        throw new SyntaxError('Rule breakdown supports AND-conjunctions of field comparisons only');
+      };
+      tuples = flattenAnd(ast);
+    }
+    const rules = tuples.map(([field, op, target, label]) => _evalSingleRule(record, field, op, target, label));
+    const missingCount = rules.filter((r) => r.status === 'MISSING_DATA').length;
+    const passed = rules.length > 0 && rules.every((r) => r.status === 'PASS');
+    return { passed, missingCount, rules };
+  }
+
+  function computeScreenDiff(prevSymbols, currSymbols) {
+    const prevSet = new Set((Array.isArray(prevSymbols) ? prevSymbols : []).map((s) => String(s || '').toUpperCase()).filter(Boolean));
+    const currSet = new Set((Array.isArray(currSymbols) ? currSymbols : []).map((s) => String(s || '').toUpperCase()).filter(Boolean));
+    const entered = [...currSet].filter((s) => !prevSet.has(s)).sort();
+    const exited = [...prevSet].filter((s) => !currSet.has(s)).sort();
+    let unchangedCount = 0;
+    for (const s of currSet) if (prevSet.has(s)) unchangedCount += 1;
+    return { entered, exited, unchangedCount };
+  }
+
   const api = {
     ALLOWED_FIELDS: Array.from(ALLOWED_FIELDS),
     SCREENS_STORAGE_KEY,
@@ -326,6 +391,8 @@
     parseQuery,
     evalAst,
     compileQuery,
+    evaluateRuleBreakdown,
+    computeScreenDiff,
     loadSavedScreens,
     saveScreen,
     deleteScreen,

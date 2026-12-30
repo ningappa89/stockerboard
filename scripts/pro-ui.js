@@ -607,7 +607,8 @@
         if (!panel || !btn) return;
         panel.hidden = !expanded;
         btn.setAttribute('aria-expanded', String(expanded));
-        btn.textContent = expanded ? 'Hide overview' : 'Expand';
+        btn.textContent = expanded ? 'Hide summary' : 'Market summary';
+        btn.setAttribute('aria-label', expanded ? 'Hide market summary' : 'Show market summary');
         if (persist) writePrefs({ overviewExpanded: expanded });
     }
 

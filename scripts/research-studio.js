@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
 
-  const SERIES_COLORS = ['#16816f', '#5475ae', '#aa6825', '#8c5e9d'];
+  const SERIES_COLORS = ['#166534', '#5475ae', '#aa6825', '#8c5e9d'];
   const STUDIO_PREFS_KEY = 'stockerboard_studio_prefs_v1';
   const BASKETS_STORAGE_KEY = 'stockerboard_studio_baskets_v1';
   const FIELD_GROUPS = [
@@ -705,6 +705,33 @@
       }
     }
     const validPresets = SAMPLE_PAIRS.filter(([, syms]) => syms.every(s => quotes.has(s)));
+    // Peer baskets for the Compare card: sampled pairs first, then live sector peers
+    // so the card never renders as an empty shell when a sample symbol is missing.
+    const peerBaskets = validPresets.slice();
+    if (!peerBaskets.length) {
+      const peersBySector = new Map();
+      for (const row of records) {
+        if (!row.sector) continue;
+        const bucket = peersBySector.get(row.sector);
+        if (bucket) {
+          if (bucket.length < 2) bucket.push(row);
+        } else {
+          peersBySector.set(row.sector, [row]);
+        }
+      }
+      for (const [sector, rows] of peersBySector) {
+        if (rows.length === 2) peerBaskets.push([`${sector} peers`, rows.map(r => r.symbol)]);
+        if (peerBaskets.length >= 3) break;
+      }
+      if (!peerBaskets.length) {
+        const liquid = records
+          .filter(r => Number.isFinite(r.adv20_cr))
+          .sort((a, b) => b.adv20_cr - a.adv20_cr)
+          .slice(0, 2)
+          .map(r => r.symbol);
+        if (liquid.length === 2) peerBaskets.push(['Most liquid', liquid]);
+      }
+    }
 
     container.replaceChildren();
     const header = createEl('header', 'sb-research-header');
@@ -763,18 +790,22 @@
 
     const ruleLabel = createEl('label', '', 'Query');
     const ruleInputWrap = createEl('div', 'sb-ac-wrap');
-    const ruleInput = createEl('textarea');
+    const ruleInput = createEl('textarea', 'sb-studio-query');
     ruleInput.dataset.rule = '';
     ruleInput.rows = 2;
     ruleInput.spellcheck = false;
     ruleInput.autocomplete = 'off';
     ruleInput.placeholder = 'pe > 0 AND pe <= 25 AND adv20_cr >= 5';
-    ruleInput.setAttribute('aria-describedby', 'sb-query-help');
+    ruleInput.setAttribute('aria-describedby', 'sb-query-help sb-query-status');
     const acList = createEl('ul', 'sb-ac-list');
     acList.setAttribute('role', 'listbox');
     acList.hidden = true;
     ruleInputWrap.append(ruleInput, acList);
     ruleLabel.append(ruleInputWrap);
+    const liveStatus = createEl('p', 'sb-studio-status sb-studio-query-footer');
+    liveStatus.id = 'sb-query-status';
+    liveStatus.setAttribute('role', 'status');
+    liveStatus.dataset.liveStatus = '';
 
     const opBar = createEl('div', 'sb-studio-op-bar');
     opBar.append(createEl('span', 'sb-studio-mini-label', 'Operators'));
@@ -793,9 +824,14 @@
       ['Top 20% RS', 'rs_pct >= 80'],
       ['Liquid Nifty 500 leaders', 'adv20_cr >= 5 AND rs_vs_nifty500_pct > 0'],
     ]) {
-      const b = createEl('button', 'sb-research-button sb-research-text', label);
+      const b = createEl('button', 'sb-research-button sb-research-text');
       b.type = 'button';
       b.dataset.example = q;
+      b.append(createEl('span', 'sb-preset-label', label));
+      try {
+        const presetHits = records.filter(engine.compileQuery(q).predicate).length;
+        b.append(createEl('span', 'sb-preset-tag', `${formatter.format(presetHits)} ${presetHits === 1 ? 'match' : 'matches'}`));
+      } catch (_err) { /* untagged preset — compile errors surface when clicked */ }
       examples.append(b);
     }
 
@@ -836,10 +872,6 @@
     clearQueryBtn.type = 'button';
     clearQueryBtn.hidden = true;
     ruleActions.append(viewResBtn, applyBtn, clearQueryBtn);
-
-    const liveStatus = createEl('p', 'sb-studio-status');
-    liveStatus.setAttribute('role', 'status');
-    liveStatus.dataset.liveStatus = '';
 
     const previewWrap = createEl('div', 'sb-studio-preview-wrap');
     previewWrap.dataset.previewWrap = '';
@@ -915,8 +947,8 @@
     savedControls.append(savedOpen, saveForm, backupRow);
     savedDetails.append(savedControls);
 
-    ruleForm.append(examples, builderModeGrp, vrWrap, ruleLabel, opBar, fieldRef, ruleActions);
-    qCard.append(ruleForm, liveStatus, previewWrap, ruleStatus, savedDetails);
+    ruleForm.append(examples, builderModeGrp, vrWrap, ruleLabel, liveStatus, opBar, fieldRef, ruleActions);
+    qCard.append(ruleForm, previewWrap, ruleStatus, savedDetails);
 
     // --- Card 2: Compare stocks ---
     const cCard = createEl('section', 'sb-studio-card');
@@ -978,14 +1010,24 @@
     });
 
     const presetRow = createEl('div', 'sb-studio-examples');
-    if (validPresets.length) {
+    if (peerBaskets.length) {
       presetRow.append(createEl('span', '', 'Quick compare'));
-      for (const [label, syms] of validPresets) {
-        const b = createEl('button', 'sb-research-button sb-research-text', label);
+      for (const [label, syms] of peerBaskets) {
+        const b = createEl('button', 'sb-research-button sb-research-text');
         b.type = 'button';
         b.dataset.preset = syms.join(',');
+        b.title = syms.join(' vs ');
+        b.append(createEl('span', 'sb-preset-label', label));
         presetRow.append(b);
       }
+    }
+    if (defaults.length >= 2) {
+      const replay = createEl('button', 'sb-research-button sb-research-text');
+      replay.type = 'button';
+      replay.dataset.preset = defaults.join(',');
+      replay.title = 'Reload your last comparison';
+      replay.append(createEl('span', 'sb-preset-label', `↻ Replay ${defaults.slice(0, 4).join(' vs ')}`));
+      presetRow.append(replay);
     }
     const compareActions = createEl('div', 'sb-research-actions sb-studio-compare-actions');
     const compareBtn = createEl('button', 'sb-research-button sb-research-primary', 'Compare');
@@ -1210,7 +1252,8 @@
     for (const preset of examples.querySelectorAll('[data-example]')) {
       const missing = engine.compileQuery(preset.dataset.example).fields.filter(key => !populatedFields.has(key));
       if (missing.length) {
-        missingScreens.push(createEl('li', '', preset.textContent + ' — Nifty 500 comparison or turnover unavailable'));
+        const presetLabel = preset.querySelector('.sb-preset-label')?.textContent || preset.textContent;
+        missingScreens.push(createEl('li', '', presetLabel + ' — Nifty 500 comparison or turnover unavailable'));
         preset.remove();
       }
     }
@@ -1227,9 +1270,10 @@
       ...(root.StockerboardExplorer?.prepareInvestorScreens?.(records) || []),
     ]) {
       const suffix = (screen.label.includes('Admin') || screen.label.includes('Liquid') || screen.label.includes('Quality') || screen.label.includes('Pullback')) ? '' : ' swing';
-      const b = createEl('button', `sb-research-button sb-research-text${screen.coverage === 0 ? ' is-unavailable-preset' : ''}`, `${screen.label}${suffix}`);
+      const b = createEl('button', `sb-research-button sb-research-text${screen.coverage === 0 ? ' is-unavailable-preset' : ''}`);
       b.type = 'button';
       b.dataset.example = screen.query;
+      b.append(createEl('span', 'sb-preset-label', `${screen.label}${suffix}`));
       if (screen.coverage === 0) {
         const missing = screen.rules.filter(([key, op, value]) =>
           op === '=' ? !records.some(row => row[key] === value) : !populatedFields.has(key)
@@ -1238,7 +1282,7 @@
         missingScreens.push(createEl('li', '', screen.label + ' — ' + b.title));
         continue;
       } else {
-        b.append(createEl('span', 'sb-preset-tag', formatter.format(screen.matchCount) + ' matches'));
+        b.append(createEl('span', 'sb-preset-tag', `${formatter.format(screen.matchCount)} ${screen.matchCount === 1 ? 'match' : 'matches'}`));
       }
       examples.append(b);
     }
@@ -1370,7 +1414,8 @@
         const stateNote = isApplied
           ? 'Synced with Market Explorer.'
           : 'Click “View results” to replace Market Explorer filters and inspect all matches.';
-        status(liveStatus, `${formatter.format(hits.length)} ${hits.length === 1 ? 'match' : 'matches'} of ${formatter.format(records.length)} equities · ${stateNote}${unavailNote}`);
+        const matchNoun = hits.length === 1 ? 'equity matches' : 'equities match';
+        status(liveStatus, `Valid · ${formatter.format(hits.length)} of ${formatter.format(records.length)} ${matchNoun} · ${stateNote}${unavailNote}`);
         viewResBtn.disabled = false;
         viewResBtn.textContent = `View ${formatter.format(hits.length)} ${hits.length === 1 ? 'result' : 'results'} in Explorer ↗`;
         applyBtn.disabled = false;
@@ -1434,7 +1479,8 @@
         }));
         previewWrap.hidden = !top.length;
       } catch (err) {
-        status(liveStatus, err.message, true);
+        ruleInput.setAttribute('aria-invalid', 'true');
+        status(liveStatus, `Syntax error · ${err.message}`, true);
         previewWrap.hidden = true;
         previewBody.replaceChildren();
         viewResBtn.disabled = true;
@@ -1936,7 +1982,7 @@
           const cleanRoll = rollData.filter(pt => pt.value !== null && Number.isFinite(pt.value));
           rLine.setData(cleanRoll);
           if (typeof rLine.createPriceLine === 'function') {
-            for (const [price, title, color] of [[0.5, '+0.5', '#0f766e'], [0, '0.0', '#64748b'], [-0.5, '-0.5', '#9b4135']]) {
+            for (const [price, title, color] of [[0.5, '+0.5', '#166534'], [0, '0.0', '#64748b'], [-0.5, '-0.5', '#9b4135']]) {
               rLine.createPriceLine({ price, color, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title });
             }
           }

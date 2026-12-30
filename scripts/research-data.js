@@ -172,6 +172,30 @@
   return requests.get('market');
  }
  async function marketIndex(){return (await marketSnapshot()).data;}
+ async function institutionalOwnership(symbol){
+  const market=await marketIndex();
+  const release=await (await fetch('/pro-snapshot.manifest.json',{cache:'no-cache'})).json();
+  if(release.market_session!==market.as_of||!/^[a-f0-9]{64}$/.test(release.explorer_sha256||''))return null;
+  const key='explorer:'+release.explorer_sha256;
+  if(!requests.has(key)){
+   requests.set(key,(async()=>{
+    const response=await fetch('/stocks/explorer_universe_v1.json',{cache:'no-cache'});
+    if(!response.ok)throw new Error('Ownership evidence could not load');
+    const raw=await response.arrayBuffer();
+    if(await sha(raw)!==release.explorer_sha256)throw new Error('Ownership evidence is from a different release');
+    const payload=JSON.parse(new TextDecoder().decode(raw));
+    if(payload.contract!=='EXPLORER_UNIVERSE_V1'||payload.as_of!==market.as_of
+       ||payload.gold_run_id!==release.gold_run_id||!Array.isArray(payload.columns)||!Array.isArray(payload.rows)){
+     throw new Error('Ownership evidence does not match the current market');
+    }
+    return payload;
+   })().catch(error=>{requests.delete(key);throw error;}));
+  }
+  const payload=await requests.get(key);
+  const symbolIndex=payload.columns.indexOf('symbol');
+  const row=payload.rows.find(item=>item[symbolIndex]===symbol);
+  return row?.length===payload.columns.length ? Object.fromEntries(payload.columns.map((field,index)=>[field,row[index]])) : null;
+ }
  async function index({refresh=false}={}){
   if(refresh)requests.delete('index');
   if(!requests.has('index'))requests.set('index',fetch('/financial-statements/index.json',{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error('Statement index unavailable');const d=await r.json();if(d.schema_version!=='1.0')throw Error('Unsupported statement release');if(currentStatementRelease&&currentStatementRelease!==d.release_id){statementCache.clear();inflightStatements.clear();requests.delete('valuations');}currentStatementRelease=d.release_id;return d;}).catch(e=>{requests.delete('index');throw e;}));
@@ -386,6 +410,45 @@
  function error(message){
   let box=document.getElementById('researchDataError');if(!box){box=document.createElement('p');box.id='researchDataError';box.setAttribute('role','alert');box.style.cssText='padding:16px;border:1px solid #a04b24;background:#fff4e7;color:#623314';(document.querySelector('main')||document.body).prepend(box);}box.textContent=message+' — retry by reloading this page. No example values should be used as company data.';
  }
- root.StockerboardData={statements,valuations,stock,priceHistory,benchmark,error,notice,reasonText,annotateMetrics,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,clearCache};
+ async function priceHistoryExtended(symbol,expectedDate,{signal}={}){
+  if(!valid(symbol))throw Error('Invalid company symbol');
+  if(!requests.has('history_extended'))requests.set('history_extended',fetch('/price-history/extended/index.json',{cache:'no-cache',signal}).then(async r=>{if(!r.ok)throw Error('Extended history unavailable');return r.json();}).catch(e=>{requests.delete('history_extended');throw e;}));
+  const i=await withAbortSignal(requests.get('history_extended'),signal),entry=i.companies?.[symbol];
+  if(i.contract!=='PRICE_HISTORY_EXTENDED_V1'||entry?.status!=='AVAILABLE'||!/^PHE1_[a-f0-9]{24}$/.test(i.release_id))throw Error('Extended history not available');
+  if(entry.path!==`price-history/extended/releases/${i.release_id}/${symbol}.json`)throw Error('Invalid extended history path');
+  const cacheKey=`ext:${i.release_id}:${symbol}`;
+  const cached=lruGet(historyCache,cacheKey);if(cached)return cached;
+  const r=await fetch('/'+encodeAssetPath(entry.path),{cache:'no-cache',signal});if(!r.ok)throw Error('Extended series unavailable');
+  const raw=await r.arrayBuffer();if(await sha(raw)!==entry.sha256)throw Error('Extended history integrity check failed');
+  const h=JSON.parse(new TextDecoder().decode(raw));
+  if(h.contract!=='PRICE_HISTORY_EXTENDED_V1'||h.symbol!==symbol||!Array.isArray(h.candles)||h.candles.length!==entry.count||h.candles.length<2)throw Error('Extended series identity mismatch');
+  let prev='';for(const c of h.candles){if(!/^\d{4}-\d{2}-\d{2}$/.test(c.time)||c.time<=prev||!Number.isFinite(c.close)||c.close<=0)throw Error('Invalid extended series');prev=c.time;}
+  if(expectedDate&&h.candles.at(-1).time>expectedDate)throw Error('Extended series exceeds quote date');
+  const out={symbol,release_id:i.release_id,price_basis:h.price_basis||entry.price_basis||'UNAVAILABLE',candles:h.candles,first:entry.first,last:entry.last,count:entry.count};
+  lruSet(historyCache,cacheKey,out,HISTORY_CACHE_MAX);
+  return out;
+ }
+ async function corporateActions(symbol,{signal}={}){
+  if(!valid(symbol))throw Error('Invalid company symbol');
+  if(!requests.has('ca_index'))requests.set('ca_index',fetch('/corporate-actions/index.json',{cache:'no-cache',signal}).then(async r=>{if(!r.ok)throw Error('Corporate actions unavailable');return r.json();}).catch(e=>{requests.delete('ca_index');throw e;}));
+  const idx=await withAbortSignal(requests.get('ca_index'),signal);
+  if(idx.contract!=='CORPORATE_ACTIONS_V1'||!idx.buckets)throw Error('Invalid corporate actions index');
+  const head=symbol.slice(0,1).toUpperCase();
+  const bucket=/^[A-Z0-9]$/.test(head)?head:'_';
+  const meta=idx.buckets[bucket];
+  if(!meta)return {symbol,latest_ex_date:idx.latest_ex_date||null,coverage_note:idx.coverage_note||'',items:[]};
+  const bKey='ca_bucket:'+meta.sha256;
+  if(!requests.has(bKey)){
+   requests.set(bKey,(async()=>{
+    if(!/^corporate-actions\/buckets\/[A-Z0-9_]\.json$/.test(meta.path||'')||!/^[a-f0-9]{64}$/.test(meta.sha256||''))throw Error('Invalid corporate actions bucket');
+    const r=await fetch('/'+meta.path,{cache:'no-cache',signal});if(!r.ok)throw Error('Corporate actions bucket unavailable');
+    const raw=await r.arrayBuffer();if(await sha(raw)!==meta.sha256)throw Error('Corporate actions checksum failed');
+    return JSON.parse(new TextDecoder().decode(raw));
+   })().catch(e=>{requests.delete(bKey);throw e;}));
+  }
+  const bucketDoc=await withAbortSignal(requests.get(bKey),signal);
+  return {symbol,latest_ex_date:idx.latest_ex_date||null,coverage_note:idx.coverage_note||'',items:Array.isArray(bucketDoc?.[symbol])?bucketDoc[symbol]:[]};
+ }
+ root.StockerboardData={statements,valuations,stock,priceHistory,priceHistoryExtended,corporateActions,benchmark,institutionalOwnership,error,notice,reasonText,annotateMetrics,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,clearCache};
  if(typeof module!=='undefined')module.exports={valid,reasonText,initialFinancialView,overlayCurrentFinancials,isRangeCompatible,groupFilings,benchmark,clearCache};
 })(typeof window!=='undefined'?window:globalThis);

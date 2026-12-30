@@ -73,14 +73,14 @@
     }
     </script>
     
-    <link rel="stylesheet" href="/scripts/company-page.css?v=f39f8dc914b1">
+    <link rel="stylesheet" href="/scripts/company-page.css?v=f0e34919d99a">
 <link rel="stylesheet" href="/scripts/site-shell.css?v=e2f95aeef535">
 <script defer src="/scripts/site-shell.js?v=7a8f10b282dd"></script>
-<script defer src="/scripts/research-data.js?v=394eefc6c79c"></script>
+<script defer src="/scripts/research-data.js?v=98f379c2e27f"></script>
 <link rel="stylesheet" href="/scripts/financial-statements.css?v=aa4bff1216b2">
 <script defer src="/scripts/financial-statements.js?v=f0bc507dbe30"></script>
 <link rel="stylesheet" href="/scripts/research-layout.css?v=40133ed27f92">
-<script defer src="/scripts/company-page.js?v=998981b72e1c"></script>
+<script defer src="/scripts/company-page.js?v=cc0b4dd408da"></script>
 <script defer src="/scripts/company-routes.js?v=9ffaefb7f571"></script>
 <link rel="stylesheet" href="/scripts/peer-comparison.css?v=9604357b04ea">
 <script defer src="/scripts/peer-comparison.js?v=e053b4bb8b5a"></script>
@@ -189,6 +189,7 @@
                         <button type="button" class="time-btn" aria-pressed="false" onclick="setTimeframe('1M')">1M</button>
                         <button type="button" class="time-btn" aria-pressed="false" onclick="setTimeframe('6M')">6M</button>
                         <button type="button" class="time-btn active" aria-pressed="true" onclick="setTimeframe('1Y')">1Y</button>
+                                    <button type="button" class="time-btn" aria-pressed="false" onclick="setTimeframe('2Y')">2Y</button>
                     </div>
                 </div>
 
@@ -219,6 +220,18 @@
                 </div>
                 <p class="hero-range-note">252 trading sessions · daily high/low through 30 Dec 2026</p>
             </div>
+            </section>
+
+
+            <!-- Corporate Actions & Dividends (lazy-loaded NSE PR bucket) -->
+            <section class="section-box" id="corporateActionsCard" data-corporate-actions aria-label="Corporate actions and dividends" style="margin-bottom:20px;">
+                <div class="section-head-row">
+                    <h2 class="section-heading-tight">Corporate actions &amp; dividends</h2>
+                    <span class="basis-chip">NSE PR</span>
+                </div>
+                <div class="ca-status" role="status" data-ca-status>Loading retained corporate actions…</div>
+                <div class="ca-list" data-ca-list></div>
+                <p class="ca-note" data-ca-note></p>
             </section>
 
             <!-- Business Focus & Profile (Company Identity & Enrichment V2) -->

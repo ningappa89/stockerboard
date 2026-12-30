@@ -181,10 +181,12 @@
         const toggle = document.getElementById('proOverviewToggle');
         if (toggle) {
             const expanded = toggle.getAttribute('aria-expanded') === 'true';
-            const label = expanded ? 'Hide overview' : 'Overview';
+            const label = expanded ? 'Hide summary' : 'Market summary';
             if (toggle.textContent !== label) toggle.textContent = label;
-            toggle.setAttribute('aria-label', expanded ? 'Hide market overview' : 'Show market overview');
+            toggle.setAttribute('aria-label', expanded ? 'Hide market summary' : 'Show market summary');
         }
+        const explorerActive = Boolean(tab && tab.id === 'tab-full-explorer');
+        terminal?.classList.toggle('is-explorer-active', explorerActive);
         decorateRows();
     }
     function wrap(owner, name, after) {
@@ -198,10 +200,69 @@
         wrapped.__premiumWrapped = true;
         owner[name] = wrapped;
     }
+    function initMobileSiteMenu() {
+        const topNav = document.querySelector('.top-nav');
+        if (!topNav || topNav.querySelector('.pro-mobile-site-menu')) return;
+        const inner = topNav.querySelector('.nav-inner, .top-nav-inner') || topNav;
+        const brand = inner.querySelector('.brand-unit');
+        if (!brand) return;
+        const menu = document.createElement('details');
+        menu.className = 'pro-mobile-site-menu';
+        const summary = document.createElement('summary');
+        summary.setAttribute('aria-label', 'Site menu');
+        summary.title = 'Menu';
+        summary.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+        const pop = document.createElement('div');
+        pop.className = 'pro-mobile-site-popover';
+        pop.setAttribute('role', 'menu');
+        inner.querySelectorAll('.header-nav-links a').forEach(link => {
+            const a = document.createElement('a');
+            a.href = link.getAttribute('href') || '#';
+            a.textContent = link.textContent.trim();
+            a.setAttribute('role', 'menuitem');
+            if (link.hasAttribute('aria-current')) a.setAttribute('aria-current', link.getAttribute('aria-current'));
+            pop.append(a);
+        });
+        const modeRow = document.createElement('div');
+        modeRow.className = 'pro-mobile-site-row';
+        for (const [id, label] of [['btnModeFresher', 'Fresher'], ['btnModePro', 'Pro']]) {
+            const src = document.getElementById(id);
+            if (!src) continue;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = label;
+            b.setAttribute('role', 'menuitem');
+            b.addEventListener('click', () => { menu.open = false; src.click(); });
+            modeRow.append(b);
+        }
+        const themeBtn = document.createElement('button');
+        themeBtn.type = 'button';
+        themeBtn.className = 'pro-mobile-site-theme';
+        themeBtn.setAttribute('role', 'menuitem');
+        const syncThemeLabel = () => {
+            const dark = document.documentElement.dataset.theme === 'dark';
+            themeBtn.textContent = dark ? 'Switch to light theme' : 'Switch to dark theme';
+        };
+        syncThemeLabel();
+        themeBtn.addEventListener('click', () => {
+            menu.open = false;
+            document.getElementById('themeToggleBtn')?.click();
+            syncThemeLabel();
+        });
+        new MutationObserver(syncThemeLabel).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        pop.append(modeRow, themeBtn);
+        menu.append(summary, pop);
+        brand.before(menu);
+        document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && menu.open) { e.preventDefault(); menu.open = false; summary.focus(); }
+        });
+    }
     function init() {
         const terminal = document.getElementById('intermediateTerminal');
         if (!terminal || terminal.dataset.premiumReady) return;
         terminal.dataset.premiumReady = '1';
+        initMobileSiteMenu();
         decorateNavigation(); decorateRows(); decorateHeatmap(); decorateEmptyStates();
         syncDisclosures();
         new MutationObserver(syncDisclosures).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ui-mode'] });
