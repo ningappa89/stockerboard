@@ -1,3 +1,26 @@
+[data-theme="dark"] {
+  --sb-bg-canvas: #161b24;
+  --sb-bg-surface: #1a202b;
+  --sb-bg-inset: #202939;
+  --sb-bg-hover: #252e40;
+  --sb-text-primary: #e6ebf4;
+  --sb-text-secondary: #aab6cb;
+  --sb-text-tertiary: #a2b0c6;
+  --sb-cta-fill: #98b6ff;
+  --sb-cta-hover: #b6ceff;
+  --sb-cta-ink: #131821;
+  --sb-link: #b2caff;
+  --sb-focus: #b6ceff;
+  --sb-focus-halo: #161b24;
+  --sb-accent-soft: #252e40;
+  --sb-gain-fg: #58d4ac;
+  --sb-loss-fg: #ff8886;
+  --sb-warn-fg: #f4ca84;
+  --sb-info-fg: #a6c6eb;
+  --sb-divider: #323c50;
+  --sb-control-border: #8393ae;
+}
+
 /* Stockerboard Pro Workspace Design System (Release B)
    Forest-green identity, neutral surfaces, compact viewport placement,
    balanced/technical columns, accessible focus & contrast in light/dark themes. */
@@ -6,12 +29,13 @@
     --pro-accent: #166534;
     --pro-accent-hover: #14532d;
     --pro-accent-soft: #eaf4ed;
-    --pro-accent-ink: #ffffff;
+    --pro-accent-ink: #edf5ef;
+    --pro-link: #166534;
     --pro-surface: var(--bg-surface, #ffffff);
-    --pro-surface-sub: var(--bg-surface-elevated, #f8fafc);
+    --pro-surface-sub: var(--bg-surface-elevated, #f5f8f6);
     --pro-border: var(--border-subtle, #dce5df);
-    --pro-text: var(--text-primary, #0f172a);
-    --pro-muted: var(--text-secondary, #475569);
+    --pro-text: var(--text-primary, #15251e);
+    --pro-muted: var(--text-secondary, #52655b);
     --pro-focus: #166534;
     --pro-unavail-bg: #354149;
 }
@@ -40,17 +64,18 @@
 }
 
 [data-theme="dark"] {
-    --pro-accent: #1b4332;
-    --pro-accent-hover: #245741;
-    --pro-accent-soft: #163024;
-    --pro-accent-ink: #ecfdf5;
-    --pro-surface: var(--bg-surface, #0f1420);
-    --pro-surface-sub: var(--bg-surface-elevated, #161d2e);
-    --pro-border: var(--border-subtle, rgba(255, 255, 255, 0.12));
-    --pro-text: var(--text-primary, #f8fafc);
-    --pro-muted: var(--text-secondary, #cbd5e1);
-    --pro-focus: #86efac;
+    --pro-accent: var(--sb-cta-fill, #98b6ff);
+    --pro-accent-hover: var(--sb-cta-hover, #ffffff);
+    --pro-accent-soft: var(--sb-accent-soft, #252e40);
+    --pro-accent-ink: var(--sb-cta-ink, #131821);
+    --pro-surface: var(--sb-bg-surface, #1a202b);
+    --pro-surface-sub: var(--sb-bg-inset, #202939);
+    --pro-border: var(--sb-divider, #323c50);
+    --pro-text: var(--sb-text-primary, #e6ebf4);
+    --pro-muted: var(--sb-text-secondary, #aab6cb);
+    --pro-focus: var(--sb-focus, #b6ceff);
     --pro-unavail-bg: #29343d;
+    --pro-link: var(--sb-link, #b2caff);
 }
 
 .pro-sr-only {
@@ -437,9 +462,9 @@ html[data-ui-mode="pro"] #tab-screener .screener-status-text {
 
 [data-theme="dark"] .screener-preset-btn.active,
 [data-theme="dark"] .screener-preset-btn[aria-pressed="true"] {
-    background: #1b4332 !important;
-    color: #ecfdf5 !important;
-    border-color: #4ade80 !important;
+    background: var(--sb-cta-fill, #98b6ff) !important;
+    color: var(--sb-cta-ink, #131821) !important;
+    border-color: var(--sb-gain-fg, #58d4ac) !important;
 }
 
 .pro-and-hint {
@@ -962,7 +987,7 @@ html[data-ui-mode="pro"] #tab-screener .screener-status-text {
     }
 
     [data-theme="dark"] .pro-expand-trigger {
-        color: #86efac;
+        color: var(--sb-link, #b2caff);
     }
 
     .pro-expanded-content {
