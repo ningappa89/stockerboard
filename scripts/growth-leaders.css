@@ -2,7 +2,7 @@
 .gl-panel {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 22px;
     padding-top: 12px;
     color: var(--pro-text, #182d23);
     line-height: 1.5;
@@ -22,7 +22,7 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--pro-accent, #166534);
+    color: var(--pro-accent, #245b46);
     margin-bottom: 4px;
 }
 
@@ -82,17 +82,17 @@
 }
 
 .gl-kpi {
-    padding: 12px 16px;
+    padding: 18px 20px;
     min-width: 0;
     border-inline-end: 1px solid var(--pro-border, #e0e8e2);
 }
 
 .gl-kpi strong {
     display: block;
-    font-size: var(--pro-kpi-value-size, 1.35rem);
+    font-size: 1.85rem;
     line-height: 1.25;
-    letter-spacing: -.03em;
-    margin-block: 4px;
+    letter-spacing: -.035em;
+    margin-block: 7px;
     font-variant-numeric: tabular-nums;
 }
 
@@ -133,89 +133,27 @@
 
 .gl-subtab[aria-pressed="true"] {
     background: transparent;
-    border-color: var(--pro-accent, #166534);
-    color: var(--pro-link, #166534);
+    border-color: var(--pro-accent, #245b46);
+    color: var(--pro-link, #245b46);
 }
 
 .gl-filters {
     display: grid;
-    grid-template-columns: minmax(200px, 1.4fr) repeat(5, minmax(125px, 1fr));
-    gap: 8px;
+    grid-template-columns: minmax(220px, 1fr) minmax(160px, auto) minmax(175px, auto);
+    gap: 10px;
     width: 100%;
     align-items: center;
-}
-.gl-funnel {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 1px;
-    border: 1px solid var(--pro-border, #e0e8e2);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--pro-border, #e0e8e2);
-}
-.gl-funnel-step {
-    display: grid;
-    gap: 2px;
-    padding: 12px 14px;
-    background: var(--pro-surface, #fff);
-    min-width: 0;
-}
-.gl-funnel-step.is-ready strong { color: var(--pro-accent, #166534); }
-.gl-funnel-step.is-missing { background: var(--pro-surface-sub, #f5f8f6); }
-.gl-funnel-step.is-missing strong { color: var(--pro-muted, #54665b); }
-.gl-funnel-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--pro-muted, #54665b);
-}
-.gl-funnel-step strong {
-    font-size: 1.25rem;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-}
-.gl-funnel-step small { font-size: 0.74rem; color: var(--pro-muted, #54665b); }
-.gl-breadth-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.gl-pos { color: #166534; font-weight: 650; }
-.gl-neg { color: #9b4135; font-weight: 650; }
-:root[data-theme="dark"] .gl-pos { color: var(--sb-gain-fg, #58d4ac); }
-:root[data-theme="dark"] .gl-neg { color: var(--sb-loss-fg, #ff8886); }
-.gl-rs-meter { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; }
-.gl-rs-bar {
-    display: inline-block;
-    width: 44px;
-    height: 6px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--pro-border, #e0e8e2) 70%, transparent);
-    overflow: hidden;
-}
-.gl-rs-bar > i {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: #64748b;
-}
-.gl-rs-bar > i.is-leader { background: #16a34a; }
-@media (max-width: 1100px) {
-    .gl-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .gl-funnel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-    .gl-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .gl-funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .gl-filters select,
 .gl-filters input[type="search"] {
-    padding: 7px 11px;
-    border-radius: var(--pro-radius-md, 8px);
+    padding: 10px 12px;
+    border-radius: 8px;
     border: 1px solid var(--pro-border, #e0e8e2);
     background: var(--pro-surface, #fff);
     color: var(--pro-text, #182d23);
-    font-size: 0.84rem;
-    min-height: var(--pro-control-h, 38px);
-    height: var(--pro-control-h, 38px);
+    font-size: 0.85rem;
+    min-height: 44px;
     width: 100%;
     min-width: 0;
 }
@@ -224,12 +162,12 @@
     border: 1px solid var(--pro-border, #e0e8e2);
     background: var(--pro-surface, #fff);
     color: var(--pro-text, #182d23);
-    border-radius: var(--pro-radius-md, 8px);
+    border-radius: 8px;
     padding: 6px 12px;
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
-    min-height: var(--pro-control-h, 38px);
+    min-height: 40px;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -237,8 +175,8 @@
 }
 
 .gl-btn-primary {
-    background: var(--pro-accent, #166534);
-    border-color: var(--pro-accent, #166534);
+    background: var(--pro-accent, #245b46);
+    border-color: var(--pro-accent, #245b46);
     color: #ffffff;
 }
 
@@ -371,10 +309,10 @@
 .gl-check-card pre { max-width: 100%; overflow: auto; font-size: .7rem; }
 .gl-table .stockme-symbol { display: block; margin: 4px 0; }
 .gl-panel .stockme-symbol { color: var(--pro-muted, #54665b); }
-.gl-panel .stockme-method summary { color: var(--pro-link, #166534); }
+.gl-panel .stockme-method summary { color: var(--pro-link, #245b46); }
 .gl-btn:focus-visible, .gl-subtab:focus-visible,
 .gl-filters input:focus-visible, .gl-filters select:focus-visible {
-    outline: 2px solid var(--pro-accent, #166534);
+    outline: 2px solid var(--pro-accent, #245b46);
     outline-offset: 3px;
 }
 
@@ -422,7 +360,7 @@
     }
 }
 
-:root[data-theme="dark"] .gl-eyebrow { color: var(--pro-link, var(--sb-link, #b2caff)); }
+:root[data-theme="dark"] .gl-eyebrow { color: var(--pro-link, #b7dec5); }
 
 /* The section already has a heading and its own view navigation. */
 html:has(#growth-leaders-release) #intermediateTerminal .tab-bar[data-active-group="growth"] {
@@ -443,20 +381,20 @@ html:has(#growth-leaders-release) #intermediateTerminal .tab-bar[data-active-gro
 .gl-export-actions .gl-btn { background: transparent; font-size: .76rem; }
 .gl-btn:disabled { opacity: .5; cursor: default; }
 .gl-btn:not(:disabled):hover { background: var(--pro-surface-sub, #f5f8f6); border-color: var(--pro-muted, #54665b); }
-.gl-btn-primary:not(:disabled):hover { background: var(--pro-accent-hover, #14532d); color: #fff; }
+.gl-btn-primary:not(:disabled):hover { background: var(--pro-accent-hover, #194b38); color: #fff; }
 .gl-table th { padding-block: 13px; background: var(--pro-surface-sub, #f5f8f6); font-weight: 600; }
 .gl-table tr:last-child td { border-bottom: 0; }
 .gl-table tbody > tr:not(.gl-evidence-row):hover { background: var(--pro-surface-sub, #f5f8f6); }
 .gl-panel .stockme-company { color: var(--pro-text, #182d23); text-decoration: none; font-weight: 650; line-height: 1.45; }
-.gl-panel .stockme-company:hover { color: var(--pro-link, #166534); text-decoration: underline; text-underline-offset: 3px; }
+.gl-panel .stockme-company:hover { color: var(--pro-link, #245b46); text-decoration: underline; text-underline-offset: 3px; }
 .gl-table td:first-child { min-width: 225px; max-width: 300px; }
-.gl-table td:first-child .gl-btn { padding: 2px 0; min-height: 28px; border: 0; background: transparent; color: var(--pro-link, #166534); font-size: .73rem; }
+.gl-table td:first-child .gl-btn { padding: 2px 0; min-height: 28px; border: 0; background: transparent; color: var(--pro-link, #245b46); font-size: .73rem; }
 .gl-table .stockme-symbol { font-size: .71rem; letter-spacing: .025em; }
 .gl-check-reason { margin-block: 8px; color: var(--pro-text, #182d23); line-height: 1.55; }
 .gl-card .gl-btn { width: 100%; margin-top: 10px; }
 .gl-card-metrics { border-top: 1px solid var(--pro-border, #e0e8e2); padding-top: 13px; gap: 14px; }
 .gl-card .stockme-symbol { font-size: .75rem; margin-top: 6px; line-height: 1.6; }
-.gl-empty-mark { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--pro-accent-soft, #edf4ef); color: var(--pro-link, #166534); font-size: 1.4rem; }
+.gl-empty-mark { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--pro-accent-soft, #edf4ef); color: var(--pro-link, #245b46); font-size: 1.4rem; }
 .gl-empty h3 { margin: 16px 0 8px; color: var(--pro-text, #182d23); font-size: 1.2rem; letter-spacing: -.02em; }
 .gl-empty p { max-width: 62ch; margin: 0 auto 20px; font-size: .88rem; line-height: 1.7; }
 .gl-pagination { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: .8rem; color: var(--pro-muted, #54665b); }

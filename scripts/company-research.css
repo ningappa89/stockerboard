@@ -12,7 +12,7 @@
   --muted: #6b7b74;
   --muted-light: #8da096;
 
-  --green: #166534;
+  --green: #06543f;
   --green-hover: #08694f;
   --green-light: #eff7f2;
   --green-border: #ddebe2;
@@ -582,20 +582,3 @@ main.workstation-container {
 [data-theme="dark"] .research-metric,
 [data-theme="dark"] .brand { color: var(--ink); }
 [data-theme="dark"] .peer-row-target { background: rgba(139, 215, 176, 0.12) !important; }
-
-html[data-theme="dark"] body.company-research {
-  color-scheme: dark;
-  --bg: var(--sb-bg-canvas, #161b24);
-  --surface: var(--sb-bg-surface, #1a202b);
-  --white: var(--surface);
-  --sub: var(--sb-bg-inset, #202939);
-  --line: var(--sb-divider, #323c50);
-  --line-subtle: var(--sb-bg-hover, #252e40);
-  --ink: var(--sb-text-primary, #e6ebf4);
-  --muted: var(--sb-text-secondary, #aab6cb);
-  --muted-light: var(--muted);
-  --ink-secondary: var(--muted);
-  --green-chart: var(--sb-gain-fg, #58d4ac);
-  --green-light: var(--sub);
-  --green-border: var(--line);
-}
