@@ -524,8 +524,12 @@ async function loadOverviewTrendBars(symbol) {
 }
 
 async function loadPriceHistory(symbol, { refresh = false } = {}) {
+    if (symbol !== currentSymbol || refresh) {
+        extendedCandles = null;
+        extendedPriceBasis = null;
+        extendedLoading = false;
+    }
     currentSymbol = symbol;
-    if (refresh) { extendedCandles = null; extendedPriceBasis = null; }
     if (chartAbortController) { try { chartAbortController.abort(); } catch (_) {} }
     chartAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
     try {
@@ -575,19 +579,31 @@ async function loadExtendedPriceHistory(symbol) {
     if (extendedLoading || !symbol || !window.StockerboardData?.priceHistoryExtended) return;
     extendedLoading = true;
     const note = document.getElementById('chartFootnote');
-    if (note) note.textContent = 'Loading extended 2Y Silver price history…';
+    const controller = chartAbortController;
+    let unavailable = false;
+    if (note) note.textContent = 'Loading longer price history…';
     try {
         const expectedDate = document.getElementById('companyMarketDate')?.dataset?.asOf || null;
-        const ext = await StockerboardData.priceHistoryExtended(symbol, expectedDate);
+        const ext = await StockerboardData.priceHistoryExtended(symbol, expectedDate, {signal:controller?.signal});
+        if (controller !== chartAbortController || symbol !== currentSymbol) return;
+        if (!ext?.candles?.length || !allCandles.length ||
+            ext.candles.at(-1).time !== allCandles.at(-1).time ||
+            Math.abs(ext.candles.at(-1).close - allCandles.at(-1).close) > 0.011)
+            throw Error('Extended history does not match the published close');
         if (ext?.candles && ext.candles.length > allCandles.length) {
             extendedCandles = ext.candles;
             extendedPriceBasis = ext.price_basis || null;
-        }
+        } else unavailable = true;
     } catch (_) {
-        if (note) note.textContent = `Extended history unavailable · showing ${allCandles.length} published sessions.`;
+        unavailable = true;
     } finally {
-        extendedLoading = false;
-        if (!renderLightweightChart(currentTimeframe)) renderChart(currentTimeframe);
+        if (controller === chartAbortController && symbol === currentSymbol) {
+            extendedLoading = false;
+            if (unavailable && ['2Y','3Y','ALL'].includes(currentTimeframe)) {
+                setTimeframe('1Y');
+                if (note) note.textContent = 'Longer history unavailable. ' + note.textContent;
+            } else if (!renderLightweightChart(currentTimeframe)) renderChart(currentTimeframe);
+        }
     }
 }
 

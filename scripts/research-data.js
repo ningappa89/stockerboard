@@ -416,14 +416,18 @@
   const i=await withAbortSignal(requests.get('history_extended'),signal),entry=i.companies?.[symbol];
   if(i.contract!=='PRICE_HISTORY_EXTENDED_V1'||entry?.status!=='AVAILABLE'||!/^PHE1_[a-f0-9]{24}$/.test(i.release_id))throw Error('Extended history not available');
   if(entry.path!==`price-history/extended/releases/${i.release_id}/${symbol}.json`)throw Error('Invalid extended history path');
-  const cacheKey=`ext:${i.release_id}:${symbol}`;
+  if(expectedDate && entry.last!==expectedDate)throw Error('Extended history quote date mismatch');
+  const cacheKey=`ext:${i.release_id}:${symbol}:${entry.sha256}`;
   const cached=lruGet(historyCache,cacheKey);if(cached)return cached;
   const r=await fetch('/'+encodeAssetPath(entry.path),{cache:'no-cache',signal});if(!r.ok)throw Error('Extended series unavailable');
   const raw=await r.arrayBuffer();if(await sha(raw)!==entry.sha256)throw Error('Extended history integrity check failed');
   const h=JSON.parse(new TextDecoder().decode(raw));
   if(h.contract!=='PRICE_HISTORY_EXTENDED_V1'||h.symbol!==symbol||!Array.isArray(h.candles)||h.candles.length!==entry.count||h.candles.length<2)throw Error('Extended series identity mismatch');
   let prev='';for(const c of h.candles){if(!/^\d{4}-\d{2}-\d{2}$/.test(c.time)||c.time<=prev||!Number.isFinite(c.close)||c.close<=0)throw Error('Invalid extended series');prev=c.time;}
-  if(expectedDate&&h.candles.at(-1).time>expectedDate)throw Error('Extended series exceeds quote date');
+  if(h.release_id!==i.release_id||h.price_basis!==entry.price_basis||
+     h.candles[0].time!==entry.first||h.candles.at(-1).time!==entry.last||
+     h.as_of!==entry.last||h.quote_date!==entry.last||entry.last>i.as_of)
+    throw Error('Extended history release or quote mismatch');
   const out={symbol,release_id:i.release_id,price_basis:h.price_basis||entry.price_basis||'UNAVAILABLE',candles:h.candles,first:entry.first,last:entry.last,count:entry.count};
   lruSet(historyCache,cacheKey,out,HISTORY_CACHE_MAX);
   return out;
